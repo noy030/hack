@@ -163,6 +163,12 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
   #print-area{position:absolute;top:0;left:0;width:100%;}
   body::after{display:none;}
 }
+.death-badge{display:inline-block;background:var(--red);color:#fff;border-radius:9px;font-size:9px;padding:1px 6px;margin-right:4px;letter-spacing:0;}
+.dtype{display:inline-block;font-size:9px;letter-spacing:2px;padding:2px 6px;margin-left:6px;border:1px solid;}
+.dtype.Q{color:#e07a4a;border-color:#e07a4a;} .dtype.I{color:#7ab0c0;border-color:#7ab0c0;} .dtype.C{color:#c0a070;border-color:#c0a070;}
+.drow-hot td{background:rgba(196,48,0,0.08);}
+.drow-done td{opacity:.5;}
+.dtext{display:block;color:var(--mid);font-size:10px;margin-top:3px;line-height:1.5;max-width:340px;}
 #print-area{display:none;}
 .print-card{display:inline-block;width:31%;margin:1%;border:1px dashed #333;padding:14px 8px;text-align:center;
   font-family:'Share Tech Mono',monospace;color:#000;page-break-inside:avoid;}
@@ -185,7 +191,7 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
 </div>
 
 <div id="win-toast">
-  <div class="toast-title">⚡ תיבה נפרצה!</div>
+  <div class="toast-title" id="toast-title">⚡ תיבה נפרצה!</div>
   <div class="toast-name" id="toast-name">—</div>
   <div class="toast-box" id="toast-box">—</div>
 </div>
@@ -215,6 +221,7 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
       <button class="tab" data-tab="players">👤 שחקנים</button>
       <button class="tab" data-tab="codes">🔑 קודי עזרה</button>
       <button class="tab" data-tab="boxes">📦 תיבות</button>
+      <button class="tab" data-tab="deaths">☠ עמדת מוות <span id="death-badge" class="death-badge" style="display:none"></span></button>
       <button class="tab" data-tab="reset">⚙ ניהול</button>
     </div>
 
@@ -267,6 +274,27 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
         אפשר לשנות קודים כמה שרוצים בלי להדפיס QR מחדש. ⬇ ליד כל תיבה = קובץ PNG נפרד של ה-QR שלה.</div>
     </div>
 
+    <div id="tab-deaths" class="tab-panel">
+      <div class="section-title">עמדת מוות — דיווחים</div>
+      <div class="hint">כל סריקה של עמדת המוות נרשמת כאן. שורה מודגשת = שחקן קיבל קווסט / מידע / השלכה. סמני "טופל" כשהתייחסת.<br>
+        בלי קליטה הטלפון שומר את הדיווח ושולח לבד כשחוזרת קליטה. אם שחקן מגיע עם קוד — חפשי אותו כאן.</div>
+      <div class="gen-row">
+        <select id="death-filter">
+          <option value="open">לא טופלו</option>
+          <option value="out">רק עם תוצאה</option>
+          <option value="all">הכל</option>
+        </select>
+        <input id="death-search" placeholder="חיפוש שם / קוד" style="width:160px"/>
+        <button class="action-btn ok" id="death-qr">🖨 הדפס QR לשתי העמדות</button>
+        <button class="action-btn ok" id="death-qr-m">⬇ QR מכונות</button>
+        <button class="action-btn ok" id="death-qr-a">⬇ QR אנדרואידים</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>מתי</th><th>שחקן</th><th>מחנה</th><th>מוות #</th><th>תוצאה</th><th>קוד</th><th>פעולות</th></tr></thead>
+        <tbody id="deaths-body"><tr><td colspan="7" class="empty">טוען...</td></tr></tbody>
+      </table>
+    </div>
+
     <div id="tab-reset" class="tab-panel">
       <div class="section-title">ניהול</div>
       <div class="reset-panel">
@@ -277,7 +305,7 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
         <div class="reset-row" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
           <button class="action-btn" id="reset-all"
             style="color:var(--red);border-color:var(--red);padding:10px 24px;font-size:12px;letter-spacing:3px;width:100%">
-            🔴 איפוס אירוע — מחק שחקנים וניצולי קודים (קודי התיבות וקודי העזרה נשמרים)
+            🔴 איפוס אירוע — מחק שחקנים, ניצולי קודים ודיווחי מוות (קודי התיבות וקודי העזרה נשמרים)
           </button>
         </div>
         <div id="reset-msg" style="font-size:10px;letter-spacing:3px;min-height:16px;color:var(--green);margin-top:8px;"></div>
@@ -408,6 +436,7 @@ function startPolling() {
   fetchPlayers(); fetchClaims(); fetchDefs(); fetchBoxCodes();
   setInterval(fetchPlayers, 3000);
   setInterval(function () { fetchClaims(); fetchDefs(); }, 8000);
+  fetchDeaths(); setInterval(fetchDeaths, 4000);
 }
 function fetchPlayers() {
   db('GET', 'players', null, function (st, players) {
@@ -742,6 +771,85 @@ function printAllQr() {
   $('print-area').style.display = 'block'; window.print(); $('print-area').style.display = 'none';
 }
 
+
+// ── Death station ──
+var deathsData = {}, deathAck = {}, _lastDeath = null;
+var DEATH_NAMES = { Q: 'קווסט', I: 'מידע', C: 'השלכה' };
+function fetchDeaths() {
+  db('GET', 'deathLog', null, function (st, d) {
+    if (st !== 200) return;
+    d = d || {};
+    var h = JSON.stringify(d);
+    if (h !== _lastDeath) {
+      if (_lastDeath !== null) keys(d).forEach(function (id) {
+        if (!deathsData[id] && d[id] && d[id].type) showDeathToast(d[id]);
+      });
+      _lastDeath = h; deathsData = d;
+    }
+    db('GET', 'deathAck', null, function (st2, a) { if (st2 === 200) deathAck = a || {}; renderDeaths(); });
+  });
+}
+function showDeathToast(r) {
+  $('toast-title').textContent = '☠ ' + (r.side === 'machine' ? 'מכונה' : 'אנדרואיד') + ' חזר/ה — ' + (DEATH_NAMES[r.type] || '');
+  $('toast-name').textContent = r.name || '—';
+  $('toast-box').textContent = (r.title || '') + (r.code ? '  ·  ' + r.code : '');
+  var t = $('win-toast'); t.classList.add('show'); playWinSound();
+  setTimeout(function () { t.classList.remove('show'); $('toast-title').textContent = '⚡ תיבה נפרצה!'; }, 6000);
+}
+function renderDeaths() {
+  var f = $('death-filter').value, q = ($('death-search').value || '').toLowerCase();
+  var list = keys(deathsData).map(function (id) { var r = deathsData[id]; r._id = id; return r; }).filter(function (r) { return r && r.ts; });
+  var open = list.filter(function (r) { return r.type && !deathAck[r._id]; }).length;
+  var b = $('death-badge'); b.textContent = open; b.style.display = open ? 'inline-block' : 'none';
+  list = list.filter(function (r) {
+    if (f === 'open' && (!r.type || deathAck[r._id])) return false;
+    if (f === 'out' && !r.type) return false;
+    if (q && (String(r.name || '').toLowerCase().indexOf(q) < 0 && String(r.code || '').toLowerCase().indexOf(q) < 0)) return false;
+    return true;
+  });
+  list.sort(function (a, b2) { return b2.ts - a.ts; });
+  if (!list.length) { $('deaths-body').innerHTML = '<tr><td colspan="7" class="empty">' + (f === 'open' ? 'אין דיווחים פתוחים' : 'אין רשומות') + '</td></tr>'; return; }
+  $('deaths-body').innerHTML = list.map(function (r) {
+    var done = deathAck[r._id], cls = r.type ? (done ? 'drow-done' : 'drow-hot') : '';
+    var outc = r.type ? '<span class="dtype ' + esc(r.type) + '">' + esc(DEATH_NAMES[r.type] || r.type) + '</span>' + esc(r.title) + '<span class="dtext">' + esc(r.text) + '</span>' : '<span style="color:var(--mid)">—</span>';
+    return '<tr class="' + cls + '"><td>' + esc(timeAgo(r.ts)) + '</td><td>' + esc(r.name) + '</td><td>' + (r.side === 'machine' ? '⚙ מכונות' : '◇ אנדרואידים') + '</td>' +
+      '<td>' + esc(r.n) + '</td><td>' + outc + '</td><td style="letter-spacing:2px">' + esc(r.code || '') + '</td><td>' +
+      (r.type ? (done ? '<button class="action-btn" data-act="d-unack" data-id="' + esc(r._id) + '">בטל</button>' : '<button class="action-btn ok" data-act="d-ack" data-id="' + esc(r._id) + '">✓ טופל</button>') : '') + '</td></tr>';
+  }).join('');
+}
+$('death-filter').addEventListener('change', renderDeaths);
+$('death-search').addEventListener('input', renderDeaths);
+document.addEventListener('click', function (e) {
+  var t = e.target, act = t.getAttribute && t.getAttribute('data-act'), id = t.getAttribute && t.getAttribute('data-id');
+  if (act === 'd-ack') db('PUT', 'deathAck/' + id, true, function () { deathAck[id] = true; renderDeaths(); });
+  if (act === 'd-unack') db('DELETE', 'deathAck/' + id, null, function () { delete deathAck[id]; renderDeaths(); });
+});
+function deathUrl(side) { return SITE + 'death-' + side + '.html'; }
+function downloadDeathPng(side) {
+  var label = side === 'machine' ? 'DEATH STATION · MACHINES' : 'DEATH STATION · ANDROIDS';
+  var q = qrcode(0, 'M'); q.addData(deathUrl(side)); q.make();
+  var n = q.getModuleCount(), cell = 14, pad = 4 * cell, size = n * cell + pad * 2;
+  var cv = document.createElement('canvas'); cv.width = size; cv.height = size + 100;
+  var g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#000';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+  g.font = 'bold 34px monospace'; g.textAlign = 'center'; g.fillText(label, size / 2, size + 58);
+  var a = document.createElement('a'); a.download = 'qr-death-' + side + '.png'; a.href = cv.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+$('death-qr-m').addEventListener('click', function () { downloadDeathPng('machine'); });
+$('death-qr-a').addEventListener('click', function () { downloadDeathPng('android'); });
+$('death-qr').addEventListener('click', function () {
+  function card(side, title, he) {
+    return '<div style="display:inline-block;width:45%;margin:2%;text-align:center;font-family:monospace;color:#000;vertical-align:top">' +
+      '<div style="font-size:14px;letter-spacing:4px">DEATH STATION</div>' +
+      '<div style="width:90%;margin:14px auto">' + qrSvg(deathUrl(side)).replace('<svg ', '<svg style="width:100%;height:auto" ') + '</div>' +
+      '<div style="font-size:24px;letter-spacing:6px">' + title + '</div><div style="font-size:15px;margin-top:8px;direction:rtl">' + he + '</div></div>';
+  }
+  $('print-area').innerHTML = '<div style="padding-top:30px">' + card('machine', 'MACHINES', 'מתת? סרוק כדי לחזור לפעולה') + card('android', 'ANDROIDS', 'מתת? סרוק כדי לחזור לפעולה') + '</div>';
+  $('print-area').style.display = 'block'; window.print(); $('print-area').style.display = 'none';
+});
+
 $('reset-claims').addEventListener('click', function () {
   if (!confirm('לשחרר את כל קודי העזרה שנוצלו? הם יעבדו שוב.')) return;
   db('DELETE', 'helpCodes', null, function () { showMsg('כל הקודים שוחררו'); refreshAll(); });
@@ -750,7 +858,11 @@ $('reset-all').addEventListener('click', function () {
   if (!confirm('למחוק את כל השחקנים והניצולים?')) return;
   if (!confirm('בטוחה לגמרי? אין דרך חזרה.')) return;
   db('DELETE', 'players', null, function () {
-    db('DELETE', 'helpCodes', null, function () { playersData = {}; claimsData = {}; refreshAll(); showMsg('האירוע אופס'); });
+    db('DELETE', 'helpCodes', null, function () {
+      db('DELETE', 'deathLog', null, function () {
+        db('DELETE', 'deathAck', null, function () { playersData = {}; claimsData = {}; deathsData = {}; deathAck = {}; _lastDeath = null; refreshAll(); renderDeaths(); showMsg('האירוע אופס'); });
+      });
+    });
   });
 });
 </script>

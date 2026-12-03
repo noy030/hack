@@ -2,16 +2,19 @@
 //  Service Worker — שומר את כל המשחק על הטלפון כדי שיעבוד ביער בלי קליטה.
 //  אחרי כל שינוי בקבצים: להעלות את VERSION באחד, כדי שהטלפונים יורידו מחדש.
 // ═══════════════════════════════════════════════════════════════════
-var VERSION = 'htb-v5';
+var VERSION = 'htb-v6';
 // the game can't run without these — if one fails, the install fails and retries next visit
 var CORE = [
   'router.html', 'prep.html', 'shooter.html', 'sequence.html', 'nodes.html',
-  'boxes.js', 'htbcrypto.js', 'htb.js', 'manifest.json', 'icon.svg'
+  'boxes.js', 'htbcrypto.js', 'htb.js', 'manifest.json', 'icon.svg',
+  'death-machine.html', 'death-android.html', 'death.js', 'death-data.js', 'deathfx.js', 'deathfx.css',
+  'fonts/stm.woff2', 'fonts/raj500.woff2', 'fonts/raj700.woff2', 'fonts/heebo400.woff2', 'fonts/heebo700.woff2'
 ];
 // nice to have — a missing track must not block the whole offline install
 var MUSIC = [
   'music/01.mp3', 'music/02.mp3', 'music/03.mp3', 'music/04.mp3', 'music/05.mp3',
-  'music/06.mp3', 'music/07.mp3', 'music/08.mp3', 'music/09.mp3', 'music/10.mp3'
+  'music/06.mp3', 'music/07.mp3', 'music/08.mp3', 'music/09.mp3', 'music/10.mp3',
+  'sfx/death-machine.mp3', 'sfx/death-android.mp3'
 ];
 var FILES = CORE.concat(MUSIC);
 var FONT_CSS = 'https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap';

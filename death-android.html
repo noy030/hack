@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UNIT RECOVERY — ANDROID</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+.sub{position:absolute;left:90px;right:90px;top:252px;text-align:center;background:rgba(10,9,8,.72);padding:8px 10px 10px;}
+.sub .who{font-size:10px;letter-spacing:4px;color:#9fd6cf;margin-bottom:6px;}
+.sub .say{font-family:'Heb',sans-serif;font-size:21px;color:#f3ecda;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.6);}
+.mem{position:absolute;left:0;right:0;top:730px;text-align:center;font-size:12px;letter-spacing:4px;color:#dad4bb;}
+.mem b{display:block;font-family:'Raj',sans-serif;font-weight:700;font-size:40px;letter-spacing:4px;margin-top:4px;}
+.cal{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:12px;letter-spacing:3px;color:#dad4bb;line-height:2;}
+.cal span{display:inline-block;width:150px;text-align:left;} .cal i{font-style:normal;display:inline-block;width:40px;text-align:right;}
+</style>
+</head>
+<body>
+<div id="stage" style="background:#000;">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- original unit emblem -->
+  <symbol id="emb" viewBox="-50 -50 100 100">
+    <path d="M-14 -36 A38 38 0 1 0 14 -36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="-46" x2="0" y2="-22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -12 L14 6 L0 24 L-14 6 Z" fill="currentColor"/>
+    <path d="M-22 -2 L-34 10 L-22 22 M22 -2 L34 10 L22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <!-- memory vignettes (sepia silhouettes) -->
+  <symbol id="mCity" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#cfc3a3"/>
+    <circle cx="150" cy="40" r="18" fill="#efe6cc"/>
+    <path d="M0 130 L0 70 L18 70 L18 50 L34 50 L34 62 L40 56 L46 66 L46 34 L66 34 L66 80 L80 80 L80 58 L96 58 L102 46 L108 60 L108 90 L126 90 L126 40 L136 40 L140 30 L146 44 L146 76 L164 76 L164 62 L184 62 L184 88 L200 88 L200 130 Z" fill="#4a4438"/>
+    <path d="M46 40 q10 20 4 40 M126 46 q-8 16 0 34" stroke="#5f6a44" stroke-width="2" fill="none"/>
+    <rect y="112" width="200" height="18" fill="#3a342b"/>
+  </symbol>
+  <symbol id="mBattle" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#bfb293"/>
+    <rect y="100" width="200" height="30" fill="#5a5244"/>
+    <g fill="#2a251f">
+      <rect x="110" y="30" width="64" height="52" rx="10"/><circle cx="132" cy="52" r="9" fill="#e0a040"/>
+      <rect x="116" y="82" width="10" height="20"/><rect x="158" y="82" width="10" height="20"/>
+      <rect x="96" y="50" width="16" height="8" rx="3"/>
+      <path d="M40 100 L48 76 L44 62 L52 54 L58 60 L66 58 L78 46 L80 50 L68 64 L60 68 L60 80 L66 100 L60 100 L54 84 L48 100 Z"/>
+      <circle cx="50" cy="48" r="7"/>
+    </g>
+    <path d="M78 46 L104 30" stroke="#efe6cc" stroke-width="2"/>
+  </symbol>
+  <symbol id="mHit" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#f3ecda"/>
+    <path d="M0 110 L200 20 L200 40 L0 130 Z" fill="#2a251f"/>
+    <g fill="#2a251f"><rect x="40" y="30" width="8" height="8" transform="rotate(20 44 34)"/><rect x="150" y="80" width="12" height="6" transform="rotate(-30 156 83)"/><rect x="100" y="16" width="5" height="5"/><rect x="70" y="96" width="6" height="10" transform="rotate(40 73 101)"/></g>
+    <circle cx="104" cy="66" r="30" fill="#fffbe8"/>
+  </symbol>
+  <symbol id="mSquad" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#d9a873"/>
+    <circle cx="100" cy="86" r="34" fill="#f0c890"/>
+    <rect y="86" width="200" height="44" fill="#4a3a2b"/>
+    <g fill="#1c1712">
+      <rect x="66" y="64" width="16" height="26" rx="5"/><circle cx="74" cy="58" r="7"/>
+      <rect x="92" y="60" width="16" height="30" rx="5"/><circle cx="100" cy="53" r="7.5"/>
+      <rect x="118" y="66" width="15" height="24" rx="5"/><circle cx="125" cy="60" r="6.5"/>
+    </g>
+  </symbol>
+  <linearGradient id="ceilG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4f4a3f"/><stop offset="1" stop-color="#7a7362"/>
+  </linearGradient>
+  <radialGradient id="lampG">
+    <stop offset="0" stop-color="#fffaf0" stop-opacity=".9"/><stop offset=".4" stop-color="#fbf4e2" stop-opacity=".35"/><stop offset="1" stop-color="#fbf4e2" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="visorG">
+    <stop offset="0" stop-color="#c8efe8" stop-opacity=".9"/><stop offset="1" stop-color="#9fd6cf" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- ══ POV: a real 3D room seen through the unit's eyes (built every frame in JS) ══ -->
+<g id="view" opacity="0">
+  <g id="room"></g>
+  <g id="glows"></g>
+  <use id="embU" href="#emb" x="0" y="0" width="10" height="10" style="color:#d6cfb8"/>
+  <g id="techB">
+    <g id="techS">
+      <path d="M600 1000 L600 600 Q520 560 470 590 Q430 620 420 700 L400 1000 Z" fill="#14120f"/>
+      <ellipse cx="452" cy="520" rx="74" ry="82" fill="#14120f"/>
+      <path d="M388 490 Q396 440 452 438 Q510 438 524 486" stroke="#fbf4e2" stroke-width="3" fill="none" opacity=".6"/>
+      <path d="M380 520 Q392 500 420 498 L470 500 Q470 520 456 532 L404 534 Q384 534 380 520 Z" fill="#0a0908"/>
+      <ellipse id="techVisorG" cx="420" cy="515" rx="60" ry="26" fill="url(#visorG)" opacity=".5"/>
+      <rect id="techVisor" x="390" y="512" width="62" height="6" rx="3" fill="#9fd6cf"/>
+      <circle cx="510" cy="530" r="14" fill="#2b2822"/><circle id="techLed" cx="510" cy="530" r="4" fill="#d4503a"/>
+      <path d="M498 540 Q470 576 430 572" stroke="#2b2822" stroke-width="4" fill="none"/>
+      <path d="M470 600 Q500 580 540 586" stroke="#fbf4e2" stroke-width="2" fill="none" opacity=".35"/>
+    </g>
+  </g>
+</g>
+
+<!-- ══ the hand (player's own) ══ -->
+<g id="hand">
+  <g id="thumb" transform="translate(274 836) rotate(-40)">
+    <rect x="-13" y="-52" width="26" height="60" rx="13" fill="#1c1a17"/>
+    <rect x="-11" y="-88" width="22" height="42" rx="11" fill="#1f1d19"/>
+    <line x1="-9" y1="-52" x2="9" y2="-52" stroke="#0e0d0b" stroke-width="2"/>
+  </g>
+  <path d="M288 1260 L276 862 Q268 800 272 770 Q276 746 302 742 L360 742 Q386 746 386 776 L390 862 L394 1260 Z" fill="#191715"/>
+  <path d="M282 1000 L282 1260 L400 1260 L398 1000 Z" fill="#14120f"/>
+  <rect x="278" y="996" width="124" height="10" fill="#cfc8b5" opacity=".6"/>
+  <path d="M386 776 L390 862" stroke="#fbf4e2" stroke-width="1.5" opacity=".25"/>
+  <g stroke="#262320" stroke-width="2" fill="none"><path d="M296 830 L288 772"/><path d="M318 828 L314 764"/><path d="M342 828 L342 766"/><path d="M364 832 L368 776"/></g>
+  <g fill="#262320"><ellipse cx="286" cy="762" rx="10" ry="5"/><ellipse cx="313" cy="754" rx="10" ry="5"/><ellipse cx="341" cy="756" rx="10" ry="5"/><ellipse cx="366" cy="766" rx="9" ry="5"/></g>
+  <g id="fingers">
+    <g id="fg0" transform="translate(284 758) rotate(-9)">
+      <rect x="-11.5" y="-52" width="23" height="60" rx="9.5" fill="#1c1a17"/>
+      <rect x="-10.5" y="-92" width="21" height="46" rx="10.5" fill="#1f1d19"/>
+      <line x1="-8.5" y1="-52" x2="8.5" y2="-52" stroke="#0e0d0b" stroke-width="2"/>
+      <path d="M9.5 -84 L9.5 0" stroke="#fbf4e2" stroke-width="1.2" opacity=".22"/>
+      <rect id="ft0" x="-11.5" y="-92" width="23" height="40" rx="9.5" fill="#0b0a09" opacity="0"/>
+    </g>
+    <g id="fg1" transform="translate(312 750) rotate(-3)">
+      <rect x="-12.0" y="-58" width="24" height="66" rx="10.0" fill="#1c1a17"/>
+      <rect x="-11.0" y="-102" width="22" height="50" rx="11.0" fill="#1f1d19"/>
+      <line x1="-9.0" y1="-58" x2="9.0" y2="-58" stroke="#0e0d0b" stroke-width="2"/>
+      <path d="M10.0 -94 L10.0 0" stroke="#fbf4e2" stroke-width="1.2" opacity=".22"/>
+      <rect id="ft1" x="-12.0" y="-102" width="24" height="44" rx="10.0" fill="#0b0a09" opacity="0"/>
+    </g>
+    <g id="fg2" transform="translate(340 752) rotate(4)">
+      <rect x="-11.5" y="-55" width="23" height="63" rx="9.5" fill="#1c1a17"/>
+      <rect x="-10.5" y="-97" width="21" height="48" rx="10.5" fill="#1f1d19"/>
+      <line x1="-8.5" y1="-55" x2="8.5" y2="-55" stroke="#0e0d0b" stroke-width="2"/>
+      <path d="M9.5 -89 L9.5 0" stroke="#fbf4e2" stroke-width="1.2" opacity=".22"/>
+      <rect id="ft2" x="-11.5" y="-97" width="23" height="42" rx="9.5" fill="#0b0a09" opacity="0"/>
+    </g>
+    <g id="fg3" transform="translate(366 763) rotate(11)">
+      <rect x="-10.5" y="-44" width="21" height="52" rx="8.5" fill="#1c1a17"/>
+      <rect x="-9.5" y="-78" width="19" height="40" rx="9.5" fill="#1f1d19"/>
+      <line x1="-7.5" y1="-44" x2="7.5" y2="-44" stroke="#0e0d0b" stroke-width="2"/>
+      <path d="M8.5 -70 L8.5 0" stroke="#fbf4e2" stroke-width="1.2" opacity=".22"/>
+      <rect id="ft3" x="-10.5" y="-78" width="21" height="34" rx="8.5" fill="#0b0a09" opacity="0"/>
+    </g>
+  </g>
+  <rect x="268" y="864" width="132" height="16" fill="#cfc8b5" opacity=".85"/>
+  <rect x="324" y="861" width="20" height="22" rx="3" fill="#8e8774"/>
+  <path d="M292 906 c8 -12 22 -11 22 1 c0 8 -10 10 -12 4 M352 920 c8 -12 22 -11 22 1" stroke="#cfc8b5" stroke-width="1.4" fill="none" opacity=".7"/>
+  <g id="knuck" fill="none" stroke="#9fd6cf" stroke-width="2" opacity="0">
+    <circle cx="286" cy="760" r="9"/><circle cx="313" cy="752" r="9"/><circle cx="341" cy="754" r="9"/><circle cx="366" cy="764" r="9"/><circle cx="334" cy="872" r="13"/>
+  </g>
+</g>
+
+<!-- ══ eyelids ══ -->
+<path id="lidT" d="M-20 -20 L560 -20 L560 480 Q270 560 -20 480 Z" fill="#000"/>
+<path id="lidB" d="M-20 980 L560 980 L560 480 Q270 400 -20 480 Z" fill="#000"/>
+
+<!-- ══ memory fragments ══ -->
+<g id="mems">
+  <g id="fr0"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mCity" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr1"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mBattle" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr2"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mSquad" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr3"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mBattle" x="-100" y="-65" width="200" height="130" transform="scale(-1 1)"/></g>
+  <g id="fr4"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mHit" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr5"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mCity" x="-100" y="-65" width="200" height="130" transform="scale(-1 1)"/></g>
+</g>
+<circle id="core" cx="270" cy="420" r="6" fill="#f3ecda" opacity="0"/>
+<circle id="ring" cx="270" cy="420" r="40" fill="none" stroke="#f3ecda" stroke-width="2" opacity="0"/>
+
+<!-- ══ calibration ══ -->
+<g id="calib" opacity="0" stroke="#dad4bb" fill="none">
+  <line x1="270" y1="300" x2="270" y2="540" stroke-width="1" opacity=".5"/><line x1="150" y1="420" x2="390" y2="420" stroke-width="1" opacity=".5"/>
+  <circle id="c1" cx="270" cy="420" r="30" stroke-width="1.5"/><circle id="c2" cx="270" cy="420" r="60" stroke-width="1.5"/><circle id="c3" cx="270" cy="420" r="90" stroke-width="1.5"/>
+  <polyline id="wave" points="" stroke-width="1.5" stroke="#9fd6cf"/>
+  <g id="horizon"><line x1="100" y1="420" x2="440" y2="420" stroke-width="2"/><line x1="250" y1="410" x2="250" y2="430" stroke-width="2"/><line x1="290" y1="410" x2="290" y2="430" stroke-width="2"/></g>
+</g>
+
+<!-- ══ HUD frame (visor) ══ -->
+<g id="frame" stroke="#dad4bb" stroke-width="2" fill="none" opacity="0">
+  <path d="M24 120 L24 92 L52 92"/><path d="M488 92 L516 92 L516 120"/><path d="M24 860 L24 888 L52 888"/><path d="M488 888 L516 888 L516 860"/>
+  <circle cx="270" cy="420" r="5" stroke-width="1.5"/><line x1="270" y1="400" x2="270" y2="410"/><line x1="270" y1="430" x2="270" y2="440"/><line x1="250" y1="420" x2="260" y2="420"/><line x1="280" y1="420" x2="290" y2="420"/>
+</g>
+<rect id="flash" x="0" y="0" width="540" height="960" fill="#fffaf0" opacity="0"/>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top" id="topP"><span><b></b> REBOOT SEQUENCE // UNIT 7E-04</span><span id="clock">T+00:00</span></div>
+  <div class="topline hud" id="topL"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:292px;">
+    <div class="hd"><span>SYSTEM LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="mem" id="memT" style="opacity:0;">RESTORING MEMORY<b id="memP">0%</b></div>
+  <div class="cal" id="calT" style="opacity:0;">
+    <div><span>OPTICS</span><i id="k1">--</i></div>
+    <div><span>AUDIO</span><i id="k2">--</i></div>
+    <div><span>GYRO</span><i id="k3">--</i></div>
+  </div>
+  <div class="panel hud" id="abP" style="right:18px;top:54px;width:190px;opacity:0;">
+    <div class="hd"><span>ABILITY TEST</span><span id="abN">0/6</span></div>
+    <div class="bd" style="padding:4px 6px;">
+      <svg viewBox="0 0 178 150" width="178" height="150">
+        <g id="radarGrid" fill="none" stroke="#3d382c" stroke-width="1" opacity=".35"></g>
+        <polygon id="radar" points="" fill="#3d382c" fill-opacity=".25" stroke="#3d382c" stroke-width="1.5"/>
+        <g id="radarLbl" font-family="STM" font-size="8" fill="#3d382c"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="sub" id="subP" style="opacity:0;"><div class="who">TECHNICIAN</div><div class="say" id="say"></div></div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">SIGNAL LOST</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready" id="ready" style="opacity:0;top:800px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">הזיכרון שוחזר בגוף חדש · חזור לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E;
+  var DUR = 27;
+
+  // radar
+  var AX = ['MOBILITY', 'STRENGTH', 'SENSORS', 'COMBAT', 'SYNC', 'REFLEX'], VAL = [0.82, 0.7, 0.9, 0.76, 0.95, 0.86];
+  var RC = [89, 78], RR = 52;
+  function rp(i, f) { var a = -Math.PI / 2 + i * Math.PI / 3; return [RC[0] + Math.cos(a) * RR * f, RC[1] + Math.sin(a) * RR * f]; }
+  (function () {
+    var g = '', l = '';
+    for (var k = 1; k <= 3; k++) {
+      var pts = [];
+      for (var i = 0; i < 6; i++) { var p = rp(i, k / 3); pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1)); }
+      g += '<polygon points="' + pts.join(' ') + '"/>';
+    }
+    for (var j = 0; j < 6; j++) {
+      var q = rp(j, 1), lp = rp(j, 1.32);
+      g += '<line x1="' + RC[0] + '" y1="' + RC[1] + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '"/>';
+      l += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 3).toFixed(1) + '" text-anchor="middle">' + AX[j] + '</text>';
+    }
+    $('radarGrid').innerHTML = g; $('radarLbl').innerHTML = l;
+  })();
+
+  // memory fragments: scattered position → assembled grid slot
+  var FR = [
+    { t: 2.5, x: 150, y: 250, r: -9, s: 0.95, gx: 202, gy: 352 },
+    { t: 3.1, x: 380, y: 330, r: 7, s: 1.05, gx: 338, gy: 352 },
+    { t: 3.7, x: 190, y: 520, r: 5, s: 0.9, gx: 202, gy: 436 },
+    { t: 4.2, x: 400, y: 600, r: -6, s: 0.85, gx: 338, gy: 436 },
+    { t: 4.8, x: 270, y: 400, r: 3, s: 1.2, gx: 202, gy: 520 },
+    { t: 5.3, x: 120, y: 690, r: -4, s: 0.8, gx: 338, gy: 520 }
+  ];
+
+  var LOG = [
+    [0.7, '&gt; CRITICAL DAMAGE', 'hot'],
+    [1.4, '&gt; UNIT 7E-04: SIGNAL LOST', 'hot'],
+    [2.3, '&gt; BLACK BOX DETECTED'],
+    [3.0, '&gt; RESTORING MEMORY...'],
+    [7.1, '&gt; MEMORY 100%', 'ok'],
+    [9.4, '&gt; CALIBRATING SENSES'],
+    [12.4, '&gt; OPTICS ONLINE', 'ok'],
+    [17.4, '&gt; MOTOR CONTROL'],
+    [20.4, '&gt; ABILITY TEST: PASS', 'ok'],
+    [21.8, '&gt; REACTIVATION COMPLETE', 'ok']
+  ];
+  var SAY = [[14.8, 17.6, 'שומעים אותי?'], [20.0, 22.6, 'יופי. ברוך שובך.']];
+  var logEl = $('log');
+
+  function noise(ctx, t, amt) {
+    if (amt <= 0) return;
+    var f = Math.floor(t * 24);
+    for (var i = 0; i < 26; i++) {
+      var y = DFX.rnd(f * 31 + i) * 960, h = 1 + DFX.rnd(f * 17 + i) * 6;
+      ctx.globalAlpha = amt * (0.08 + 0.22 * DFX.rnd(f * 7 + i));
+      ctx.fillStyle = DFX.rnd(f + i * 3) > 0.85 ? '#d4503a' : '#dad4bb';
+      ctx.fillRect(0, y, 540, h);
+    }
+    for (var k = 0; k < 220; k++) {
+      ctx.globalAlpha = amt * 0.5 * DFX.rnd(f * 13 + k);
+      ctx.fillStyle = '#dad4bb';
+      ctx.fillRect(DFX.rnd(f * 5 + k * 2) * 540, DFX.rnd(f * 3 + k * 7) * 960, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+
+  // ── tiny 3D renderer: room box x∈[-3,3] y∈[0,3] z∈[-1.5,3.5] (metres) ──
+  var F = 380;
+  function camP(P, C) {
+    var dx = P[0] - C.x, dy = P[1] - C.y, dz = P[2] - C.z, sp = Math.sin(C.p), cp = Math.cos(C.p);
+    return [dx, dy * cp - dz * sp, dy * sp + dz * cp];
+  }
+  function scr(c) { return [270 + F * c[0] / c[2], 480 - F * c[1] / c[2]]; }
+  var NEAR = 0.05;
+  function poly(pts, C) {
+    var cs = [], out = [], i;
+    for (i = 0; i < pts.length; i++) cs.push(camP(pts[i], C));
+    for (i = 0; i < cs.length; i++) {
+      var a = cs[i], b = cs[(i + 1) % cs.length], ina = a[2] >= NEAR, inb = b[2] >= NEAR;
+      if (ina) out.push(a);
+      if (ina !== inb) { var k = (NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR]); }
+    }
+    if (out.length < 3) return '';
+    var d = '';
+    for (i = 0; i < out.length; i++) { var q = scr(out[i]); d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }
+    return d + 'Z';
+  }
+  function seg(a3, b3, C) {
+    var a = camP(a3, C), b = camP(b3, C);
+    if (a[2] < NEAR && b[2] < NEAR) return '';
+    if (a[2] < NEAR) { var k = (NEAR - a[2]) / (b[2] - a[2]); a = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR]; }
+    if (b[2] < NEAR) { var k2 = (NEAR - b[2]) / (a[2] - b[2]); b = [b[0] + (a[0] - b[0]) * k2, b[1] + (a[1] - b[1]) * k2, NEAR]; }
+    var p = scr(a), q = scr(b);
+    return 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+  }
+  function quadX(x, y0, y1, z0, z1) { return [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]]; }
+  function quadY(y, x0, x1, z0, z1) { return [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]; }
+  function quadZ(z, x0, x1, y0, y1) { return [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]; }
+  function circZ(z, cx, cy, r) { var a = []; for (var i = 0; i < 28; i++) { var t = i / 28 * 6.2832; a.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r, z]); } return a; }
+  var X0 = -3, X1 = 3, Y1 = 3, Z0 = -1.5, Z1 = 3.5;
+  function drawRoom(C, TP, t) {
+    var h = '', i, d;
+    function fill(pts, col, extra) { var dd = poly(pts, C); if (dd) h += '<path d="' + dd + '" fill="' + col + '"' + (extra || '') + '/>'; }
+    function lines(list, col, w, extra) { var dd = ''; for (var j = 0; j < list.length; j++) dd += seg(list[j][0], list[j][1], C); if (dd) h += '<path d="' + dd + '" stroke="' + col + '" stroke-width="' + w + '" fill="none"' + (extra || '') + '/>'; }
+    // surfaces (convex room: no overlap between them)
+    fill(quadY(0, X0, X1, Z0, Z1), '#3a362e');
+    fill(quadY(Y1, X0, X1, Z0, Z1), '#6d675a');
+    fill(quadX(X0, 0, Y1, Z0, Z1), '#57524a');
+    fill(quadX(X1, 0, Y1, Z0, Z1), '#5c574d');
+    fill(quadZ(Z0, X0, X1, 0, Y1), '#4c4840');
+    fill(quadZ(Z1, X0, X1, 0, Y1), '#66604f');
+    // ceiling panel grid
+    var L = [];
+    for (var gx = -3; gx <= 3.01; gx += 0.75) L.push([[gx, Y1, Z0], [gx, Y1, Z1]]);
+    for (var gz = Z0; gz <= Z1 + 0.01; gz += 0.75) L.push([[X0, Y1, gz], [X1, Y1, gz]]);
+    lines(L, '#5a554a', 1.5);
+    // floor grid
+    L = [];
+    for (gx = -3; gx <= 3.01; gx += 1) L.push([[gx, 0, Z0], [gx, 0, Z1]]);
+    for (gz = Z0; gz <= Z1 + 0.01; gz += 1) L.push([[X0, 0, gz], [X1, 0, gz]]);
+    lines(L, '#2f2c26', 1.5);
+    // wall trims + corner edges
+    lines([[[X0, 2.4, Z0], [X0, 2.4, Z1]], [[X1, 2.4, Z0], [X1, 2.4, Z1]], [[X0, 2.4, Z1], [X1, 2.4, Z1]], [[X0, 2.4, Z0], [X1, 2.4, Z0]],
+           [[X0, 0, Z1], [X0, Y1, Z1]], [[X1, 0, Z1], [X1, Y1, Z1]], [[X0, 0, Z0], [X0, Y1, Z0]], [[X1, 0, Z0], [X1, Y1, Z0]],
+           [[X0, Y1, Z0], [X0, Y1, Z1]], [[X1, Y1, Z0], [X1, Y1, Z1]], [[X0, Y1, Z1], [X1, Y1, Z1]], [[X0, Y1, Z0], [X1, Y1, Z0]]], '#47433a', 2);
+    // ceiling pipes
+    lines([[[-2.6, 2.85, Z0], [-2.6, 2.85, Z1]], [[2.5, 2.88, Z0], [2.5, 2.88, Z1]]], '#3d392f', 7, ' stroke-linecap="round"');
+    // front wall: bay door + emblem plate
+    fill(quadZ(Z1 - 0.01, -0.65, 0.65, 0, 2.2), '#2e2a24');
+    lines([[[-0.65, 2.2, Z1 - 0.02], [0.65, 2.2, Z1 - 0.02]], [[-0.65, 0, Z1 - 0.02], [-0.65, 2.2, Z1 - 0.02]], [[0.65, 0, Z1 - 0.02], [0.65, 2.2, Z1 - 0.02]],
+           [[-0.65, 0.7, Z1 - 0.02], [0.65, 0.7, Z1 - 0.02]], [[-0.65, 1.4, Z1 - 0.02], [0.65, 1.4, Z1 - 0.02]]], '#4a453b', 2);
+    fill(circZ(Z1 - 0.01, 1.75, 1.7, 0.62), '#8e8774');
+    fill(circZ(Z1 - 0.02, 1.75, 1.7, 0.52), '#5e594c');
+    // terminal cabinet on the left wall
+    fill(quadX(X0 + 0.02, 0, 1.4, 0.6, 2.0), '#3d392f');
+    fill(quadX(X0 + 0.03, 0.85, 1.3, 0.8, 1.8), '#1c1915');
+    fill(quadX(X0 + 0.04, 0.95, 1.0, 0.9, 1.5), '#9fd6cf', ' opacity=".6"');
+    // scanner rig hanging over the table
+    lines([[[-0.9, Y1, 0.9], [-0.9, 2.45, 0.9]]], '#2b2822', 6);
+    fill(quadY(2.4, -1.15, -0.65, 0.75, 1.05), '#2b2822');
+    fill(quadY(2.39, -0.95, -0.85, 0.85, 0.95), '#d4503a');
+    // lamps (bright strips on the ceiling) + glow
+    var lamps = [[0.3, 1.3], [2.1, 3.1], [-1.2, -0.2]], g = '';
+    for (i = 0; i < lamps.length; i++) {
+      fill(quadY(Y1 - 0.02, -0.45, 0.45, lamps[i][0], lamps[i][1]), '#f6f0e0');
+      var cc = camP([0, Y1 - 0.05, (lamps[i][0] + lamps[i][1]) / 2], C);
+      if (cc[2] > 0.15) { var sp = scr(cc); g += '<circle cx="' + sp[0].toFixed(1) + '" cy="' + sp[1].toFixed(1) + '" r="' + (F * 1.0 / cc[2]).toFixed(1) + '" fill="url(#lampG)" opacity=".55"/>'; }
+    }
+    $('room').innerHTML = h; $('glows').innerHTML = g;
+    // emblem symbol on the wall plate
+    var ec = camP([1.75, 1.7, Z1 - 0.03], C), eu = $('embU');
+    if (ec[2] > 0.3) { var es = scr(ec), ew = F * 0.86 / ec[2]; eu.setAttribute('x', (es[0] - ew / 2).toFixed(1)); eu.setAttribute('y', (es[1] - ew / 2).toFixed(1)); eu.setAttribute('width', ew.toFixed(1)); eu.setAttribute('height', ew.toFixed(1)); eu.style.display = ''; }
+    else eu.style.display = 'none';
+    // technician (head billboard, scaled by distance)
+    var tc = camP(TP, C), tb = $('techB');
+    if (tc[2] > 0.12) { var ts = scr(tc), k = (F * 0.15 / tc[2]) / 74; tb.setAttribute('transform', 'translate(' + (ts[0] - 452 * k).toFixed(1) + ' ' + (ts[1] - 520 * k).toFixed(1) + ') scale(' + k.toFixed(3) + ')'); tb.style.display = ''; }
+    else tb.style.display = 'none';
+  }
+
+  function render(t, ctx) {
+    // ── 1. signal lost: static ──
+    var st = K(t, [[0, 1], [1.8, 0.8], [2.4, 0.25, 'out'], [6.4, 0.25], [7.0, 0, 'out'], [8.6, 0], [8.7, 0.9, 'lin'], [9.2, 0, 'out']]);
+    noise(ctx, t, st);
+
+    // ── 2. memory fragments flicker in, drift, then assemble ──
+    var asm = E.io(P(t, 6.5, 7.6)), shrink = E.heavy(P(t, 7.8, 8.6));
+    for (var i = 0; i < FR.length; i++) {
+      var f = FR[i], el = $('fr' + i);
+      var on = t < f.t ? 0 : t < f.t + 0.35 ? DFX.flick(t, 0.05, i * 9, 0.55) : 1;
+      if (t > 5.8 && t < 6.5) on *= (DFX.rnd(Math.floor(t * 20) + i) > 0.15 ? 1 : 0.2);
+      var drift = (t - f.t) * 4;
+      var x = f.x + (f.gx - f.x) * asm, y = f.y + drift * (1 - asm) + (f.gy - f.y) * asm;
+      var r = f.r * (1 - asm), s = (f.s + (0.6 - f.s) * asm) * (1 - shrink);
+      x = x + (270 - x) * shrink; y = y + (420 - y) * shrink;
+      el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(2) + ') scale(' + Math.max(s, 0.001).toFixed(3) + ')');
+      op(el, on * (1 - P(t, 8.4, 8.6)));
+    }
+    op('memT', P(t, 2.9, 3.2) * (1 - P(t, 7.6, 7.9)));
+    DFX.text('memP', Math.round(100 * P(t, 3.0, 7.0)) + '%');
+    var cA = P(t, 8.3, 8.6) * (1 - P(t, 8.8, 9.0));
+    op('core', cA); DFX.attr('ring', 'r', (20 + 260 * E.out(P(t, 8.6, 9.3))).toFixed(1)); op('ring', P(t, 8.55, 8.65) * (1 - P(t, 8.9, 9.3)));
+    op('flash', K(t, [[8.55, 0], [8.65, 0.9, 'lin'], [9.4, 0, 'out']]));
+
+    // ── 3. calibration ──
+    var cal = P(t, 9.3, 9.6) * (1 - P(t, 12.0, 12.4));
+    op('calib', cal); op('calT', cal);
+    for (var c = 1; c <= 3; c++) {
+      var ph = (Math.max(0, t - 9.3) * 0.9 + c / 3) % 1;
+      DFX.attr('c' + c, 'r', (20 + ph * 110).toFixed(1));
+      $('c' + c).style.opacity = (1 - ph) * (t < 10.4 ? 1 : 0.35);
+    }
+    var amp = t < 10.4 ? 4 : t < 11.2 ? 26 : 10, pts = [];
+    for (var w = 0; w <= 60; w++) {
+      var wx = 120 + w * 5, n = Math.sin(w * 0.9 + t * 14) * Math.sin(w * 0.23 + t * 3);
+      pts.push(wx + ',' + (560 + n * amp * (t > 10.4 ? 1 : 0.4)).toFixed(1));
+    }
+    DFX.attr('wave', 'points', pts.join(' '));
+    var hz = K(t, [[9.3, 14], [11.2, 14], [11.6, -6, 'out'], [11.9, 0, 'out']]);
+    tr('horizon', 0, 0, hz, 270, 420); op('horizon', P(t, 11.0, 11.2));
+    var ks = [[10.4, 'k1'], [11.2, 'k2'], [11.95, 'k3']];
+    for (var q = 0; q < 3; q++) {
+      var kel = $(ks[q][1]), okk = t >= ks[q][0];
+      var ksv = okk ? 'OK' : (t > ks[q][0] - 0.8 ? (DFX.flick(t, 0.08, q) ? '··' : '·') : '--');
+      if (kel._t !== ksv) { kel.textContent = ksv; kel._t = ksv; kel.style.color = okk ? '#9fc79a' : '#dad4bb'; }
+    }
+
+    // ── 4. eyes open: blink, blur → focus ──
+    var lid = K(t, [[12.3, 0], [12.9, 0.3, 'out'], [13.3, 0.25], [13.5, 0, 'io'], [13.9, 0], [14.8, 1, 'out']]);
+    var lo = lid * 520;
+    tr('lidT', 0, -lo); tr('lidB', 0, lo);
+    op('lidT', t < 12.2 ? 0 : 1); op('lidB', t < 12.2 ? 0 : 1);
+    op('view', t < 12.2 ? 0 : 1);
+    var blur = K(t, [[12.3, 14], [14.0, 9], [16.2, 0, 'out']]);
+    $('view').style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
+    // camera: lying on the table looking up → sits up and looks ahead
+    var up = E.heavy(P(t, 21.6, 23.6)), breathe = Math.sin(t * 0.9) * 0.6;
+    var C = { x: 0, y: 1.0 + 0.45 * up, z: 0.35 * up, p: (86 - 80 * up + breathe) * Math.PI / 180 };
+    // technician: leans in, then steps aside as you sit up
+    var TP = [K(t, [[12.3, 0.62], [15.0, 0.42, 'out'], [21.4, 0.42], [23.4, 1.5, 'io']]),
+              K(t, [[12.3, 1.95], [15.0, 1.72, 'out']]) + Math.sin(t * 1.2) * 0.01,
+              K(t, [[12.3, 0.5], [15.0, 0.28, 'out'], [21.4, 0.28], [23.4, -0.2, 'io']])];
+    drawRoom(C, TP, t);
+    op('techVisor', 0.8 + 0.2 * DFX.flick(t, 0.6, 3, 0.85)); op('techVisorG', 0.4 + 0.15 * Math.sin(t * 2));
+    op('techLed', DFX.flick(t, 0.45, 5, 0.6));
+    op('frame', P(t, 14.6, 15.0));
+
+    // ── 5. the hand ──
+    // the arm comes in from the shoulder (bottom corner), fingers toward the centre;
+    // it lowers out of view as the unit sits up
+    var hk = K(t, [[0, 1], [17.2, 1], [18.1, 0, 'out'], [21.3, 0], [22.2, 1, 'io']]);
+    var hr = 30 + K(t, [[17.2, -6], [18.1, 0, 'out']]) + Math.sin(t * 1.1) * 0.8;
+    var hx = -110 - hk * 320, hy = -120 + hk * 600;
+    // left hand (mirrored), coming from the left shoulder so it stays clear of the technician
+    $('hand').setAttribute('transform', 'translate(' + hx.toFixed(1) + ' ' + hy.toFixed(1) + ') rotate(' + hr.toFixed(2) + ' 330 960) translate(660 0) scale(-1 1)');
+    var curl = K(t, [[18.6, 0], [19.1, 1, 'out'], [19.5, 1], [19.9, 0, 'out'], [20.2, 0], [20.5, 1, 'out'], [21.0, 0.2, 'out']]);
+    var FG = [[284,758,-9],[312,750,-3],[340,752,4],[366,763,11]];
+    for (var fi = 0; fi < 4; fi++) {
+      var cf = DFX.clamp(curl * (1 + (fi - 1.5) * 0.08), 0, 1);
+      $('fg' + fi).setAttribute('transform', 'translate(' + FG[fi][0] + ' ' + (FG[fi][1] + cf * 6) + ') rotate(' + (FG[fi][2] * (1 - 0.6 * cf)).toFixed(2) + ') scale(1 ' + (1 - cf * 0.6).toFixed(3) + ')');
+      op('ft' + fi, cf * 0.75);
+    }
+    $('thumb').setAttribute('transform', 'translate(' + (274 + curl * 18) + ' ' + (836 - curl * 6) + ') rotate(' + (-40 + curl * 52).toFixed(2) + ') scale(1 ' + (1 - curl * 0.3).toFixed(3) + ')');
+    op('knuck', P(t, 18.2, 18.5) * (1 - P(t, 21.2, 21.6)) * (t < 18.5 ? DFX.flick(t, 0.05, 4, 0.6) : 1));
+
+    // ── dust in the lamp light ──
+    if (t > 13) DFX.dust(ctx, t, { n: 36, x: 40, y: 120, w: 460, h: 700, seed: 21, color: '#fbf4e2', alpha: 0.45 * P(t, 14, 16) });
+
+    // ── glitch hits ──
+    var g = (t > 1.7 && t < 1.9) || (t > 6.0 && t < 6.2) || (t > 12.25 && t < 12.4) || (t > 24.0 && t < 24.12);
+    $('world').style.transform = g ? 'translate(' + ((DFX.rnd(Math.floor(t * 40)) - 0.5) * 16).toFixed(1) + 'px,0)' : '';
+
+    // ── HUD ──
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [], j;
+    for (j = 0; j < LOG.length; j++) if (t >= LOG[j][0]) shown.push(LOG[j]);
+    DFX.log(logEl, t, shown.slice(-5));
+    op('logP', P(t, 0.5, 0.8) * (t < 1.4 ? DFX.flick(t, 0.07, 1, 0.7) : 1));
+    var say = '', sa = 0;
+    for (j = 0; j < SAY.length; j++) if (t >= SAY[j][0] && t < SAY[j][1]) { say = SAY[j][2].slice(0, Math.floor((t - SAY[j][0]) * 18)); sa = P(t, SAY[j][0], SAY[j][0] + 0.2) * (1 - P(t, SAY[j][1] - 0.3, SAY[j][1])); }
+    DFX.text('say', say); op('subP', sa);
+    op('abP', P(t, 18.4, 18.7) * (1 - P(t, 23.4, 23.7)));
+    var rpts = [], nAx = 0;
+    for (j = 0; j < 6; j++) {
+      var fv = E.out(P(t, 18.8 + j * 0.25, 19.6 + j * 0.25)) * VAL[j];
+      if (fv >= VAL[j] - 0.01) nAx++;
+      var rq = rp(j, Math.max(fv, 0.04)); rpts.push(rq[0].toFixed(1) + ',' + rq[1].toFixed(1));
+    }
+    DFX.attr('radar', 'points', rpts.join(' ')); DFX.text('abN', nAx + '/6');
+    var phs = t < 2.3 ? 'SIGNAL LOST' : t < 9.2 ? 'MEMORY RESTORE' : t < 12.3 ? 'SENSOR CALIBRATION' : t < 17.2 ? 'VISUAL LINK' : t < 21.6 ? 'MOTOR CONTROL' : t < 23.8 ? 'REACTIVATION' : 'COMPLETE';
+    DFX.text('phase', phs);
+    var pc = Math.round(100 * P(t, 0.5, 23.6));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.5, 0.8) * (1 - P(t, 23.8, 24.1)));
+    var r0 = P(t, 24.0, 24.5), r1 = P(t, 24.15, 24.65), r2 = P(t, 24.35, 24.85);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'android';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>
