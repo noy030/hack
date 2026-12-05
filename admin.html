@@ -296,15 +296,16 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
 
     <div id="tab-deaths" class="tab-panel">
       <div class="section-title">עמדת מוות — דיווחים</div>
-      <div class="hint">כל סריקה של עמדת המוות נרשמת כאן. שורה מודגשת = שחקן קיבל קווסט / מידע / השלכה. סמני "טופל" כשהתייחסת.<br>
+      <div class="hint">כל מוות מגיע לכאן עם התראה — גם כשלא יצא כלום. שורה מודגשת = שחקן קיבל קווסט / מידע / השלכה. סמני "טופל" כשהתייחסת.<br>
         בלי קליטה הטלפון שומר את הדיווח ושולח לבד כשחוזרת קליטה. אם שחקן מגיע עם קוד — חפשי אותו כאן.</div>
       <div class="gen-row">
         <select id="death-filter">
           <option value="open">לא טופלו</option>
-          <option value="out">רק עם תוצאה</option>
           <option value="all">הכל</option>
+          <option value="out">רק עם תוצאה</option>
         </select>
         <input id="death-search" placeholder="חיפוש שם / קוד" style="width:160px"/>
+        <button class="action-btn ok" id="death-ackall">✓ סמני הכל כטופל</button>
         <button class="action-btn ok" id="death-qr">🖨 הדפס QR לשתי העמדות</button>
         <button class="action-btn ok" id="death-qr-m">⬇ QR מכונות</button>
         <button class="action-btn ok" id="death-qr-a">⬇ QR אנדרואידים</button>
@@ -851,7 +852,7 @@ function fetchDeaths() {
     var h = JSON.stringify(d);
     if (h !== _lastDeath) {
       if (_lastDeath !== null) keys(d).forEach(function (id) {
-        if (!deathsData[id] && d[id] && d[id].type) showDeathToast(d[id]);
+        if (!deathsData[id] && d[id]) showDeathToast(d[id]);
       });
       _lastDeath = h; deathsData = d;
     }
@@ -859,19 +860,19 @@ function fetchDeaths() {
   });
 }
 function showDeathToast(r) {
-  $('toast-title').textContent = '☠ ' + (r.side === 'machine' ? 'מכונה' : 'אנדרואיד') + ' חזר/ה — ' + (DEATH_NAMES[r.type] || '');
+  $('toast-title').textContent = '☠ ' + (r.side === 'machine' ? 'מכונה' : 'אנדרואיד') + ' מת/ה · מוות #' + r.n + (r.type ? ' — ' + DEATH_NAMES[r.type] : '');
   $('toast-name').textContent = r.name || '—';
-  $('toast-box').textContent = (r.title || '') + (r.code ? '  ·  ' + r.code : '');
+  $('toast-box').textContent = r.type ? (r.title || '') + (r.code ? '  ·  ' + r.code : '') : 'בלי תוצאה';
   var t = $('win-toast'); t.classList.add('show'); playWinSound();
   setTimeout(function () { t.classList.remove('show'); $('toast-title').textContent = '⚡ תיבה נפרצה!'; }, 6000);
 }
 function renderDeaths() {
   var f = $('death-filter').value, q = ($('death-search').value || '').toLowerCase();
   var list = keys(deathsData).map(function (id) { var r = deathsData[id]; r._id = id; return r; }).filter(function (r) { return r && r.ts; });
-  var open = list.filter(function (r) { return r.type && !deathAck[r._id]; }).length;
+  var open = list.filter(function (r) { return !deathAck[r._id]; }).length;
   var b = $('death-badge'); b.textContent = open; b.style.display = open ? 'inline-block' : 'none';
   list = list.filter(function (r) {
-    if (f === 'open' && (!r.type || deathAck[r._id])) return false;
+    if (f === 'open' && deathAck[r._id]) return false;
     if (f === 'out' && !r.type) return false;
     if (q && (String(r.name || '').toLowerCase().indexOf(q) < 0 && String(r.code || '').toLowerCase().indexOf(q) < 0)) return false;
     return true;
@@ -879,14 +880,20 @@ function renderDeaths() {
   list.sort(function (a, b2) { return b2.ts - a.ts; });
   if (!list.length) { $('deaths-body').innerHTML = '<tr><td colspan="7" class="empty">' + (f === 'open' ? 'אין דיווחים פתוחים' : 'אין רשומות') + '</td></tr>'; return; }
   $('deaths-body').innerHTML = list.map(function (r) {
-    var done = deathAck[r._id], cls = r.type ? (done ? 'drow-done' : 'drow-hot') : '';
+    var done = deathAck[r._id], cls = done ? 'drow-done' : (r.type ? 'drow-hot' : '');
     var outc = r.type ? '<span class="dtype ' + esc(r.type) + '">' + esc(DEATH_NAMES[r.type] || r.type) + '</span>' + esc(r.title) + '<span class="dtext">' + esc(r.text) + '</span>' : '<span style="color:var(--mid)">—</span>';
     return '<tr class="' + cls + '"><td>' + esc(timeAgo(r.ts)) + '</td><td>' + esc(r.name) + '</td><td>' + (r.side === 'machine' ? '⚙ מכונות' : '◇ אנדרואידים') + '</td>' +
       '<td>' + esc(r.n) + '</td><td>' + outc + '</td><td style="letter-spacing:2px">' + esc(r.code || '') + '</td><td>' +
-      (r.type ? (done ? '<button class="action-btn" data-act="d-unack" data-id="' + esc(r._id) + '">בטל</button>' : '<button class="action-btn ok" data-act="d-ack" data-id="' + esc(r._id) + '">✓ טופל</button>') : '') + '</td></tr>';
+      (done ? '<button class="action-btn" data-act="d-unack" data-id="' + esc(r._id) + '">בטל</button>' : '<button class="action-btn ok" data-act="d-ack" data-id="' + esc(r._id) + '">✓ טופל</button>') + '</td></tr>';
   }).join('');
 }
 $('death-filter').addEventListener('change', renderDeaths);
+$('death-ackall').addEventListener('click', function () {
+  var upd = {};
+  keys(deathsData).forEach(function (id) { if (!deathAck[id]) upd[id] = true; });
+  if (!keys(upd).length) return;
+  db('PATCH', 'deathAck', upd, function (st) { if (st === 200) { for (var k in upd) deathAck[k] = true; renderDeaths(); } });
+});
 $('death-search').addEventListener('input', renderDeaths);
 document.addEventListener('click', function (e) {
   var t = e.target, act = t.getAttribute && t.getAttribute('data-act'), id = t.getAttribute && t.getAttribute('data-id');

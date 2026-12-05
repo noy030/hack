@@ -132,13 +132,14 @@ var HTB = (function () {
     publicGet('boxCodesEnc', function (st, d) { if (st === 200) lsPut('htb_enc', d || {}); one(st); });
     publicGet('helpCodeHashes', function (st, d) { if (st === 200) lsPut('htb_hashes', d || {}); one(st); });
     // death-station content edited in the admin panel — kept on the phone for offline use
-    publicGet('deathPool', function (st, d) { if (st === 200) lsPut('dth_pool', d || {}); });
+    publicGet('deathPool', function (st, d) { if (st === 200) { lsPut('dth_pool', d || {}); lsSet('dth_pool_at', String(Date.now())); } });
   }
   function syncInfo() {
     return {
       synced: parseInt(lsGet('htb_synced') || '0', 10),
       boxes: Object.keys(lsJSON('htb_enc', {})).length,
-      helpCodes: Object.keys(lsJSON('htb_hashes', {})).length
+      helpCodes: Object.keys(lsJSON('htb_hashes', {})).length,
+      deathPool: !!lsGet('dth_pool_at')
     };
   }
   function attemptsKey() { return 'htb_attempts_' + S.box; }
