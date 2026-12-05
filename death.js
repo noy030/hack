@@ -22,6 +22,16 @@
   function pullPool() {
     if (navigator.onLine === false) return;
     http('GET', FB_URL + '/deathPool.json', null, null, function (st, x) { if (st === 200) P('dth_pool', x || {}); }, 8000);
+    http('GET', FB_URL + '/deadNames.json', null, null, function (st, x) { if (st === 200) P('dth_dead', x || {}); }, 8000);
+  }
+  // names of other fallen units of this camp — the factory rebuilds you from their parts
+  function donors() {
+    var all = J('dth_dead', {}), me = (g('htb_name') || '').toLowerCase(), list = [], k, x;
+    for (k in all) { x = all[k]; if (x && x.name && x.side === SIDE && String(x.name).toLowerCase() !== me && k !== auth.uid) list.push(x); }
+    list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    var out = [];
+    for (var i = 0; i < list.length && out.length < 8; i++) if (out.indexOf(list[i].name) < 0) out.push(list[i].name);
+    return out;
   }
   var LS = window.localStorage;
   var TXT = SIDE === 'machine'
@@ -100,7 +110,10 @@
         db('PUT', 'deathLog/' + id, rec, function (st) {
           if (st === 200) {
             var p = J('dth_pending', {}); delete p[id]; P('dth_pending', p);
-            if (!rec.test) db('PATCH', 'players/' + auth.uid, { name: rec.name, deaths: rec.n, lastDeath: rec.ts, lastSeen: Date.now() });
+            if (!rec.test) {
+              db('PATCH', 'players/' + auth.uid, { name: rec.name, deaths: rec.n, lastDeath: rec.ts, lastSeen: Date.now() });
+              db('PUT', 'deadNames/' + auth.uid, { name: rec.name, side: rec.side, ts: rec.ts });
+            }
           }
           if (--left === 0) { flushing = false; status(); }
         });
@@ -248,9 +261,14 @@
       audio.preload = 'auto';
       var pp = audio.play(); if (pp && pp['catch']) pp['catch'](function () {});
     } catch (e) { audio = null; }
+    // every death looks different: damage / memories / lines follow the death number
+    if (window.__setVariant && current) {
+      var vn = current.test ? 1 + Math.floor(Math.random() * 5) : (current.n || 1);
+      window.__setVariant({ n: vn, seed: (current.ts || Date.now()) % 233280, donors: donors() });
+    }
     player.onEnd = function () { showOutcome(current); };
     player.play(audio ? function () { return audio.currentTime || 0; } : null);
-    var canSkip = TEST || parseInt(g('dth_count') || '0', 10) > 1;
+    var canSkip = TEST;   // the video is the respawn timer — players can't skip it
     if (canSkip) setTimeout(function () { if (out.style.display !== 'flex') skip.style.display = 'block'; }, CFG.skipAfterSec * 1000);
   }
   skip.onclick = function () {

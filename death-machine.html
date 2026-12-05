@@ -109,17 +109,26 @@
   <circle cx="245" cy="696" r="9" fill="#6f6754"/>
   <rect x="237" y="700" width="16" height="48" rx="4" fill="#a89c7e"/>
   <rect x="227" y="746" width="32" height="13" rx="3" fill="#5a5244"/>
-  <!-- right thigh stub + torn wires -->
+  <!-- right thigh; lower leg is either the original or missing -->
   <rect x="271" y="640" width="18" height="52" rx="4" fill="#a89c7e"/>
-  <circle cx="280" cy="694" r="8" fill="#1a1713" stroke="#6f6754" stroke-width="2"/>
-  <path id="wiresLeg" d="M278 700 q-4 12 2 22 M283 700 q6 10 2 18" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  <g id="legR_ok">
+    <circle cx="280" cy="696" r="9" fill="#6f6754"/>
+    <rect x="272" y="700" width="16" height="48" rx="4" fill="#a89c7e"/>
+    <rect x="266" y="746" width="32" height="13" rx="3" fill="#5a5244"/>
+  </g>
+  <g id="legR_miss">
+    <circle cx="280" cy="694" r="8" fill="#1a1713" stroke="#6f6754" stroke-width="2"/>
+    <path id="wiresLeg" d="M278 700 q-4 12 2 22 M283 700 q6 10 2 18" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  </g>
   <!-- pelvis + torso -->
   <rect x="226" y="620" width="72" height="24" rx="6" fill="#8f8670"/>
   <rect x="216" y="524" width="92" height="100" rx="16" fill="#b9ad8f"/>
   <rect x="232" y="546" width="60" height="40" rx="5" fill="#a39878"/>
   <g stroke="#8f8670" stroke-width="2"><line x1="240" y1="556" x2="284" y2="556"/><line x1="240" y1="566" x2="284" y2="566"/><line x1="240" y1="576" x2="270" y2="576"/></g>
-  <ellipse cx="276" cy="603" rx="11" ry="7" fill="#1a1713"/>
-  <path d="M266 600 l-8 -6 M286 606 l7 5 M276 596 l2 -9" stroke="#1a1713" stroke-width="1.5"/>
+  <g id="plate_miss">
+    <ellipse cx="276" cy="603" rx="11" ry="7" fill="#1a1713"/>
+    <path d="M266 600 l-8 -6 M286 606 l7 5 M276 596 l2 -9" stroke="#1a1713" stroke-width="1.5"/>
+  </g>
   <g fill="#8f8670"><circle cx="224" cy="532" r="2.5"/><circle cx="300" cy="532" r="2.5"/><circle cx="224" cy="616" r="2.5"/><circle cx="300" cy="616" r="2.5"/></g>
   <!-- left arm -->
   <g id="armL">
@@ -129,9 +138,22 @@
     <rect x="204" y="594" width="13" height="34" rx="5" fill="#a89c7e"/>
     <path d="M203 628 l-4 12 M210 630 l0 12 M217 628 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/>
   </g>
-  <!-- empty right socket -->
-  <circle cx="308" cy="546" r="9" fill="#1a1713" stroke="#8f8670" stroke-width="3"/>
-  <path id="wiresArm" d="M310 552 q8 18 -2 34 M306 553 q-6 14 0 26 M312 550 q14 10 10 24" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  <g id="armL_miss">
+    <circle cx="216" cy="546" r="9" fill="#1a1713" stroke="#8f8670" stroke-width="3"/>
+    <path id="wiresArmL" d="M214 552 q-8 18 2 34 M218 553 q6 14 0 26 M212 550 q-14 10 -10 24" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  </g>
+  <!-- right arm: original or missing -->
+  <g id="armR_ok">
+    <circle cx="308" cy="546" r="10" fill="#8f8670"/>
+    <rect x="307" y="548" width="14" height="40" rx="5" fill="#b2a688"/>
+    <circle cx="314" cy="590" r="7" fill="#6f6754"/>
+    <rect x="307" y="594" width="13" height="34" rx="5" fill="#a89c7e"/>
+    <path d="M307 628 l-4 12 M314 630 l0 12 M321 628 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="armR_miss">
+    <circle cx="308" cy="546" r="9" fill="#1a1713" stroke="#8f8670" stroke-width="3"/>
+    <path id="wiresArm" d="M310 552 q8 18 -2 34 M306 553 q-6 14 0 26 M312 550 q14 10 10 24" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  </g>
   <!-- head -->
   <g id="head">
     <rect x="254" y="514" width="16" height="13" fill="#6f6754"/>
@@ -139,12 +161,24 @@
     <rect x="226" y="464" width="72" height="13" rx="6" fill="#a39878"/>
     <circle cx="250" cy="495" r="14" fill="#2a2620"/>
     <circle cx="250" cy="495" r="10" fill="#14110e"/>
-    <circle id="lensGlow" cx="250" cy="495" r="26" fill="url(#amber)" opacity="0"/>
-    <circle id="lens" cx="250" cy="495" r="5.5" fill="#e0a040" opacity="0"/>
-    <circle cx="247" cy="492" r="1.6" fill="#fff6dc" opacity=".7"/>
+    <g id="lens_ok">
+      <circle id="lensGlow" cx="250" cy="495" r="26" fill="url(#amber)" opacity="0"/>
+      <circle id="lens" cx="250" cy="495" r="5.5" fill="#e0a040" opacity="0"/>
+      <circle cx="247" cy="492" r="1.6" fill="#fff6dc" opacity=".7"/>
+    </g>
+    <path id="lens_miss" d="M244 490 l-6 -8 M256 499 l7 5 M250 504 q-3 8 2 14 M247 497 q-8 4 -12 12" stroke="#8a5a3a" stroke-width="1.5" fill="none"/>
     <g stroke="#8f8670" stroke-width="2"><line x1="274" y1="488" x2="292" y2="488"/><line x1="274" y1="496" x2="292" y2="496"/><line x1="274" y1="504" x2="292" y2="504"/></g>
     <path d="M286 464 L292 448 L300 444" stroke="#6f6754" stroke-width="3" fill="none" stroke-linecap="round"/>
     <circle cx="300" cy="444" r="3.5" fill="#8f8670"/>
+  </g>
+  <!-- accumulated wear: shows from the 3rd / 4th death and stays after cleaning -->
+  <g id="scars" stroke="#3a2e22" stroke-width="1.6" fill="none" opacity="0">
+    <path d="M232 470 l10 8 l-4 6 M290 506 l-8 6 M222 534 l12 10 l-2 8 M300 560 l-10 4 l-4 10 M246 612 l8 -6"/>
+    <circle cx="238" cy="600" r="4" fill="#3a2e22" stroke="none"/><circle cx="284" cy="540" r="3" fill="#3a2e22" stroke="none"/>
+  </g>
+  <g id="scars2" stroke="#2e241a" stroke-width="2" fill="none" opacity="0">
+    <path d="M260 466 l-4 14 l6 6 M228 580 q10 4 14 14 M296 584 l-12 8 M240 656 l6 12 M274 528 l10 12"/>
+    <rect x="232" y="548" width="12" height="8" fill="#2e241a" stroke="none" opacity=".8"/>
   </g>
   <!-- grime (washed off top → bottom) -->
   <g id="grime" clip-path="url(#grimeClip)" fill="#3b2d20" opacity=".7">
@@ -171,20 +205,35 @@
 <!-- spare parts (world space: on the rack → in the grabber → on the unit) -->
 <g id="pArm">
   <circle cx="0" cy="0" r="10" fill="#9c917a"/>
-  <rect x="-7" y="3" width="14" height="40" rx="5" fill="#d6ccb0"/>
+  <rect class="pc" x="-7" y="3" width="14" height="40" rx="5" fill="#d6ccb0"/>
   <line x1="4" y1="8" x2="4" y2="38" stroke="#fffaf0" stroke-width="1.5" opacity=".7"/>
   <circle cx="0" cy="46" r="7" fill="#8f8670"/>
-  <rect x="-6" y="50" width="13" height="34" rx="5" fill="#cfc4a6"/>
+  <rect class="pc" x="-6" y="50" width="13" height="34" rx="5" fill="#cfc4a6"/>
   <path d="M-7 84 l-4 12 M0 86 l0 12 M7 84 l4 12" stroke="#6f6754" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="pArmL">
+  <circle cx="0" cy="0" r="10" fill="#9c917a"/>
+  <rect class="pc" x="-7" y="3" width="14" height="40" rx="5" fill="#d6ccb0"/>
+  <line x1="-4" y1="8" x2="-4" y2="38" stroke="#fffaf0" stroke-width="1.5" opacity=".7"/>
+  <circle cx="0" cy="46" r="7" fill="#8f8670"/>
+  <rect class="pc" x="-7" y="50" width="13" height="34" rx="5" fill="#cfc4a6"/>
+  <path d="M-7 84 l-4 12 M0 86 l0 12 M7 84 l4 12" stroke="#6f6754" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="pLens">
+  <circle class="pc" cx="0" cy="0" r="15" fill="#d6ccb0"/>
+  <circle cx="0" cy="0" r="10" fill="#14110e"/>
+  <circle id="pLensGlow" cx="0" cy="0" r="26" fill="url(#amber)" opacity="0"/>
+  <circle id="pLensL" cx="0" cy="0" r="5.5" fill="#e0a040" opacity="0"/>
+  <circle cx="-3" cy="-3" r="1.6" fill="#fff6dc" opacity=".8"/>
 </g>
 <g id="pLeg">
   <circle cx="0" cy="0" r="9" fill="#8f8670"/>
-  <rect x="-8" y="6" width="16" height="48" rx="4" fill="#d6ccb0"/>
+  <rect class="pc" x="-8" y="6" width="16" height="48" rx="4" fill="#d6ccb0"/>
   <line x1="4" y1="10" x2="4" y2="50" stroke="#fffaf0" stroke-width="1.5" opacity=".7"/>
   <rect x="-14" y="52" width="32" height="13" rx="3" fill="#7a705c"/>
 </g>
 <g id="pPlate">
-  <rect x="-17" y="-12" width="34" height="24" rx="4" fill="#d6ccb0"/>
+  <rect class="pc" x="-17" y="-12" width="34" height="24" rx="4" fill="#d6ccb0"/>
   <g fill="#9c917a"><circle cx="-12" cy="-7" r="1.8"/><circle cx="12" cy="-7" r="1.8"/><circle cx="-12" cy="7" r="1.8"/><circle cx="12" cy="7" r="1.8"/></g>
   <line x1="-12" y1="-1" x2="12" y2="-1" stroke="#fffaf0" stroke-width="1.2" opacity=".7"/>
 </g>
@@ -247,9 +296,9 @@
   <div class="panel hud" id="partP" style="right:18px;top:54px;width:190px;opacity:0;">
     <div class="hd"><span>WORK ORDER</span><span>◆</span></div>
     <div class="bd">
-      <div class="row"><span>R-ARM</span><span class="st" id="d1">--</span></div>
-      <div class="row"><span>R-LEG</span><span class="st" id="d2">--</span></div>
-      <div class="row"><span>CHASSIS</span><span class="st" id="d3">--</span></div>
+      <div class="row"><span id="wl1">R-ARM</span><span class="st" id="d1">--</span></div>
+      <div class="row"><span id="wl2">R-LEG</span><span class="st" id="d2">--</span></div>
+      <div class="row"><span id="wl3">CHASSIS</span><span class="st" id="d3">--</span></div>
       <div class="row"><span>CLEANING</span><span class="st" id="d4">--</span></div>
     </div>
   </div>
@@ -271,7 +320,7 @@
 <script>
 (function () {
   var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E;
-  var DUR = 29;
+  var DUR = 30;
   var REST = [262, 700];                      // where the unit hangs in the bay (center)
 
   function rot(x, y, a, cx, cy) {
@@ -300,22 +349,72 @@
     ctx.globalAlpha = 1;
   }
 
-  var LOG = [
-    [0.8, '&gt; INTAKE: 4 DAMAGED UNITS'],
-    [2.4, '&gt; UNIT 3K-118: FLAGGED', 'hot'],
-    [4.0, '&gt; TRANSFER TO REPAIR BAY'],
-    [8.4, '&gt; UNIT RECEIVED'],
-    [9.4, '&gt; DAMAGE 78% // PARTS MISSING', 'hot'],
-    [10.4, '&gt; R-ARM &lt;- STOCK #0417'],
-    [13.8, '&gt; R-LEG &lt;- STOCK #2291'],
-    [17.2, '&gt; CHASSIS PATCH'],
-    [19.4, '&gt; CLEANING CYCLE'],
-    [23.4, '&gt; SYSTEM CHECK: OK', 'ok'],
-    [24.3, '&gt; NETWORK LINK: OK', 'ok']
-  ];
+  // ═══ VARIANT: every death looks different (set by death.js through window.__setVariant) ═══
+  var PARTS = {
+    armR:  { id: 'pArm',   label: 'R-ARM',   local: [308, 546], weld: [10, 4],  big: 1 },
+    legR:  { id: 'pLeg',   label: 'R-LEG',   local: [280, 694], weld: [12, 4],  big: 1 },
+    armL:  { id: 'pArmL',  label: 'L-ARM',   local: [216, 546], weld: [8, 4],   big: 1 },
+    plate: { id: 'pPlate', label: 'CHASSIS', local: [276, 603], weld: [16, 6],  big: 0 },
+    lens:  { id: 'pLens',  label: 'OPTIC',   local: [250, 495], weld: [18, 2],  big: 0 }
+  };
+  var RACKS = [[466, 478], [500, 478], [486, 556]];
+  var TINTS = ['#d6ccb0', '#b9c0b2', '#c9ac86', '#a9aaa2', '#cfc0a0', '#b8a48a'];
+  var SL = [], LOG = [], DMG = 1;
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function unitId(r) { return 'UNIT ' + ('000' + Math.floor(r() * 9999)).slice(-4); }
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), r = srnd((V.seed || 7) % 233280);
+    DMG = n;
+    var bigs = shuffle(['armR', 'legR', 'armL'], r), smalls = shuffle(['plate', 'lens'], r);
+    var keys = n === 1 ? [bigs[0], bigs[1], null] : [bigs[0], bigs[1], smalls[0]];
+    var donors = shuffle((V.donors || []).slice(0), r);
+    SL = [];
+    for (var i = 0; i < 3; i++) {
+      var k = keys[i];
+      if (!k) { SL.push(null); continue; }
+      var d = donors.length ? String(donors.shift()).toUpperCase().slice(0, 14) : unitId(r);
+      SL.push({ key: k, def: PARTS[k], rack: RACKS[i], donor: d, tint: TINTS[Math.floor(r() * TINTS.length)] });
+    }
+    // show / hide: what is missing on arrival, what is original
+    for (var pk in PARTS) {
+      var used = false;
+      for (var j = 0; j < 3; j++) if (SL[j] && SL[j].key === pk) used = true;
+      var okId = pk === 'armL' ? 'armL' : pk === 'lens' ? 'lens_ok' : pk + '_ok';
+      if ($(okId)) $(okId).style.display = used ? 'none' : '';
+      if ($(pk + '_miss')) $(pk + '_miss').style.display = used ? '' : 'none';
+      $(PARTS[pk].id).style.display = used ? '' : 'none';
+    }
+    for (var q = 0; q < 3; q++) if (SL[q]) {
+      var pcs = $(SL[q].def.id).querySelectorAll('.pc');
+      for (var c = 0; c < pcs.length; c++) pcs[c].setAttribute('fill', SL[q].tint);
+    }
+    $('grime').setAttribute('opacity', Math.min(0.95, 0.5 + 0.13 * (n - 1)).toFixed(2));
+    $('scars').setAttribute('opacity', n >= 3 ? '1' : '0');
+    $('scars2').setAttribute('opacity', n >= 4 ? '1' : '0');
+    // log + work order
+    var dmg = Math.min(97, 46 + n * 9 + Math.floor(r() * 6));
+    LOG = [
+      [0.8, '&gt; INTAKE: ' + (3 + Math.floor(r() * 5)) + ' DAMAGED UNITS'],
+      [2.4, '&gt; UNIT 3K-118: FLAGGED' + (n > 1 ? ' (x' + n + ')' : ''), 'hot'],
+      [4.0, '&gt; TRANSFER TO REPAIR BAY'],
+      [8.4, '&gt; UNIT RECEIVED'],
+      [9.4, '&gt; DAMAGE ' + dmg + '% // ' + (n >= 4 ? 'CRITICAL' : 'PARTS MISSING'), 'hot']
+    ];
+    var at = [10.4, 13.8, 17.2];
+    for (var w = 0; w < 3; w++) {
+      var sl = SL[w];
+      LOG.push([at[w], sl ? '&gt; ' + sl.def.label + ' &lt;- ' + esc(sl.donor) : '&gt; STRUCTURAL CHECK']);
+      $('wl' + (w + 1)).textContent = sl ? sl.def.label : 'INSPECTION';
+    }
+    LOG.push([19.4, '&gt; CLEANING CYCLE' + (n >= 3 ? ' (HEAVY)' : '')]);
+    LOG.push([23.4, '&gt; SYSTEM CHECK: OK', 'ok']);
+    LOG.push([24.3, '&gt; NETWORK LINK: OK', 'ok']);
+  }
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
   var logEl = $('log');
-  // rack positions of the parts (world)
-  var RACK = { arm: [466, 478], leg: [500, 478], plate: [486, 556] };
 
   function render(t, ctx) {
     op('black', 1 - P(t, 0.1, 0.8));
@@ -344,8 +443,7 @@
     }
     var bt = 'translate(' + (B.cx - 262).toFixed(2) + ' ' + (B.cy - 600).toFixed(2) + ') rotate(' + B.r.toFixed(3) + ' 262 600)';
     $('bot').setAttribute('transform', bt);
-    var hd = K(t, [[8.1, 0], [8.4, 14, 'out'], [23.0, 14], [23.8, -4, 'out'], [24.4, 0, 'out'], [25.2, -6, 'out']]);
-    tr('head', 0, 0, hd, 262, 522);
+    tr('head', 0, 0, K(t, [[8.1, 0], [8.4, 14, 'out'], [23.0, 14], [23.8, -4, 'out'], [24.4, 0, 'out'], [25.2, -6, 'out']]), 262, 522);
     var aL = K(t, [[8.1, 0], [8.4, 14, 'out'], [23.2, 14], [23.6, -10, 'out'], [24.0, 0, 'out']]);
     tr('armL', 0, 0, aL, 216, 546);
     $('shadow').style.opacity = (0.35 * P(t, 7.9, 8.1)).toFixed(2);
@@ -391,19 +489,36 @@
     $('lock').setAttribute('transform', 'translate(' + lc[0].toFixed(1) + ' ' + lc[1] + ') scale(' + (t < 6 ? lks * 2.1 : lks * 0.6).toFixed(3) + ' ' + (t < 6 ? lks * 0.75 : lks * 1.15).toFixed(3) + ')');
     op('lock', lockOn * ((t > 2.4 && t < 2.7) || (t > 9.2 && t < 9.5) ? DFX.flick(t, 0.05, 2, 0.7) : 1));
 
-    // ── grabber: fetch arm → socket, leg → knee, plate → chest ──
-    var sockA = toW(308, 546, B), sockL = toW(280, 694, B), sockP = toW(276, 603, B);
-    var REST_G = [424, 640];
-    var G = [
-      [0, REST_G], [9.6, REST_G],
-      [10.6, RACK.arm], [10.9, RACK.arm], [12.0, sockA], [13.4, sockA], [13.9, REST_G],
-      [14.2, RACK.leg], [14.5, RACK.leg], [15.6, sockL], [17.0, sockL], [17.3, RACK.plate],
-      [17.6, RACK.plate], [18.4, sockP], [19.2, sockP], [19.7, REST_G]
-    ];
+    // ── grabber + welder: three work slots (part or inspection) ──
+    var hd0 = K(t, [[8.1, 0], [8.4, 14, 'out'], [23.0, 14], [23.8, -4, 'out'], [24.4, 0, 'out'], [25.2, -6, 'out']]);
+    var aL0 = K(t, [[8.1, 0], [8.4, 14, 'out'], [23.2, 14], [23.6, -10, 'out'], [24.0, 0, 'out']]);
+    function sockOf(sl) {
+      if (!sl) return toW(300, 600, B);
+      var L = sl.def.local;
+      if (sl.key === 'lens') { var hp = rot(L[0], L[1], hd0, 262, 522); return toW(hp[0], hp[1], B); }
+      return toW(L[0], L[1], B);
+    }
+    var TS = [[10.6, 10.9, 12.0, 13.4, 12.3, 13.3], [14.2, 14.5, 15.6, 17.0, 15.9, 16.9], [17.3, 17.6, 18.4, 19.2, 18.65, 19.15]];
+    var REST_G = [424, 640], REST_W = [356, 790];
+    var G = [[0, REST_G], [9.6, REST_G]], W = [[0, REST_W]];
+    var socks = [];
+    for (var si2 = 0; si2 < 3; si2++) {
+      var sl2 = SL[si2], T2 = TS[si2], sk = sockOf(sl2); socks.push(sk);
+      var src = sl2 ? sl2.rack : [sk[0] + 40, sk[1] - 60];
+      G.push([T2[0], src], [T2[1], src], [T2[2], sl2 ? sk : [sk[0] + 30, sk[1] + 10]], [T2[3], sl2 ? sk : [sk[0] + 30, sk[1] + 40]]);
+      if (si2 === 0) G.push([13.9, REST_G]);
+      if (sl2) {
+        var wt = [sk[0] + sl2.def.weld[0], sk[1] + sl2.def.weld[1]];
+        W.push([T2[4] - 0.6, REST_W], [T2[4] - 0.1, wt], [T2[5] + 0.1, wt], [T2[5] + 0.5, REST_W]);
+      }
+    }
+    G.push([19.7, REST_G]);
+    W.push([19.6, [360, 460]], [19.8, [360, 460]]);
+    W.sort(function (a, b) { return a[0] - b[0]; });
     function track(keys) {
       if (t <= keys[0][0]) return keys[0][1];
       for (var i = 1; i < keys.length; i++) if (t < keys[i][0]) {
-        var a = keys[i - 1], b = keys[i], q = E.io((t - a[0]) / (b[0] - a[0]));
+        var a = keys[i - 1], b = keys[i], q = E.io((t - a[0]) / Math.max(0.001, b[0] - a[0]));
         return [a[1][0] + (b[1][0] - a[1][0]) * q, a[1][1] + (b[1][1] - a[1][1]) * q];
       }
       return keys[keys.length - 1][1];
@@ -412,38 +527,43 @@
     var gAng = arm('g', 400, 690 + bob, 122, 112, gp[0], gp[1] + bob, true);
     $('gClaw').setAttribute('transform', 'translate(' + gp[0].toFixed(1) + ' ' + (gp[1] + bob).toFixed(1) + ') rotate(' + (gAng + 180).toFixed(1) + ')');
 
-    // parts follow: rack → claw → unit
-    function part(id, rack, t0, t1, local, extraR) {
-      var el = $(id);
-      if (t < t0) el.setAttribute('transform', 'translate(' + rack[0] + ' ' + rack[1] + ')');
-      else if (t < t1) el.setAttribute('transform', 'translate(' + gp[0].toFixed(1) + ' ' + (gp[1] + bob).toFixed(1) + ') rotate(' + (Math.sin((t - t0) * 6) * 4).toFixed(1) + ')');
-      else el.setAttribute('transform', bt + ' translate(' + local[0] + ' ' + local[1] + ') rotate(' + (extraR || 0).toFixed(2) + ')');
-    }
     var twA = K(t, [[23.4, 0], [23.6, -16, 'out'], [23.9, 8, 'out'], [24.2, 0, 'out']]);
-    part('pArm', RACK.arm, 10.9, 12.0, [308, 546], twA);
-    part('pLeg', RACK.leg, 14.5, 15.6, [280, 694], 0);
-    part('pPlate', RACK.plate, 17.6, 18.4, [276, 603], 0);
-    op('wiresArm', 1 - P(t, 11.9, 12.1)); op('wiresLeg', 1 - P(t, 15.5, 15.7));
+    for (var pi = 0; pi < 3; pi++) {
+      var ps = SL[pi]; if (!ps) continue;
+      var el = $(ps.def.id), T3 = TS[pi], L3 = ps.def.local;
+      if (t < T3[1]) el.setAttribute('transform', 'translate(' + ps.rack[0] + ' ' + ps.rack[1] + ')');
+      else if (t < T3[2]) el.setAttribute('transform', 'translate(' + gp[0].toFixed(1) + ' ' + (gp[1] + bob).toFixed(1) + ') rotate(' + (Math.sin((t - T3[1]) * 6) * 4).toFixed(1) + ')');
+      else if (ps.key === 'lens') el.setAttribute('transform', bt + ' rotate(' + hd0.toFixed(2) + ' 262 522) translate(' + L3[0] + ' ' + L3[1] + ')');
+      else if (ps.key === 'armL') el.setAttribute('transform', bt + ' translate(' + L3[0] + ' ' + L3[1] + ') rotate(' + aL0.toFixed(2) + ')');
+      else el.setAttribute('transform', bt + ' translate(' + L3[0] + ' ' + L3[1] + ') rotate(' + (ps.key === 'armR' ? twA : 0).toFixed(2) + ')');
+      var mw = $(ps.key === 'armR' ? 'wiresArm' : ps.key === 'legR' ? 'wiresLeg' : ps.key === 'armL' ? 'wiresArmL' : ps.key === 'lens' ? 'lens_miss' : 'plate_miss');
+      if (mw) op(mw, 1 - P(t, T3[2] - 0.1, T3[2] + 0.1));
+    }
 
     // ── welder / washer ──
-    var REST_W = [356, 790];
     var sweepY = K(t, [[19.8, 440], [22.2, 860, 'io']]);
     var washX = 330 + Math.sin(t * 7) * 30;
-    var W = [
-      [0, REST_W], [11.7, REST_W], [12.2, [sockA[0] + 10, sockA[1] + 4]], [13.4, [sockA[0] + 10, sockA[1] + 4]], [13.8, REST_W],
-      [15.3, REST_W], [15.8, [sockL[0] + 12, sockL[1] + 4]], [17.0, [sockL[0] + 12, sockL[1] + 4]], [17.4, REST_W],
-      [18.2, REST_W], [18.6, [sockP[0] + 16, sockP[1] + 6]], [19.2, [sockP[0] + 16, sockP[1] + 6]], [19.6, [360, 460]], [19.8, [360, 460]]
-    ];
     var wp = t >= 22.8 ? REST_W : (t >= 19.8 && t < 22.2) ? [washX + 30, sweepY - 20] : (t >= 22.2 && t < 22.8 ? [360 + (REST_W[0] - 360) * E.io(P(t, 22.2, 22.8)), 840 + (REST_W[1] - 840) * E.io(P(t, 22.2, 22.8))] : track(W));
     arm('w', 404, 770 + bob, 112, 104, wp[0], wp[1] + bob, false);
     DFX.attr('wT', 'cx', wp[0]); DFX.attr('wT', 'cy', wp[1] + bob);
-    var weldWin = [[12.3, 13.3, sockA], [15.9, 16.9, sockL], [18.65, 19.15, sockP]], wg = 0;
-    for (var wi = 0; wi < weldWin.length; wi++) {
-      var ww = weldWin[wi];
-      DFX.sparks(ctx, t, { x: ww[2][0] + 4, y: ww[2][1], start: ww[0], end: ww[1], rate: 70, seed: 17 + wi * 31, color: '#ffb84a', dir: -Math.PI * 0.75, spread: 2.4 });
-      if (t > ww[0] && t < ww[1]) { wg = 0.55 + 0.45 * DFX.rnd(Math.floor(t * 24)); DFX.attr('weldGlow', 'cx', ww[2][0] + 4); DFX.attr('weldGlow', 'cy', ww[2][1]); }
+    var wg = 0;
+    for (var wi = 0; wi < 3; wi++) {
+      if (!SL[wi]) continue;
+      var T4 = TS[wi], sk4 = socks[wi], extra = Math.min(0.5, 0.12 * (DMG - 1));
+      DFX.sparks(ctx, t, { x: sk4[0] + 4, y: sk4[1], start: T4[4], end: T4[5] + extra, rate: 70 + DMG * 8, seed: 17 + wi * 31, color: '#ffb84a', dir: -Math.PI * 0.75, spread: 2.4 });
+      if (t > T4[4] && t < T4[5] + extra) { wg = 0.55 + 0.45 * DFX.rnd(Math.floor(t * 24)); DFX.attr('weldGlow', 'cx', sk4[0] + 4); DFX.attr('weldGlow', 'cy', sk4[1]); }
     }
     op('weldGlow', wg);
+    // smoke from a badly damaged unit, until it's cleaned
+    if (DMG >= 2 && t > 8.2 && t < 21) {
+      var core = toW(262, 560, B);
+      for (var sm = 0; sm < 6 + DMG * 3; sm++) {
+        var ag = ((t * 0.5 + DFX.rnd(sm * 13)) % 1), sx = core[0] + (DFX.rnd(sm) - 0.5) * 60 + ag * 20, sy = core[1] - ag * 120;
+        ctx.globalAlpha = (1 - ag) * 0.18 * Math.min(1, DMG / 3) * (1 - P(t, 19.8, 21)); ctx.fillStyle = '#6a6458';
+        ctx.beginPath(); ctx.arc(sx, sy, 6 + ag * 18, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
 
     // ── cleaning: mist sweeps the grime away top → bottom ──
     DFX.attr('grimeRect', 'y', (380 + (sweepY - 440) * 1.0).toFixed(1));
@@ -466,6 +586,7 @@
     // ── activation: lens on, stands on new feet, the bay door opens ──
     var lensOn = t < 22.9 ? 0 : t < 23.6 ? DFX.flick(t, 0.07, 3, 0.55) * 0.9 : 1;
     op('lens', lensOn); op('lensGlow', lensOn * (0.75 + 0.25 * Math.sin(t * 6)));
+    op('pLensL', lensOn); op('pLensGlow', lensOn * (0.75 + 0.25 * Math.sin(t * 6)));
     var door = E.heavy(P(t, 24.4, 25.8));
     tr('bayDoor', 0, -door * 360);
     op('doorLight', door); op('rays', door * 0.9);
@@ -499,6 +620,7 @@
     op('r2', r2);
   }
 
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
   window.__player = DFX.stage(render, DUR);
 })();
 </script>
