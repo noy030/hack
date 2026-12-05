@@ -125,7 +125,8 @@ var DFX = (function () {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), lastT = 0, HH = H;
     var anch = document.querySelectorAll('.anch');
     function fit() {
-      var vw = window.innerWidth, vh = window.innerHeight;
+      var vp = $('vp') || document.documentElement;
+      var vw = vp.clientWidth || window.innerWidth, vh = vp.clientHeight || window.innerHeight;
       var s = vw / W;
       if (H * s > vh) s = vh / H;                 // wide screen: fit height, centre horizontally
       HH = Math.max(H, Math.round(vh / s));       // tall screen: extend the scene
