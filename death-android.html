@@ -148,8 +148,8 @@
 </g>
 
 <!-- ══ eyelids ══ -->
-<path id="lidT" d="M-20 -20 L560 -20 L560 480 Q270 560 -20 480 Z" fill="#000"/>
-<path id="lidB" d="M-20 980 L560 980 L560 480 Q270 400 -20 480 Z" fill="#000"/>
+<path id="lidT" d="M-20 -1000 L560 -1000 L560 480 Q270 560 -20 480 Z" fill="#000"/>
+<path id="lidB" d="M-20 1960 L560 1960 L560 480 Q270 400 -20 480 Z" fill="#000"/>
 
 <!-- ══ memory fragments ══ -->
 <g id="mems">
@@ -176,7 +176,7 @@
   <path d="M24 120 L24 92 L52 92"/><path d="M488 92 L516 92 L516 120"/><path d="M24 860 L24 888 L52 888"/><path d="M488 888 L516 888 L516 860"/>
   <circle cx="270" cy="420" r="5" stroke-width="1.5"/><line x1="270" y1="400" x2="270" y2="410"/><line x1="270" y1="430" x2="270" y2="440"/><line x1="250" y1="420" x2="260" y2="420"/><line x1="280" y1="420" x2="290" y2="420"/>
 </g>
-<rect id="flash" x="0" y="0" width="540" height="960" fill="#fffaf0" opacity="0"/>
+<rect id="flash" x="0" y="-1000" width="540" height="2960" fill="#fffaf0" opacity="0"/>
 </svg>
 
 <canvas id="fx"></canvas>
@@ -190,8 +190,8 @@
     <div class="hd"><span>SYSTEM LOG</span><span>◆</span></div>
     <div class="bd" id="log"></div>
   </div>
-  <div class="mem" id="memT" style="opacity:0;">RESTORING MEMORY<b id="memP">0%</b></div>
-  <div class="cal" id="calT" style="opacity:0;">
+  <div class="mem anch" id="memT" style="opacity:0;">RESTORING MEMORY<b id="memP">0%</b></div>
+  <div class="cal anch" id="calT" style="opacity:0;">
     <div><span>OPTICS</span><i id="k1">--</i></div>
     <div><span>AUDIO</span><i id="k2">--</i></div>
     <div><span>GYRO</span><i id="k3">--</i></div>
@@ -206,12 +206,12 @@
       </svg>
     </div>
   </div>
-  <div class="sub" id="subP" style="opacity:0;"><div class="who">TECHNICIAN</div><div class="say" id="say"></div></div>
+  <div class="sub anch" id="subP" style="opacity:0;"><div class="who">TECHNICIAN</div><div class="say" id="say"></div></div>
   <div class="hud bot" id="botP">
     <div class="row"><span id="phase">SIGNAL LOST</span><span id="pct">0%</span></div>
     <div class="bar"><i id="barI"></i></div>
   </div>
-  <div class="ready" id="ready" style="opacity:0;top:800px;">
+  <div class="ready anch" id="ready" style="opacity:0;top:800px;">
     <div class="ln1"></div>
     <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">הזיכרון שוחזר בגוף חדש · חזור לשדה הקרב</div></div>
     <div class="ln2"></div>
@@ -273,7 +273,7 @@
     if (amt <= 0) return;
     var f = Math.floor(t * 24);
     for (var i = 0; i < 26; i++) {
-      var y = DFX.rnd(f * 31 + i) * 960, h = 1 + DFX.rnd(f * 17 + i) * 6;
+      var pd = DFX.view.pad, y = -pd + DFX.rnd(f * 31 + i) * (960 + 2 * pd), h = 1 + DFX.rnd(f * 17 + i) * 6;
       ctx.globalAlpha = amt * (0.08 + 0.22 * DFX.rnd(f * 7 + i));
       ctx.fillStyle = DFX.rnd(f + i * 3) > 0.85 ? '#d4503a' : '#dad4bb';
       ctx.fillRect(0, y, 540, h);
@@ -281,7 +281,7 @@
     for (var k = 0; k < 220; k++) {
       ctx.globalAlpha = amt * 0.5 * DFX.rnd(f * 13 + k);
       ctx.fillStyle = '#dad4bb';
-      ctx.fillRect(DFX.rnd(f * 5 + k * 2) * 540, DFX.rnd(f * 3 + k * 7) * 960, 2, 2);
+      ctx.fillRect(DFX.rnd(f * 5 + k * 2) * 540, -DFX.view.pad + DFX.rnd(f * 3 + k * 7) * (960 + 2 * DFX.view.pad), 2, 2);
     }
     ctx.globalAlpha = 1;
   }
@@ -429,7 +429,7 @@
 
     // ── 4. eyes open: blink, blur → focus ──
     var lid = K(t, [[12.3, 0], [12.9, 0.3, 'out'], [13.3, 0.25], [13.5, 0, 'io'], [13.9, 0], [14.8, 1, 'out']]);
-    var lo = lid * 520;
+    var lo = lid * (560 + DFX.view.pad);
     tr('lidT', 0, -lo); tr('lidB', 0, lo);
     op('lidT', t < 12.2 ? 0 : 1); op('lidB', t < 12.2 ? 0 : 1);
     op('view', t < 12.2 ? 0 : 1);
