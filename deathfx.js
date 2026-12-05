@@ -128,6 +128,7 @@ var DFX = (function () {
     }
     window.addEventListener('resize', fit); fit();
     function frame(t) {
+      if (t > dur) t = dur;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       render(t, ctx);

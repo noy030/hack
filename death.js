@@ -9,11 +9,26 @@
   var FB_URL = 'https://hack-the-box-larp-default-rtdb.europe-west1.firebasedatabase.app';
   var FB_API_KEY = 'AIzaSyBQylFseHge48iq3U5CqgJJZPdHM5QHbtA';
   var SIDE = window.DEATH_SIDE === 'android' ? 'android' : 'machine';
-  var CFG = DEATH_CFG, POOL = DEATH_POOL[SIDE];
+  var CFG = DEATH_CFG;
+  // content: what the GM saved in the admin panel (cached on the phone), else the draft in death-data.js
+  function pool() {
+    var p = J('dth_pool', null), list = [], k, it;
+    if (p && p[SIDE]) for (k in p[SIDE]) {
+      it = p[SIDE][k];
+      if (it && it.on !== false && it.title && it.type) list.push({ id: k, type: it.type, title: it.title, text: it.text || '' });
+    }
+    return list.length ? list : DEATH_POOL[SIDE];
+  }
+  function pullPool() {
+    if (navigator.onLine === false) return;
+    http('GET', FB_URL + '/deathPool.json', null, null, function (st, x) { if (st === 200) P('dth_pool', x || {}); }, 8000);
+  }
   var LS = window.localStorage;
   var TXT = SIDE === 'machine'
-    ? { org: 'הרשת', unit: 'UNIT RECOVERY // FACTORY-07', down: 'UNIT DOWN', sub: 'הקשר עם היחידה אבד. המפעל מוכן לשחזר אותה.' }
-    : { org: 'המפעיל', unit: 'REBOOT SEQUENCE // BUNKER', down: 'UNIT DOWN', sub: 'הגוף הושמד. הקופסה השחורה מוכנה להעלאה.' };
+    ? { unit: 'RECOVERY AFTER BATTLE // FACTORY-07', down: 'UNIT DOWN', sub: 'המפעל מוכן לשחזור מכונה.',
+        from: 'מסר מה-NETWORK', report: 'דווח ל-NETWORK בהשלמת המשימה' }
+    : { unit: 'RECOVERY AFTER BATTLE // BUNKER', down: 'UNIT DOWN', sub: 'הגוף הושמד. הקופסה השחורה מוכנה להעלאה.',
+        from: 'מסר ממקור לא ידוע', report: 'דווח לאופרייטור בהשלמת המשימה' };
   var TYPES = {
     Q: { en: 'NEW DIRECTIVE', he: 'קווסט חדש', color: '#a5410e' },
     I: { en: 'DATA FRAGMENT', he: 'פריט מידע', color: '#3d5f6a' },
@@ -112,7 +127,7 @@
   }
   function roll(n) {
     if (Math.random() >= chanceFor(n)) return null;
-    var seen = J('dth_seen', {}), avail = { Q: [], I: [], C: [] };
+    var POOL = pool(), seen = J('dth_seen', {}), avail = { Q: [], I: [], C: [] };
     for (var i = 0; i < POOL.length; i++) if (!seen[POOL[i].id] && avail[POOL[i].type]) avail[POOL[i].type].push(POOL[i]);
     var has = { Q: avail.Q.length > 0, I: avail.I.length > 0, C: avail.C.length > 0 };
     var t = pickType(has); if (!t) return null;
@@ -149,7 +164,7 @@
     '#dO .cd{margin:0 16px;border-top:1px dashed rgba(61,56,44,.35);padding:10px 0;display:flex;justify-content:space-between;align-items:center;direction:ltr;}' +
     '#dO .cd b{font-size:22px;letter-spacing:4px;}' +
     '#dO .cd span{font-size:10px;letter-spacing:2px;color:#6e6860;}' +
-    '#dO .rp{font-family:Heb,sans-serif;font-size:14px;line-height:1.6;padding:10px 16px 14px;}' +
+    '#dO .rp{font-family:Heb,sans-serif;font-size:14px;font-weight:700;line-height:1.6;margin:0 16px 14px;padding:10px 0 0;border-top:1px dashed rgba(61,56,44,.35);color:#a5410e;}' +
     '#dO .rp.ok{color:#3f6a35;} #dO .rp.wait{color:#8a6a2a;}' +
     '#dO .ft{padding:0 16px 16px;text-align:center;direction:ltr;}' +
     '#dO .none{padding:22px 16px 8px;text-align:center;}' +
@@ -167,22 +182,16 @@
 
   function showGate() {
     var n = parseInt(g('dth_count') || '0', 10), last = parseInt(g('dth_last') || '0', 10);
-    var cool = last && Date.now() - last < CFG.cooldownMin * 60000;
+    // a rescan inside the cooldown isn't a new death — the player isn't told, it just replays the last result
+    var fresh = !(last && Date.now() - last < CFG.cooldownMin * 60000 && J('dth_last_out', null));
     var name = g('htb_name') || '';
     var h = '<div class="eye">' + esc(TXT.unit) + '</div><h1>' + TXT.down + '</h1>' +
       '<div class="dSub">' + esc(TXT.sub) + '</div>' +
-      '<div class="cnt">' + (cool ? 'DEATH #' + n : (n ? 'DEATHS SO FAR: ' + n : 'FIRST DEATH')) + '</div>';
+      '<div class="cnt">' + (n ? 'DEATHS SO FAR: ' + n : 'FIRST DEATH') + '</div>';
     if (!name) h += '<input id="dName" maxlength="20" placeholder="שם / מספר יחידה" autocomplete="off"/>';
-    if (cool) {
-      h += '<div class="note">כבר אותחלת לפני ' + minutesAgo(last) + ' דקות. אפשר לצפות שוב, אבל זה לא ייחשב כמוות נוסף.</div>' +
-        '<button class="dBtn" id="dGo">צפה שוב</button>' +
-        (J('dth_last_out', null) ? '<button class="dBtn ghost" id="dLast">הצג תוצאה אחרונה</button>' : '');
-    } else {
-      h += '<button class="dBtn" id="dGo">TAP TO REBOOT</button>';
-    }
+    h += '<button class="dBtn" id="dGo">TAP TO REBOOT</button>';
     gate.innerHTML = h; gate.style.display = 'flex';
-    $('dGo').onclick = function () { start(!cool); };
-    if ($('dLast')) $('dLast').onclick = function () { gate.style.display = 'none'; player.seek(1e3); showOutcome(J('dth_last_out', null)); };
+    $('dGo').onclick = function () { start(fresh); };
   }
 
   function start(fresh) {
@@ -219,7 +228,7 @@
     } catch (e) { audio = null; }
     player.onEnd = function () { showOutcome(current); };
     player.play(audio ? function () { return audio.currentTime || 0; } : null);
-    var canSkip = !fresh || parseInt(g('dth_count') || '0', 10) > 1;
+    var canSkip = parseInt(g('dth_count') || '0', 10) > 1;
     if (canSkip) setTimeout(function () { if (out.style.display !== 'flex') skip.style.display = 'block'; }, CFG.skipAfterSec * 1000);
   }
   skip.onclick = function () {
@@ -229,32 +238,20 @@
     showOutcome(current);
   };
 
-  function status() {
-    var el = $('dRep'); if (!el || !current) return;
-    var waiting = !!J('dth_pending', {})[current.id];
-    if (!current.type) { el.className = 'rp'; el.innerHTML = ''; return; }
-    if (waiting) {
-      el.className = 'rp wait';
-      el.innerHTML = '⏳ אין קליטה כרגע. הדיווח ל-GM יישלח לבד כשתחזור קליטה.<br>אם אין קליטה בכלל: גש/י ל-GM ומסור/י את הקוד.';
-    } else {
-      el.className = 'rp ok';
-      el.innerHTML = '✓ הדיווח נשלח ל-GM. ' + esc(TXT.org) + ' יודע/ת שחזרת לפעולה.';
-    }
-  }
+  function status() {}
 
   function showOutcome(rec) {
     skip.style.display = 'none';
     if (!rec) return;
-    var h = '<div class="card"><div class="hd"><span>' + (SIDE === 'machine' ? 'NETWORK' : 'OPERATOR') + ' // DEATH #' + rec.n + '</span><span>' + esc(rec.name) + '</span></div>';
+    var h = '<div class="card"><div class="hd" style="direction:rtl;font-family:Heb,sans-serif;letter-spacing:1px;font-size:13px"><span>' + esc(TXT.from) + '</span><span style="font-family:STM,monospace;letter-spacing:2px;font-size:11px">' + esc(rec.name) + '</span></div>';
     if (rec.type) {
       var T = TYPES[rec.type];
       h += '<div class="ty" style="color:' + T.color + '">■ ' + T.en + ' · <span style="font-family:Heb,sans-serif">' + T.he + '</span></div>' +
         '<div class="tt">' + esc(rec.title) + '</div>' +
         '<div class="tx">' + esc(rec.text) + '</div>' +
-        '<div class="cd"><span>REPORT CODE</span><b>' + esc(rec.code) + '</b></div>' +
-        '<div class="rp" id="dRep"></div>';
+        (rec.type === 'Q' ? '<div class="rp">' + esc(TXT.report) + '</div>' : '');
     } else {
-      h += '<div class="none"><b>NO ANOMALIES</b><span>המערכת תקינה. חזור/י לשדה.</span></div><div class="rp" id="dRep"></div>';
+      h += '<div class="none"><b>NO ANOMALIES</b><span>המערכת תקינה. חזור/י לשדה.</span></div>';
     }
     h += '<div class="ft"><button class="dBtn" id="dBack">חזרה לשדה</button></div></div>';
     out.innerHTML = h; out.style.display = 'flex';
@@ -273,5 +270,6 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) retryBurst(); });
   setInterval(flush, 6000);
   showGate();
+  pullPool();
   flush();
 })();
