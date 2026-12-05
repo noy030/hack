@@ -138,7 +138,8 @@
   function rollTest() {
     var POOL = pool(), has = { Q: false, I: false, C: false }, by = { Q: [], I: [], C: [] };
     for (var i = 0; i < POOL.length; i++) if (by[POOL[i].type]) { by[POOL[i].type].push(POOL[i]); has[POOL[i].type] = true; }
-    var t = pickType(has); if (!t) return null;
+    var t = pickType(has) || (has.Q ? 'Q' : has.I ? 'I' : has.C ? 'C' : null);
+    if (!t) { POOL = DEATH_POOL[SIDE]; return POOL[Math.floor(Math.random() * POOL.length)]; }
     return by[t][Math.floor(Math.random() * by[t].length)];
   }
   function code() {
@@ -184,7 +185,7 @@
 
   var current = null, audio = null, player = window.__player;
   // ── GM test mode: death-*.html?test=KEY — the key is checked against Firebase (testKeys/KEY) ──
-  var TEST = false, testKey = (/[?&]test=([A-Za-z0-9]+)/.exec(location.search) || [])[1] || null;
+  var TEST = false, testChecked = false, testKey = (/[?&]test=([A-Za-z0-9]+)/.exec(location.search) || [])[1] || null;
 
   function minutesAgo(ts) { return Math.max(0, Math.round((Date.now() - ts) / 60000)); }
 
@@ -200,11 +201,15 @@
     if (testKey) h += '<div class="note" id="dTest">🧪 בודק קישור בדיקה...</div>';
     h += '<button class="dBtn" id="dGo">TAP TO REBOOT</button>';
     gate.innerHTML = h; gate.style.display = 'flex';
-    $('dGo').onclick = function () { start(TEST || fresh); };
+    $('dGo').onclick = function () {
+      if (testKey && !testChecked) { $('dTest').innerHTML = '🧪 עוד בודק את הקישור... נסי שוב בעוד שנייה'; return; }
+      start(TEST || fresh);
+    };
     if (testKey) checkTest();
   }
   function checkTest() {
     http('GET', FB_URL + '/testKeys/' + testKey + '.json', null, null, function (st, x) {
+      testChecked = true;
       var el = $('dTest'); if (!el) return;
       if (st === 200 && x === true) {
         TEST = true;
@@ -260,7 +265,10 @@
     showOutcome(current);
   };
 
-  function status() {}
+  function status() {
+    var el = $('dTestSt'); if (!el || !current) return;
+    el.textContent = J('dth_pending', {})[current.id] ? 'ממתין לשליחה ל-GM…' : 'נשלח ל-GM ✓';
+  }
 
   function showOutcome(rec) {
     skip.style.display = 'none';
@@ -274,6 +282,10 @@
         (rec.type === 'Q' ? '<div class="rp">' + esc(TXT.report) + '</div>' : '');
     } else {
       h += '<div class="none"><b>NO ANOMALIES</b><span>המערכת תקינה. חזור/י לשדה.</span></div>';
+    }
+    if (rec.test) {
+      var pp = J('dth_pool', null), src = pp && pp[SIDE] ? 'מהלוח' : 'טיוטת ברירת מחדל', cnt = pool().length;
+      h += '<div class="rp" style="color:#3d5f6a;font-weight:400;font-size:12px">🧪 תוכן ' + src + ' · ' + cnt + ' פריטים פעילים · <span id="dTestSt"></span></div>';
     }
     h += '<div class="ft"><button class="dBtn" id="dBack">חזרה לשדה</button></div></div>';
     out.innerHTML = h; out.style.display = 'flex';
