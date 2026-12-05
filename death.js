@@ -9,7 +9,20 @@
   var FB_URL = 'https://hack-the-box-larp-default-rtdb.europe-west1.firebasedatabase.app';
   var FB_API_KEY = 'AIzaSyBQylFseHge48iq3U5CqgJJZPdHM5QHbtA';
   var SIDE = window.DEATH_SIDE === 'android' ? 'android' : 'machine';
-  var CFG = DEATH_CFG, POOL = DEATH_POOL[SIDE];
+  var CFG = DEATH_CFG;
+  // content: what the GM saved in the admin panel (cached on the phone), else the draft in death-data.js
+  function pool() {
+    var p = J('dth_pool', null), list = [], k, it;
+    if (p && p[SIDE]) for (k in p[SIDE]) {
+      it = p[SIDE][k];
+      if (it && it.on !== false && it.title && it.type) list.push({ id: k, type: it.type, title: it.title, text: it.text || '' });
+    }
+    return list.length ? list : DEATH_POOL[SIDE];
+  }
+  function pullPool() {
+    if (navigator.onLine === false) return;
+    http('GET', FB_URL + '/deathPool.json', null, null, function (st, x) { if (st === 200) P('dth_pool', x || {}); }, 8000);
+  }
   var LS = window.localStorage;
   var TXT = SIDE === 'machine'
     ? { unit: 'RECOVERY AFTER BATTLE // FACTORY-07', down: 'UNIT DOWN', sub: 'המפעל מוכן לשחזור מכונה.',
@@ -114,7 +127,7 @@
   }
   function roll(n) {
     if (Math.random() >= chanceFor(n)) return null;
-    var seen = J('dth_seen', {}), avail = { Q: [], I: [], C: [] };
+    var POOL = pool(), seen = J('dth_seen', {}), avail = { Q: [], I: [], C: [] };
     for (var i = 0; i < POOL.length; i++) if (!seen[POOL[i].id] && avail[POOL[i].type]) avail[POOL[i].type].push(POOL[i]);
     var has = { Q: avail.Q.length > 0, I: avail.I.length > 0, C: avail.C.length > 0 };
     var t = pickType(has); if (!t) return null;
@@ -257,5 +270,6 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) retryBurst(); });
   setInterval(flush, 6000);
   showGate();
+  pullPool();
   flush();
 })();

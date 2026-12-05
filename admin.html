@@ -169,6 +169,15 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
 .drow-hot td{background:rgba(196,48,0,0.08);}
 .drow-done td{opacity:.5;}
 .dtext{display:block;color:var(--mid);font-size:10px;margin-top:3px;line-height:1.5;max-width:340px;}
+.dc-form{border:1px solid var(--border);padding:12px;margin:12px 0 16px;background:rgba(232,227,218,0.03);}
+.dc-form textarea{width:100%;background:rgba(232,227,218,0.07);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:13px;padding:8px;resize:vertical;line-height:1.6;}
+.dc-item{border:1px solid var(--border);padding:10px 12px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;}
+.dc-item.off{opacity:.4;}
+.dc-item .dc-body{flex:1;}
+.dc-item .dc-t{font-size:13px;margin-bottom:4px;}
+.dc-item .dc-x{font-size:12px;color:var(--mid);line-height:1.6;}
+.dc-item .dc-acts{display:flex;gap:6px;flex-shrink:0;}
+.dc-side.ok{background:rgba(232,227,218,0.12);}
 #print-area{display:none;}
 .print-card{display:inline-block;width:31%;margin:1%;border:1px dashed #333;padding:14px 8px;text-align:center;
   font-family:'Share Tech Mono',monospace;color:#000;page-break-inside:avoid;}
@@ -222,6 +231,7 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
       <button class="tab" data-tab="codes">🔑 קודי עזרה</button>
       <button class="tab" data-tab="boxes">📦 תיבות</button>
       <button class="tab" data-tab="deaths">☠ עמדת מוות <span id="death-badge" class="death-badge" style="display:none"></span></button>
+      <button class="tab" data-tab="dcontent">📝 תוכן מוות</button>
       <button class="tab" data-tab="reset">⚙ ניהול</button>
     </div>
 
@@ -295,6 +305,37 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
       </table>
     </div>
 
+    <div id="tab-dcontent" class="tab-panel">
+      <div class="section-title">תוכן עמדת המוות — קווסטים, מידע והשלכות</div>
+      <div class="hint">מה שנשמר כאן מגיע לשחקנים מיד כשיש להם קליטה, וגם נשמר בטלפון ב-FIELD SYNC לשימוש בלי קליטה.<br>
+        "השבת" = הפריט לא יוגרל, בלי למחוק אותו. שחקן לא מקבל אותו פריט פעמיים.</div>
+      <div class="gen-row">
+        <button class="action-btn ok dc-side" data-side="machine">⚙ מכונות</button>
+        <button class="action-btn dc-side" data-side="android">◇ אנדרואידים</button>
+        <select id="dc-filter">
+          <option value="">הכל</option><option value="Q">קווסטים</option><option value="I">מידע</option><option value="C">השלכות</option>
+        </select>
+        <span id="dc-count" class="hint" style="margin:0"></span>
+      </div>
+      <div id="dc-empty" class="hint" style="display:none;border:1px solid var(--gold,#a89060);padding:10px;color:var(--text)">
+        עדיין לא נשמר תוכן למחנה הזה — השחקנים מקבלים כרגע את הטיוטה מהקובץ.
+        <button class="action-btn ok" id="dc-seed" style="margin-right:8px">⬆ טען את הטיוטה לכאן כדי לערוך</button>
+      </div>
+      <div class="dc-form">
+        <div class="gen-row">
+          <select id="dc-type"><option value="Q">קווסט</option><option value="I">מידע</option><option value="C">השלכה</option></select>
+          <input id="dc-title" placeholder="כותרת" style="flex:1;min-width:160px"/>
+        </div>
+        <textarea id="dc-text" rows="3" placeholder="הטקסט שהשחקן יראה"></textarea>
+        <div class="gen-row" style="margin-top:8px">
+          <button class="action-btn ok" id="dc-save">➕ הוסף</button>
+          <button class="action-btn" id="dc-cancel" style="display:none">ביטול</button>
+          <span id="dc-msg" class="hint" style="margin:0"></span>
+        </div>
+      </div>
+      <div id="dc-list"></div>
+    </div>
+
     <div id="tab-reset" class="tab-panel">
       <div class="section-title">ניהול</div>
       <div class="reset-panel">
@@ -333,6 +374,7 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
 <script src="boxes.js"></script>
 <script src="htbcrypto.js"></script>
 <script src="qrcode.js"></script>
+<script src="death-data.js"></script>
 <script>
 // ═══ ADMIN — ES5 בלבד ═════════════════════════════════════════════
 // כניסה דרך Firebase Auth (אימייל+סיסמה). ההרשאות נאכפות ב-Firebase Rules —
@@ -437,6 +479,7 @@ function startPolling() {
   setInterval(fetchPlayers, 3000);
   setInterval(function () { fetchClaims(); fetchDefs(); }, 8000);
   fetchDeaths(); setInterval(fetchDeaths, 4000);
+  fetchPool();
 }
 function fetchPlayers() {
   db('GET', 'players', null, function (st, players) {
@@ -848,6 +891,74 @@ $('death-qr').addEventListener('click', function () {
   }
   $('print-area').innerHTML = '<div style="padding-top:30px">' + card('machine', 'MACHINES', 'מתת? סרוק כדי לחזור לפעולה') + card('android', 'ANDROIDS', 'מתת? סרוק כדי לחזור לפעולה') + '</div>';
   $('print-area').style.display = 'block'; window.print(); $('print-area').style.display = 'none';
+});
+
+// ── Death station content editor (deathPool/{side}/{id}) ──
+var dcPool = { machine: null, android: null }, dcSide = 'machine', dcEdit = null;
+function fetchPool() {
+  db('GET', 'deathPool', null, function (st, d) {
+    if (st !== 200) return;
+    d = d || {}; dcPool.machine = d.machine || {}; dcPool.android = d.android || {}; renderPool();
+  });
+}
+function renderPool() {
+  var p = dcPool[dcSide]; if (!p) return;
+  var f = $('dc-filter').value, ids = keys(p);
+  $('dc-empty').style.display = ids.length ? 'none' : 'block';
+  var cnt = { Q: 0, I: 0, C: 0 };
+  ids.forEach(function (id) { if (p[id] && p[id].on !== false && cnt[p[id].type] != null) cnt[p[id].type]++; });
+  $('dc-count').textContent = 'פעילים: ' + cnt.Q + ' קווסטים · ' + cnt.I + ' מידע · ' + cnt.C + ' השלכות';
+  ids.sort(function (a, b) { var A = p[a], B = p[b]; return ('QIC'.indexOf(A.type) - 'QIC'.indexOf(B.type)) || ((A.ts || 0) - (B.ts || 0)); });
+  var html = ids.filter(function (id) { return !f || p[id].type === f; }).map(function (id) {
+    var it = p[id], off = it.on === false;
+    return '<div class="dc-item' + (off ? ' off' : '') + '"><div class="dc-body"><div class="dc-t"><span class="dtype ' + esc(it.type) + '">' + esc(DEATH_NAMES[it.type] || it.type) + '</span>' + esc(it.title) + '</div>' +
+      '<div class="dc-x">' + esc(it.text) + '</div></div><div class="dc-acts">' +
+      '<button class="action-btn ok" data-act="dc-edit" data-id="' + esc(id) + '">✏ ערוך</button>' +
+      '<button class="action-btn" data-act="dc-toggle" data-id="' + esc(id) + '">' + (off ? '▶ הפעל' : '⏸ השבת') + '</button>' +
+      '<button class="action-btn" style="color:var(--red)" data-act="dc-del" data-id="' + esc(id) + '">🗑</button></div></div>';
+  }).join('');
+  $('dc-list').innerHTML = html || '<div class="empty">אין פריטים</div>';
+}
+function dcReset() {
+  dcEdit = null; $('dc-title').value = ''; $('dc-text').value = '';
+  $('dc-save').textContent = '➕ הוסף'; $('dc-cancel').style.display = 'none';
+}
+function dcMsg(t) { $('dc-msg').textContent = t; setTimeout(function () { $('dc-msg').textContent = ''; }, 2500); }
+var dcSideBtns = document.querySelectorAll('.dc-side');
+for (var dsi = 0; dsi < dcSideBtns.length; dsi++) dcSideBtns[dsi].addEventListener('click', function () {
+  dcSide = this.getAttribute('data-side');
+  for (var k = 0; k < dcSideBtns.length; k++) dcSideBtns[k].classList[dcSideBtns[k] === this ? 'add' : 'remove']('ok');
+  dcReset(); renderPool();
+});
+$('dc-filter').addEventListener('change', renderPool);
+$('dc-cancel').addEventListener('click', dcReset);
+$('dc-save').addEventListener('click', function () {
+  var title = $('dc-title').value.replace(/^\s+|\s+$/g, ''), text = $('dc-text').value.replace(/^\s+|\s+$/g, '');
+  if (!title || !text) { dcMsg('חסרים כותרת או טקסט'); return; }
+  var id = dcEdit || ((dcSide === 'machine' ? 'm' : 'a') + Date.now().toString(36));
+  var old = dcPool[dcSide][id] || {};
+  var it = { type: $('dc-type').value, title: title, text: text, on: old.on !== false, ts: old.ts || Date.now() };
+  db('PUT', 'deathPool/' + dcSide + '/' + id, it, function (st) {
+    if (st !== 200) { dcMsg('שגיאה בשמירה — בדקי שהחוקים ב-Firebase עודכנו'); return; }
+    dcPool[dcSide][id] = it; dcMsg(dcEdit ? '✓ נשמר' : '✓ נוסף'); dcReset(); renderPool();
+  });
+});
+$('dc-seed').addEventListener('click', function () {
+  var list = DEATH_POOL[dcSide], out = {}, now = Date.now();
+  for (var i = 0; i < list.length; i++) out[list[i].id] = { type: list[i].type, title: list[i].title, text: list[i].text, on: true, ts: now + i };
+  db('PUT', 'deathPool/' + dcSide, out, function (st) { if (st === 200) { dcPool[dcSide] = out; renderPool(); dcMsg('✓ הטיוטה נטענה'); } else dcMsg('שגיאה בשמירה'); });
+});
+document.addEventListener('click', function (e) {
+  var t = e.target, act = t.getAttribute && t.getAttribute('data-act'), id = t.getAttribute && t.getAttribute('data-id');
+  if (!act || act.indexOf('dc-') !== 0) return;
+  var it = dcPool[dcSide][id]; if (!it) return;
+  if (act === 'dc-edit') {
+    dcEdit = id; $('dc-type').value = it.type; $('dc-title').value = it.title; $('dc-text').value = it.text;
+    $('dc-save').textContent = '💾 שמור שינויים'; $('dc-cancel').style.display = 'inline-block';
+    $('dc-title').focus(); window.scrollTo(0, $('tab-dcontent').offsetTop);
+  }
+  if (act === 'dc-toggle') db('PATCH', 'deathPool/' + dcSide + '/' + id, { on: it.on === false }, function (st) { if (st === 200) { it.on = it.on === false; renderPool(); } });
+  if (act === 'dc-del' && confirm('למחוק את "' + it.title + '"?')) db('DELETE', 'deathPool/' + dcSide + '/' + id, null, function (st) { if (st === 200) { delete dcPool[dcSide][id]; renderPool(); } });
 });
 
 $('reset-claims').addEventListener('click', function () {

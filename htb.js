@@ -131,6 +131,8 @@ var HTB = (function () {
     function one(st) { if (st === 200) ok++; if (--left === 0) { if (ok === 2) lsSet('htb_synced', String(Date.now())); if (cb) cb(ok === 2); } }
     publicGet('boxCodesEnc', function (st, d) { if (st === 200) lsPut('htb_enc', d || {}); one(st); });
     publicGet('helpCodeHashes', function (st, d) { if (st === 200) lsPut('htb_hashes', d || {}); one(st); });
+    // death-station content edited in the admin panel — kept on the phone for offline use
+    publicGet('deathPool', function (st, d) { if (st === 200) lsPut('dth_pool', d || {}); });
   }
   function syncInfo() {
     return {
