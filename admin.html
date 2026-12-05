@@ -305,11 +305,13 @@ header{background:rgba(14,13,11,0.9);border-bottom:1px solid var(--border);paddi
           <option value="out">רק עם תוצאה</option>
         </select>
         <input id="death-search" placeholder="חיפוש שם / קוד" style="width:160px"/>
+        <button class="action-btn ok" id="death-test">🧪 קישור בדיקה</button>
         <button class="action-btn ok" id="death-ackall">✓ סמני הכל כטופל</button>
         <button class="action-btn ok" id="death-qr">🖨 הדפס QR לשתי העמדות</button>
         <button class="action-btn ok" id="death-qr-m">⬇ QR מכונות</button>
         <button class="action-btn ok" id="death-qr-a">⬇ QR אנדרואידים</button>
       </div>
+      <div id="death-test-box" class="dc-form" style="display:none"></div>
       <table class="data-table">
         <thead><tr><th>מתי</th><th>שחקן</th><th>מחנה</th><th>מוות #</th><th>תוצאה</th><th>קוד</th><th>פעולות</th></tr></thead>
         <tbody id="deaths-body"><tr><td colspan="7" class="empty">טוען...</td></tr></tbody>
@@ -860,7 +862,7 @@ function fetchDeaths() {
   });
 }
 function showDeathToast(r) {
-  $('toast-title').textContent = '☠ ' + (r.side === 'machine' ? 'מכונה' : 'אנדרואיד') + ' מת/ה · מוות #' + r.n + (r.type ? ' — ' + DEATH_NAMES[r.type] : '');
+  $('toast-title').textContent = (r.test ? '🧪 בדיקה · ' : '☠ ') + (r.side === 'machine' ? 'מכונה' : 'אנדרואיד') + (r.test ? '' : ' מת/ה · מוות #' + r.n) + (r.type ? ' — ' + DEATH_NAMES[r.type] : '');
   $('toast-name').textContent = r.name || '—';
   $('toast-box').textContent = r.type ? (r.title || '') + (r.code ? '  ·  ' + r.code : '') : 'בלי תוצאה';
   var t = $('win-toast'); t.classList.add('show'); playWinSound();
@@ -883,7 +885,7 @@ function renderDeaths() {
     var done = deathAck[r._id], cls = done ? 'drow-done' : (r.type ? 'drow-hot' : '');
     var outc = r.type ? '<span class="dtype ' + esc(r.type) + '">' + esc(DEATH_NAMES[r.type] || r.type) + '</span>' + esc(r.title) + '<span class="dtext">' + esc(r.text) + '</span>' : '<span style="color:var(--mid)">—</span>';
     return '<tr class="' + cls + '"><td>' + esc(timeAgo(r.ts)) + '</td><td>' + esc(r.name) + '</td><td>' + (r.side === 'machine' ? '⚙ מכונות' : '◇ אנדרואידים') + '</td>' +
-      '<td>' + esc(r.n) + '</td><td>' + outc + '</td><td style="letter-spacing:2px">' + esc(r.code || '') + '</td><td>' +
+      '<td>' + (r.test ? '🧪 בדיקה' : esc(r.n)) + '</td><td>' + outc + '</td><td style="letter-spacing:2px">' + esc(r.code || '') + '</td><td>' +
       (done ? '<button class="action-btn" data-act="d-unack" data-id="' + esc(r._id) + '">בטל</button>' : '<button class="action-btn ok" data-act="d-ack" data-id="' + esc(r._id) + '">✓ טופל</button>') + '</td></tr>';
   }).join('');
 }
@@ -992,6 +994,36 @@ document.addEventListener('click', function (e) {
   }
   if (act === 'dc-toggle') db('PATCH', 'deathPool/' + dcSide + '/' + id, { on: it.on === false }, function (st) { if (st === 200) { it.on = it.on === false; renderPool(); } });
   if (act === 'dc-del' && confirm('למחוק את "' + it.title + '"?')) db('DELETE', 'deathPool/' + dcSide + '/' + id, null, function (st) { if (st === 200) { delete dcPool[dcSide][id]; renderPool(); } });
+});
+
+// ── GM test link: death pages opened with ?test=KEY always give a result and don't count ──
+$('death-test').addEventListener('click', function () {
+  var box = $('death-test-box');
+  if (box.style.display === 'block') { box.style.display = 'none'; return; }
+  db('GET', 'testKeys', null, function (st, d) {
+    var key = d ? keys(d)[0] : null;
+    function show(k) {
+      function one(side, label) {
+        var u = SITE + 'death-' + side + '.html?test=' + k;
+        return '<div style="display:inline-block;width:46%;margin:1%;text-align:center;vertical-align:top">' +
+          '<div style="margin-bottom:8px">' + label + '</div>' +
+          '<div style="background:#fff;padding:10px;display:inline-block;width:180px">' + qrSvg(u).replace('<svg ', '<svg style="width:100%;height:auto" ') + '</div>' +
+          '<div style="font-size:10px;margin-top:6px;word-break:break-all"><a href="' + esc(u) + '" target="_blank" style="color:var(--text)">' + esc(u) + '</a></div></div>';
+      }
+      box.innerHTML = '<div class="hint" style="margin-top:0">סרקי עם הטלפון. במצב בדיקה תמיד יוצאת תוצאה, זה לא נספר כמוות, והשורה מסומנת 🧪 בטבלה. לא לתת לשחקנים!</div>' +
+        one('machine', '⚙ מכונות') + one('android', '◇ אנדרואידים') +
+        '<div style="margin-top:8px"><button class="action-btn" id="death-test-new">🔄 החליפי מפתח (הקישור הישן יפסיק לעבוד)</button></div>';
+      box.style.display = 'block';
+      $('death-test-new').onclick = function () { db('DELETE', 'testKeys', null, function () { make(); }); };
+    }
+    function make() {
+      var c = 'abcdefghjkmnpqrstuvwxyz23456789', k = '';
+      for (var i = 0; i < 14; i++) k += c.charAt(Math.floor(Math.random() * c.length));
+      var o = {}; o[k] = true;
+      db('PUT', 'testKeys', o, function (st2) { if (st2 === 200) show(k); else box.innerHTML = '<div class="hint">שגיאה — בדקי שהחוקים ב-Firebase עודכנו (testKeys)</div>', box.style.display = 'block'; });
+    }
+    if (key) show(key); else make();
+  });
 });
 
 $('reset-claims').addEventListener('click', function () {
