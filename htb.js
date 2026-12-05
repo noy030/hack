@@ -139,7 +139,12 @@ var HTB = (function () {
       synced: parseInt(lsGet('htb_synced') || '0', 10),
       boxes: Object.keys(lsJSON('htb_enc', {})).length,
       helpCodes: Object.keys(lsJSON('htb_hashes', {})).length,
-      deathPool: !!lsGet('dth_pool_at')
+      deathPool: !!lsGet('dth_pool_at'),
+      deathItems: (function () {
+        var p = lsJSON('dth_pool', {}), n = 0, s, k;
+        for (s in p) for (k in p[s]) if (p[s][k] && p[s][k].on !== false) n++;
+        return n;
+      })()
     };
   }
   function attemptsKey() { return 'htb_attempts_' + S.box; }

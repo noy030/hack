@@ -98,7 +98,8 @@ button{background:#e8e3da;color:#0e0d0b;border:none;padding:10px 28px;font-famil
   function deathSt() {
     var tries = 0;
     (function look() {
-      if (HTB.syncInfo().deathPool) return set('death-st', '✓ סרטונים ותוכן', 'ok');
+      var di = HTB.syncInfo();
+      if (di.deathPool && di.deathItems) return set('death-st', '✓ סרטונים · ' + di.deathItems + ' פריטים', 'ok');
       if (++tries < 10) return setTimeout(look, 500);
       set('death-st', '✓ סרטונים · תוכן ברירת מחדל', 'ok');
     })();

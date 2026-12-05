@@ -2,7 +2,7 @@
 //  Service Worker — שומר את כל המשחק על הטלפון כדי שיעבוד ביער בלי קליטה.
 //  אחרי כל שינוי בקבצים: להעלות את VERSION באחד, כדי שהטלפונים יורידו מחדש.
 // ═══════════════════════════════════════════════════════════════════
-var VERSION = 'htb-v9';
+var VERSION = 'htb-v10';
 // the game can't run without these — if one fails, the install fails and retries next visit
 var CORE = [
   'router.html', 'prep.html', 'shooter.html', 'sequence.html', 'nodes.html',
@@ -93,15 +93,24 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // cache first (works offline), refresh in the background when there is signal
+  // network first when there is signal (so edits arrive right away), the saved copy when there isn't.
+  // A weak forest signal must not hang the page: after 3 s we fall back to the saved copy.
   e.respondWith(caches.open(VERSION).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req).then(function (r) {
         if (r && (r.ok || r.type === 'opaque') && !url.search) c.put(req, r.clone());
         return r;
       });
-      if (hit) { net['catch'](function () {}); return hit; }
-      return net;
+      if (!hit) return net;
+      return new Promise(function (resolve) {
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; resolve(hit); } }, 3000);
+        net.then(function (r) {
+          if (done) return;
+          done = true; clearTimeout(timer);
+          resolve(r && r.ok ? r : hit);
+        }, function () { if (!done) { done = true; clearTimeout(timer); resolve(hit); } });
+      });
     });
   }));
 });
