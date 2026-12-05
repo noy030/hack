@@ -116,23 +116,45 @@ var DFX = (function () {
   function text(id, s) { var el = $(id); if (el && el._t !== s) { el.textContent = s; el._t = s; } }
 
   // ── stage: fit 540×960 into any screen, run clock or seek ──
+  // ── stage: the scene is designed at 540×960. On any phone it fills the width,
+  //    and on taller screens the scene grows up/down (pad) instead of leaving black bars.
+  //    Elements with class "anch" (bands, subtitles) stay locked to the scene, not the screen edge.
+  var api0 = { pad: 0 };
   function stage(render, dur) {
-    var st = $('stage'), cv = $('fx'), ctx = cv.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = W * dpr; cv.height = H * dpr;
+    var st = $('stage'), cv = $('fx'), ctx = cv.getContext('2d'), svg = $('world');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), lastT = 0, HH = H;
+    var anch = document.querySelectorAll('.anch');
     function fit() {
-      var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var s = vw / W;
+      if (H * s > vh) s = vh / H;                 // wide screen: fit height, centre horizontally
+      HH = Math.max(H, Math.round(vh / s));       // tall screen: extend the scene
+      var pad = Math.floor((HH - H) / 2);
+      api0.pad = pad;
+      st.style.height = HH + 'px';
       st.style.transform = 'scale(' + s + ')';
-      st.style.left = ((window.innerWidth - W * s) / 2) + 'px';
-      st.style.top = ((window.innerHeight - H * s) / 2) + 'px';
+      st.style.left = Math.max(0, (vw - W * s) / 2) + 'px';
+      st.style.top = Math.max(0, (vh - HH * s) / 2) + 'px';
+      svg.setAttribute('viewBox', '0 ' + (-pad) + ' ' + W + ' ' + HH);
+      svg.style.height = HH + 'px';
+      cv.width = W * dpr; cv.height = HH * dpr; cv.style.height = HH + 'px';
+      for (var i = 0; i < anch.length; i++) {
+        var el = anch[i];
+        if (el._top == null) el._top = parseFloat(window.getComputedStyle(el).top) || 0;
+        el.style.top = (el._top + pad) + 'px';
+      }
+      frame(lastT);
     }
-    window.addEventListener('resize', fit); fit();
     function frame(t) {
       if (t > dur) t = dur;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      lastT = t;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, dpr * api0.pad);
+      ctx.clearRect(0, -api0.pad, W, HH);
       render(t, ctx);
     }
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+    fit();
     window.__seek = frame;
     var m = /[?&]t=([\d.]+)/.exec(location.search);
     if (m) { frame(parseFloat(m[1])); return { play: function () {} }; }
@@ -165,6 +187,6 @@ var DFX = (function () {
     return api;
   }
 
-  return { E: E, K: K, prog: prog, clamp: clamp, rnd: rnd, flick: flick, tr: tr, op: op, attr: attr,
+  return { view: api0, E: E, K: K, prog: prog, clamp: clamp, rnd: rnd, flick: flick, tr: tr, op: op, attr: attr,
     draw: draw, sparks: sparks, dust: dust, log: log, text: text, stage: stage, $: $ };
 })();

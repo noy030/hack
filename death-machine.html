@@ -34,6 +34,10 @@
   </symbol>
 </defs>
 
+<!-- extensions for tall phones (the view grows above / below the 540×960 design) -->
+<rect x="0" y="-900" width="540" height="900" fill="#1d1915"/>
+<g stroke="#2c2620" stroke-width="1.5"><line x1="90" y1="-900" x2="90" y2="0"/><line x1="230" y1="-900" x2="230" y2="0"/><line x1="370" y1="-900" x2="370" y2="0"/></g>
+<rect x="0" y="960" width="540" height="900" fill="#0f0d0a"/>
 <!-- ═══════ UPPER LEVEL: intake conveyor ═══════ -->
 <rect width="540" height="420" fill="url(#wallU)"/>
 <g stroke="#2c2620" stroke-width="1.5"><line x1="90" y1="0" x2="90" y2="380"/><line x1="230" y1="0" x2="230" y2="380"/><line x1="370" y1="0" x2="370" y2="380"/><line x1="0" y1="300" x2="540" y2="300"/></g>
@@ -225,7 +229,7 @@
 </g>
 
 <!-- foreground -->
-<g fill="#0b0a08"><path d="M0 930 Q40 910 90 920 L120 960 L0 960 Z"/><path d="M460 960 L480 930 Q510 910 540 916 L540 960 Z"/><rect x="0" y="0" width="16" height="960"/></g>
+<g fill="#0b0a08"><path d="M0 930 Q40 910 90 920 L120 960 L0 960 Z"/><path d="M460 960 L480 930 Q510 910 540 916 L540 960 Z"/><rect x="0" y="-900" width="16" height="2760"/></g>
 </svg>
 
 <canvas id="fx"></canvas>
@@ -252,7 +256,7 @@
     <div class="row"><span id="phase">INTAKE</span><span id="pct">0%</span></div>
     <div class="bar"><i id="barI"></i></div>
   </div>
-  <div class="ready" id="ready" style="opacity:0;top:862px;">
+  <div class="ready anch" id="ready" style="opacity:0;top:862px;">
     <div class="ln1"></div>
     <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">היחידה שוחזרה · חזור לשדה הקרב</div></div>
     <div class="ln2"></div>
