@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UNIT RECOVERY — MACHINE</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0d0b">
+</head>
+<body>
+<div id="stage">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wallU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1915"/><stop offset="1" stop-color="#29241d"/></linearGradient>
+  <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231f19"/><stop offset="1" stop-color="#1a1713"/></linearGradient>
+  <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a251e"/><stop offset="1" stop-color="#0f0d0a"/></linearGradient>
+  <linearGradient id="doorLightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset="1" stop-color="#efe3c4" stop-opacity=".7"/></linearGradient>
+  <linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>
+  <radialGradient id="amber"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".35" stop-color="#e0a040" stop-opacity=".35"/><stop offset="1" stop-color="#e0a040" stop-opacity="0"/></radialGradient>
+  <radialGradient id="weld"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient>
+  <clipPath id="bayClip"><rect x="196" y="500" width="132" height="380"/></clipPath>
+  <clipPath id="grimeClip"><rect id="grimeRect" x="150" y="380" width="260" height="420"/></clipPath>
+  <!-- a lying broken unit (conveyor filler) -->
+  <symbol id="wreck" viewBox="0 0 240 90">
+    <rect x="0" y="22" width="62" height="54" rx="10" fill="currentColor"/>
+    <rect x="8" y="34" width="20" height="12" rx="3" fill="#14110e"/>
+    <rect x="62" y="40" width="12" height="18" fill="currentColor" opacity=".8"/>
+    <rect x="74" y="12" width="98" height="78" rx="14" fill="currentColor"/>
+    <ellipse cx="130" cy="58" rx="10" ry="7" fill="#14110e"/>
+    <rect x="172" y="30" width="56" height="16" rx="5" fill="currentColor" opacity=".9"/>
+    <rect x="172" y="56" width="40" height="16" rx="5" fill="currentColor" opacity=".9"/>
+  </symbol>
+</defs>
+
+<!-- ═══════ UPPER LEVEL: intake conveyor ═══════ -->
+<rect width="540" height="420" fill="url(#wallU)"/>
+<g stroke="#2c2620" stroke-width="1.5"><line x1="90" y1="0" x2="90" y2="380"/><line x1="230" y1="0" x2="230" y2="380"/><line x1="370" y1="0" x2="370" y2="380"/><line x1="0" y1="300" x2="540" y2="300"/></g>
+<g fill="#cfc3a3" opacity=".14"><rect x="400" y="230" width="110" height="60"/></g>
+<g fill="#1a1713"><rect x="400" y="228" width="110" height="4"/><rect x="452" y="230" width="4" height="60"/></g>
+<text x="20" y="286" font-family="STM" font-size="11" fill="#6a6152" letter-spacing="3">INTAKE LINE 03</text>
+<!-- rail + trolley + hook -->
+<rect x="0" y="204" width="540" height="12" fill="#2a251e"/>
+<line x1="0" y1="216" x2="540" y2="216" stroke="#3d362c" stroke-width="1.5"/>
+<g id="trolley"><rect x="-26" y="198" width="52" height="24" rx="3" fill="#3a342b"/><circle cx="-14" cy="202" r="5" fill="#1a1713"/><circle cx="14" cy="202" r="5" fill="#1a1713"/><rect x="-5" y="222" width="10" height="8" fill="#2a251e"/></g>
+<line id="cable" x1="176" y1="230" x2="176" y2="250" stroke="#5a5244" stroke-width="3"/>
+<g id="hook">
+  <rect x="-12" y="-14" width="24" height="18" rx="4" fill="#3a342b"/>
+  <path d="M0 4 L0 18 Q0 34 -14 34 Q-26 34 -26 22" stroke="#8f8670" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g id="sling" opacity="0" stroke="#6f6754" stroke-width="2.5" stroke-dasharray="4 3">
+    <line x1="0" y1="18" x2="-70" y2="46"/><line x1="0" y1="18" x2="70" y2="46"/>
+  </g>
+</g>
+<!-- conveyor -->
+<g id="belt">
+  <rect x="-10" y="380" width="560" height="14" fill="#2f2a22"/>
+  <line id="beltDash" x1="-10" y1="387" x2="550" y2="387" stroke="#4a4438" stroke-width="3" stroke-dasharray="16 12"/>
+  <g fill="#1a1713"><circle cx="20" cy="400" r="8"/><circle cx="110" cy="400" r="8"/><circle cx="200" cy="400" r="8"/><circle cx="290" cy="400" r="8"/><circle cx="380" cy="400" r="8"/><circle cx="470" cy="400" r="8"/></g>
+</g>
+<use id="w1" href="#wreck" x="0" y="0" width="240" height="90" style="color:#4a4438"/>
+<use id="w2" href="#wreck" x="0" y="0" width="240" height="90" style="color:#5a5244"/>
+<use id="w3" href="#wreck" x="0" y="0" width="240" height="90" style="color:#433d32"/>
+<!-- floor slab + hatch -->
+<rect x="0" y="410" width="540" height="40" fill="#151210"/>
+<line x1="0" y1="410" x2="540" y2="410" stroke="#3d362c" stroke-width="2"/>
+<g stroke="#e0a040" stroke-width="3" stroke-dasharray="10 8" opacity=".5"><line x1="130" y1="414" x2="394" y2="414"/></g>
+<rect id="pit" x="140" y="410" width="244" height="40" fill="#0a0908"/>
+<g id="doorL"><rect x="140" y="410" width="122" height="40" fill="#2a251e"/><line x1="146" y1="430" x2="256" y2="430" stroke="#3d362c" stroke-width="2"/></g>
+<g id="doorR"><rect x="262" y="410" width="122" height="40" fill="#2a251e"/><line x1="268" y1="430" x2="378" y2="430" stroke="#3d362c" stroke-width="2"/></g>
+
+<!-- ═══════ LOWER LEVEL: repair bay ═══════ -->
+<rect x="0" y="450" width="540" height="430" fill="url(#wallL)"/>
+<g stroke="#2c2620" stroke-width="1.5"><line x1="60" y1="450" x2="60" y2="880"/><line x1="480" y1="450" x2="480" y2="560"/><line x1="0" y1="660" x2="540" y2="660"/></g>
+<!-- bay door behind the gantry (opens at the end) -->
+<rect x="196" y="500" width="132" height="380" fill="#0f0d0a"/>
+<rect id="doorLight" x="196" y="500" width="132" height="380" fill="url(#doorLightG)" opacity="0"/>
+<g clip-path="url(#bayClip)"><g id="bayDoor">
+  <rect x="196" y="500" width="132" height="380" fill="#2e2923"/>
+  <g stroke="#3d362c" stroke-width="3"><line x1="196" y1="560" x2="328" y2="560"/><line x1="196" y1="620" x2="328" y2="620"/><line x1="196" y1="680" x2="328" y2="680"/><line x1="196" y1="740" x2="328" y2="740"/><line x1="196" y1="800" x2="328" y2="800"/></g>
+  <g stroke="#e0a040" stroke-width="5" opacity=".35"><line x1="200" y1="860" x2="216" y2="844"/><line x1="230" y1="860" x2="246" y2="844"/><line x1="260" y1="860" x2="276" y2="844"/><line x1="290" y1="860" x2="306" y2="844"/></g>
+</g>
+</g>
+<rect x="190" y="492" width="144" height="10" fill="#3a342b"/>
+<polygon id="rays" points="196,880 328,880 420,960 100,960" fill="url(#rayG)" opacity="0"/>
+<!-- spare parts rack (upper right) -->
+<rect x="438" y="466" width="96" height="4" fill="#3a342b"/>
+<rect x="438" y="566" width="96" height="6" fill="#3a342b"/>
+<g stroke="#2e2822" stroke-width="2"><line x1="460" y1="470" x2="460" y2="478"/><line x1="498" y1="470" x2="498" y2="478"/></g>
+<text x="444" y="590" font-family="STM" font-size="9" fill="#6a6152" letter-spacing="2">SPARE PARTS</text>
+<!-- floor -->
+<rect x="0" y="880" width="540" height="80" fill="url(#floorG)"/>
+<line x1="0" y1="880" x2="540" y2="880" stroke="#3d362c" stroke-width="2"/>
+<ellipse id="shadow" cx="262" cy="884" rx="70" ry="6" fill="#000" opacity=".35"/>
+<!-- gantry frame -->
+<g fill="#3a342b"><rect x="150" y="470" width="11" height="410"/><rect x="363" y="470" width="11" height="410"/><rect x="146" y="464" width="232" height="12"/></g>
+<g id="clampL"><rect x="160" y="634" width="56" height="12" rx="3" fill="#4a4438"/><rect x="208" y="628" width="9" height="24" rx="2" fill="#5a5244"/></g>
+<g id="clampR"><rect x="308" y="634" width="56" height="12" rx="3" fill="#4a4438"/><rect x="307" y="628" width="9" height="24" rx="2" fill="#5a5244"/></g>
+
+<!-- ═══════ THE UNIT (local coords: antenna tip 300,444 · feet 760 · center 262,600) ═══════ -->
+<g id="bot">
+  <!-- left leg (original, worn) -->
+  <rect x="236" y="640" width="18" height="54" rx="4" fill="#b2a688"/>
+  <circle cx="245" cy="696" r="9" fill="#6f6754"/>
+  <rect x="237" y="700" width="16" height="48" rx="4" fill="#a89c7e"/>
+  <rect x="227" y="746" width="32" height="13" rx="3" fill="#5a5244"/>
+  <!-- right thigh stub + torn wires -->
+  <rect x="271" y="640" width="18" height="52" rx="4" fill="#a89c7e"/>
+  <circle cx="280" cy="694" r="8" fill="#1a1713" stroke="#6f6754" stroke-width="2"/>
+  <path id="wiresLeg" d="M278 700 q-4 12 2 22 M283 700 q6 10 2 18" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  <!-- pelvis + torso -->
+  <rect x="226" y="620" width="72" height="24" rx="6" fill="#8f8670"/>
+  <rect x="216" y="524" width="92" height="100" rx="16" fill="#b9ad8f"/>
+  <rect x="232" y="546" width="60" height="40" rx="5" fill="#a39878"/>
+  <g stroke="#8f8670" stroke-width="2"><line x1="240" y1="556" x2="284" y2="556"/><line x1="240" y1="566" x2="284" y2="566"/><line x1="240" y1="576" x2="270" y2="576"/></g>
+  <ellipse cx="276" cy="603" rx="11" ry="7" fill="#1a1713"/>
+  <path d="M266 600 l-8 -6 M286 606 l7 5 M276 596 l2 -9" stroke="#1a1713" stroke-width="1.5"/>
+  <g fill="#8f8670"><circle cx="224" cy="532" r="2.5"/><circle cx="300" cy="532" r="2.5"/><circle cx="224" cy="616" r="2.5"/><circle cx="300" cy="616" r="2.5"/></g>
+  <!-- left arm -->
+  <g id="armL">
+    <circle cx="216" cy="546" r="10" fill="#8f8670"/>
+    <rect x="203" y="548" width="14" height="40" rx="5" fill="#b2a688"/>
+    <circle cx="210" cy="590" r="7" fill="#6f6754"/>
+    <rect x="204" y="594" width="13" height="34" rx="5" fill="#a89c7e"/>
+    <path d="M203 628 l-4 12 M210 630 l0 12 M217 628 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- empty right socket -->
+  <circle cx="308" cy="546" r="9" fill="#1a1713" stroke="#8f8670" stroke-width="3"/>
+  <path id="wiresArm" d="M310 552 q8 18 -2 34 M306 553 q-6 14 0 26 M312 550 q14 10 10 24" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+  <!-- head -->
+  <g id="head">
+    <rect x="254" y="514" width="16" height="13" fill="#6f6754"/>
+    <rect x="226" y="464" width="72" height="54" rx="11" fill="#c8bfa8"/>
+    <rect x="226" y="464" width="72" height="13" rx="6" fill="#a39878"/>
+    <circle cx="250" cy="495" r="14" fill="#2a2620"/>
+    <circle cx="250" cy="495" r="10" fill="#14110e"/>
+    <circle id="lensGlow" cx="250" cy="495" r="26" fill="url(#amber)" opacity="0"/>
+    <circle id="lens" cx="250" cy="495" r="5.5" fill="#e0a040" opacity="0"/>
+    <circle cx="247" cy="492" r="1.6" fill="#fff6dc" opacity=".7"/>
+    <g stroke="#8f8670" stroke-width="2"><line x1="274" y1="488" x2="292" y2="488"/><line x1="274" y1="496" x2="292" y2="496"/><line x1="274" y1="504" x2="292" y2="504"/></g>
+    <path d="M286 464 L292 448 L300 444" stroke="#6f6754" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="300" cy="444" r="3.5" fill="#8f8670"/>
+  </g>
+  <!-- grime (washed off top → bottom) -->
+  <g id="grime" clip-path="url(#grimeClip)" fill="#3b2d20" opacity=".7">
+    <path d="M226 470 q10 6 24 2 q16 -4 30 4 q10 6 18 2 L298 486 q-14 4 -22 -2 q-10 -6 -24 0 q-12 4 -26 -2 Z" opacity=".65"/>
+    <path d="M216 560 q18 -8 30 6 q14 14 40 4 q14 -6 22 4 L308 600 q-12 10 -30 2 q-18 -10 -34 2 q-16 8 -30 -4 Z" opacity=".55"/>
+    <path d="M220 530 q20 -6 30 4 q-14 8 -30 2 Z M286 526 q14 2 18 12 q-12 0 -18 -12 Z" opacity=".6"/>
+    <path d="M230 622 q30 8 66 0 L298 642 q-34 6 -72 -2 Z" opacity=".6"/>
+    <path d="M236 660 q8 10 18 4 L254 690 q-10 4 -18 -6 Z M238 714 q8 8 15 2 L253 746 q-8 4 -16 -4 Z" opacity=".6"/>
+    <path d="M203 560 l14 0 l0 22 q-8 6 -14 -2 Z M204 600 l13 0 l0 18 q-8 6 -13 -2 Z" opacity=".6"/>
+    <g stroke="#3b2d20" stroke-width="2" opacity=".7" fill="none"><path d="M240 480 l-2 16 M262 530 l4 26 M290 540 l-3 30 M244 650 l2 30"/></g>
+    <circle cx="236" cy="590" r="5" opacity=".5"/><circle cx="294" cy="580" r="4" opacity=".5"/><circle cx="282" cy="476" r="3" opacity=".6"/>
+  </g>
+  <!-- shine (after polish) -->
+  <g id="shine" opacity="0" stroke="#fffaf0" stroke-linecap="round" fill="none">
+    <path d="M232 468 L292 468" stroke-width="2.5"/>
+    <path d="M222 540 Q262 528 302 540" stroke-width="2.5"/>
+    <path d="M222 548 L222 610" stroke-width="2" opacity=".6"/>
+    <path d="M206 552 L206 584" stroke-width="2" opacity=".7"/>
+    <path d="M239 644 L239 688" stroke-width="2" opacity=".6"/>
+    <path d="M296 476 L296 510" stroke-width="2" opacity=".5"/>
+  </g>
+</g>
+
+<!-- spare parts (world space: on the rack → in the grabber → on the unit) -->
+<g id="pArm">
+  <circle cx="0" cy="0" r="10" fill="#9c917a"/>
+  <rect x="-7" y="3" width="14" height="40" rx="5" fill="#d6ccb0"/>
+  <line x1="4" y1="8" x2="4" y2="38" stroke="#fffaf0" stroke-width="1.5" opacity=".7"/>
+  <circle cx="0" cy="46" r="7" fill="#8f8670"/>
+  <rect x="-6" y="50" width="13" height="34" rx="5" fill="#cfc4a6"/>
+  <path d="M-7 84 l-4 12 M0 86 l0 12 M7 84 l4 12" stroke="#6f6754" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="pLeg">
+  <circle cx="0" cy="0" r="9" fill="#8f8670"/>
+  <rect x="-8" y="6" width="16" height="48" rx="4" fill="#d6ccb0"/>
+  <line x1="4" y1="10" x2="4" y2="50" stroke="#fffaf0" stroke-width="1.5" opacity=".7"/>
+  <rect x="-14" y="52" width="32" height="13" rx="3" fill="#7a705c"/>
+</g>
+<g id="pPlate">
+  <rect x="-17" y="-12" width="34" height="24" rx="4" fill="#d6ccb0"/>
+  <g fill="#9c917a"><circle cx="-12" cy="-7" r="1.8"/><circle cx="12" cy="-7" r="1.8"/><circle cx="-12" cy="7" r="1.8"/><circle cx="12" cy="7" r="1.8"/></g>
+  <line x1="-12" y1="-1" x2="12" y2="-1" stroke="#fffaf0" stroke-width="1.2" opacity=".7"/>
+</g>
+
+<!-- ═══════ THE ASSEMBLER ═══════ -->
+<g id="boss">
+  <rect x="372" y="850" width="190" height="34" rx="17" fill="#1d1a15"/>
+  <g fill="#2e2923"><circle cx="396" cy="867" r="11"/><circle cx="428" cy="867" r="11"/><circle cx="460" cy="867" r="11"/><circle cx="492" cy="867" r="11"/><circle cx="524" cy="867" r="11"/></g>
+  <path d="M388 680 Q388 660 410 658 L560 658 L560 852 L398 852 Q386 852 386 838 Z" fill="#332e27"/>
+  <rect x="404" y="740" width="140" height="90" rx="6" fill="#2a251f"/>
+  <g stroke="#3d362c" stroke-width="4"><line x1="420" y1="766" x2="520" y2="766"/><line x1="420" y1="782" x2="500" y2="782"/></g>
+  <rect x="424" y="798" width="36" height="18" fill="#1a1713"/><rect id="bossLed" x="428" y="802" width="10" height="10" fill="#e0a040" opacity=".3"/>
+  <g id="bossHead">
+    <rect x="440" y="644" width="40" height="20" fill="#2a251f"/>
+    <rect x="398" y="574" width="134" height="82" rx="12" fill="#3a342b"/>
+    <rect x="398" y="574" width="134" height="18" rx="9" fill="#2e2923"/>
+    <circle cx="448" cy="618" r="28" fill="#1d1a15"/>
+    <circle cx="448" cy="618" r="21" fill="#0f0d0a"/>
+    <circle id="bossGlow" cx="448" cy="618" r="56" fill="url(#amber)" opacity="0"/>
+    <circle id="bossIris" cx="448" cy="618" r="12" fill="#e0a040" opacity="0"/>
+    <circle id="bossPupil" cx="448" cy="618" r="4.5" fill="#fff2c8" opacity="0"/>
+    <circle cx="500" cy="606" r="6" fill="#1d1a15"/><circle id="bossSmall" cx="500" cy="606" r="2.5" fill="#e0a040" opacity="0"/>
+    <g stroke="#2a251f" stroke-width="3"><line x1="490" y1="626" x2="518" y2="626"/><line x1="490" y1="636" x2="518" y2="636"/></g>
+  </g>
+  <!-- grabber arm -->
+  <circle cx="400" cy="690" r="13" fill="#2a251f" stroke="#4a4438" stroke-width="3"/>
+  <line id="gU" x1="400" y1="690" x2="380" y2="640" stroke="#4a4438" stroke-width="12" stroke-linecap="round"/>
+  <line id="gF" x1="380" y1="640" x2="340" y2="640" stroke="#5a5244" stroke-width="9" stroke-linecap="round"/>
+  <circle id="gE" cx="380" cy="640" r="7" fill="#2a251f" stroke="#4a4438" stroke-width="3"/>
+  <g id="gClaw"><path d="M0 0 L10 -9 L18 -6 M0 0 L10 9 L18 6" stroke="#6f6754" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <!-- welder / washer arm -->
+  <circle cx="404" cy="770" r="12" fill="#2a251f" stroke="#4a4438" stroke-width="3"/>
+  <line id="wU" x1="404" y1="770" x2="380" y2="720" stroke="#4a4438" stroke-width="11" stroke-linecap="round"/>
+  <line id="wF" x1="380" y1="720" x2="340" y2="720" stroke="#5a5244" stroke-width="8" stroke-linecap="round"/>
+  <circle id="wE" cx="380" cy="720" r="6" fill="#2a251f" stroke="#4a4438" stroke-width="3"/>
+  <circle id="wT" cx="340" cy="720" r="4.5" fill="#6f6754"/>
+</g>
+<circle id="weldGlow" cx="0" cy="0" r="38" fill="url(#weld)" opacity="0"/>
+
+<!-- lock-on brackets -->
+<g id="lock" stroke="#efe3c4" stroke-width="2" fill="none" opacity="0">
+  <path d="M-80 -60 L-80 -76 L-64 -76"/><path d="M64 -76 L80 -76 L80 -60"/><path d="M-80 60 L-80 76 L-64 76"/><path d="M64 76 L80 76 L80 60"/>
+</g>
+
+<!-- foreground -->
+<g fill="#0b0a08"><path d="M0 930 Q40 910 90 920 L120 960 L0 960 Z"/><path d="M460 960 L480 930 Q510 910 540 916 L540 960 Z"/><rect x="0" y="0" width="16" height="960"/></g>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top"><span><b></b> UNIT RECOVERY // FACTORY-07</span><span id="clock">T+00:00</span></div>
+  <div class="topline hud"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:292px;">
+    <div class="hd"><span>REPAIR LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="panel hud" id="partP" style="right:18px;top:54px;width:190px;opacity:0;">
+    <div class="hd"><span>WORK ORDER</span><span>◆</span></div>
+    <div class="bd">
+      <div class="row"><span>R-ARM</span><span class="st" id="d1">--</span></div>
+      <div class="row"><span>R-LEG</span><span class="st" id="d2">--</span></div>
+      <div class="row"><span>CHASSIS</span><span class="st" id="d3">--</span></div>
+      <div class="row"><span>CLEANING</span><span class="st" id="d4">--</span></div>
+    </div>
+  </div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">INTAKE</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready" id="ready" style="opacity:0;top:862px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">היחידה שוחזרה · חזור לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+<div class="ov" id="black" style="background:#000;"></div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E;
+  var DUR = 29;
+  var REST = [262, 700];                      // where the unit hangs in the bay (center)
+
+  function rot(x, y, a, cx, cy) {
+    var r = a * Math.PI / 180, dx = x - cx, dy = y - cy;
+    return [cx + dx * Math.cos(r) - dy * Math.sin(r), cy + dx * Math.sin(r) + dy * Math.cos(r)];
+  }
+  function ik(sx, sy, l1, l2, tx, ty, flip) {
+    var dx = tx - sx, dy = ty - sy, d = Math.min(Math.sqrt(dx * dx + dy * dy), l1 + l2 - 0.01);
+    var a = Math.atan2(dy, dx), b = Math.acos(DFX.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+    var ang = a + (flip ? -b : b);
+    return [sx + Math.cos(ang) * l1, sy + Math.sin(ang) * l1];
+  }
+  function arm(pre, sx, sy, l1, l2, tx, ty, flip) {
+    var e = ik(sx, sy, l1, l2, tx, ty, flip);
+    DFX.attr(pre + 'U', 'x1', sx); DFX.attr(pre + 'U', 'y1', sy); DFX.attr(pre + 'U', 'x2', e[0]); DFX.attr(pre + 'U', 'y2', e[1]);
+    DFX.attr(pre + 'F', 'x1', e[0]); DFX.attr(pre + 'F', 'y1', e[1]); DFX.attr(pre + 'F', 'x2', tx); DFX.attr(pre + 'F', 'y2', ty);
+    DFX.attr(pre + 'E', 'cx', e[0]); DFX.attr(pre + 'E', 'cy', e[1]);
+    return Math.atan2(ty - e[1], tx - e[0]) * 180 / Math.PI;
+  }
+  // a point on the unit (local coords) → world, given the unit's transform
+  function toW(x, y, B) { var p = rot(x, y, B.r, 262, 600); return [p[0] - 262 + B.cx, p[1] - 600 + B.cy]; }
+  function star(ctx, x, y, s, a) {
+    ctx.globalAlpha = a; ctx.fillStyle = '#fffaf0';
+    ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.22, y - s * 0.22); ctx.lineTo(x + s, y); ctx.lineTo(x + s * 0.22, y + s * 0.22);
+    ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.22, y + s * 0.22); ctx.lineTo(x - s, y); ctx.lineTo(x - s * 0.22, y - s * 0.22); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  var LOG = [
+    [0.8, '&gt; INTAKE: 4 DAMAGED UNITS'],
+    [2.4, '&gt; UNIT 3K-118: FLAGGED', 'hot'],
+    [4.0, '&gt; TRANSFER TO REPAIR BAY'],
+    [8.4, '&gt; UNIT RECEIVED'],
+    [9.4, '&gt; DAMAGE 78% // PARTS MISSING', 'hot'],
+    [10.4, '&gt; R-ARM &lt;- STOCK #0417'],
+    [13.8, '&gt; R-LEG &lt;- STOCK #2291'],
+    [17.2, '&gt; CHASSIS PATCH'],
+    [19.4, '&gt; CLEANING CYCLE'],
+    [23.4, '&gt; SYSTEM CHECK: OK', 'ok'],
+    [24.3, '&gt; NETWORK LINK: OK', 'ok']
+  ];
+  var logEl = $('log');
+  // rack positions of the parts (world)
+  var RACK = { arm: [466, 478], leg: [500, 478], plate: [486, 556] };
+
+  function render(t, ctx) {
+    op('black', 1 - P(t, 0.1, 0.8));
+
+    // ── conveyor: units roll in, the belt stops, then rolls on ──
+    var cx0 = K(t, [[0, -250], [3.6, 168, 'lin'], [3.9, 176, 'out']]);
+    var roll = t < 3.6 ? t * 116 : t < 3.9 ? 418 + (t - 3.6) * 40 : t < 7.2 ? 430 : 430 + (t - 7.2) * 90;
+    $('beltDash').style.strokeDashoffset = (-roll).toFixed(1);
+    var wx = t < 3.9 ? cx0 : 176 + Math.max(0, t - 7.2) * 90;
+    tr('w1', wx - 400, 296); tr('w2', wx + 170, 300); tr('w3', wx + 450, 294);
+
+    // ── the unit: on the belt → in the sling → falls → caught in the bay ──
+    var B = { cx: 0, cy: 0, r: 0 };
+    if (t < 4.9) { B.cx = cx0; B.cy = 334; B.r = -90; }
+    else if (t < 7.4) {
+      B.cx = K(t, [[4.9, 176], [5.9, 176], [7.1, 262, 'heavy']]);
+      B.cy = K(t, [[4.9, 334], [5.8, 292, 'io']]);
+      B.r = -90 + Math.sin((t - 4.9) * 3) * 4 * Math.exp(-(t - 4.9));
+    } else if (t < 8.1) {
+      var f = P(t, 7.4, 8.1);
+      B.cx = 262; B.cy = 292 + (REST[1] - 292) * E.fall(f); B.r = -90 + 98 * E.out(f);
+    } else {
+      B.cx = 262;
+      B.cy = K(t, [[8.1, 700], [8.22, 714, 'out'], [8.6, 700, 'out'], [23.6, 700], [23.9, 720, 'fall'], [24.05, 716, 'out'], [24.2, 720, 'out']]);
+      B.r = K(t, [[8.1, 8], [8.5, -4, 'out'], [8.9, 0, 'out']]) + (t > 9 && t < 23.6 ? Math.sin(t * 1.3) * 0.6 : 0);
+    }
+    var bt = 'translate(' + (B.cx - 262).toFixed(2) + ' ' + (B.cy - 600).toFixed(2) + ') rotate(' + B.r.toFixed(3) + ' 262 600)';
+    $('bot').setAttribute('transform', bt);
+    var hd = K(t, [[8.1, 0], [8.4, 14, 'out'], [23.0, 14], [23.8, -4, 'out'], [24.4, 0, 'out'], [25.2, -6, 'out']]);
+    tr('head', 0, 0, hd, 262, 522);
+    var aL = K(t, [[8.1, 0], [8.4, 14, 'out'], [23.2, 14], [23.6, -10, 'out'], [24.0, 0, 'out']]);
+    tr('armL', 0, 0, aL, 216, 546);
+    $('shadow').style.opacity = (0.35 * P(t, 7.9, 8.1)).toFixed(2);
+
+    // ── hook ──
+    var hx = K(t, [[0, 176], [5.9, 176], [7.1, 262, 'heavy'], [8.2, 262], [9.4, 176, 'heavy']]);
+    var hy = K(t, [[0, 236], [3.9, 236], [4.6, 268, 'io'], [4.9, 268], [5.8, 226, 'io'], [7.4, 226], [7.6, 214, 'out'], [8.4, 236, 'io']]);
+    tr('trolley', hx, 0); tr('hook', hx, hy);
+    DFX.attr('cable', 'x1', hx); DFX.attr('cable', 'x2', hx); DFX.attr('cable', 'y2', hy - 14);
+    op('sling', P(t, 4.6, 4.8) * (1 - P(t, 7.38, 7.42)));
+
+    // ── hatch ──
+    var hatch = K(t, [[6.4, 0], [7.1, 1, 'heavy'], [8.6, 1], [9.4, 0, 'heavy']]);
+    tr('doorL', -hatch * 112, 0); tr('doorR', hatch * 112, 0);
+
+    // ── clamps catch the falling unit ──
+    var cl = K(t, [[0, 1], [7.95, 1], [8.1, 0, 'out'], [23.5, 0], [23.8, 1, 'out']]);
+    tr('clampL', -cl * 44, 0); tr('clampR', cl * 44, 0);
+
+    // ── camera shake on impact ──
+    var sh = t > 8.1 && t < 8.7 ? (1 - P(t, 8.1, 8.7)) * 9 : 0;
+    var g = (t > 0.55 && t < 0.72) || (t > 8.1 && t < 8.22) || (t > 25.1 && t < 25.24);
+    var jx = sh ? (DFX.rnd(Math.floor(t * 50)) - 0.5) * sh * 2 : 0, jy = sh ? (DFX.rnd(Math.floor(t * 50) + 7) - 0.5) * sh * 2 : 0;
+    if (g) jx += (DFX.rnd(Math.floor(t * 40)) - 0.5) * 12;
+    $('world').style.transform = (jx || jy) ? 'translate(' + jx.toFixed(1) + 'px,' + jy.toFixed(1) + 'px)' : '';
+    if (t > 8.1 && t < 9.2) {
+      DFX.sparks(ctx, t, { x: 262, y: 646, start: 8.1, end: 8.2, rate: 260, seed: 3, color: '#8f8670', dir: -Math.PI / 2, spread: 3.2 });
+    }
+
+    // ── assembler wakes ──
+    var irisF = t < 8.6 ? 0 : t < 9.2 ? DFX.flick(t, 0.06, 9, 0.6) : 1;
+    op('bossIris', irisF); op('bossPupil', irisF * 0.9); op('bossSmall', irisF);
+    op('bossGlow', irisF * (0.6 + 0.15 * Math.sin(t * 2.2)));
+    op('bossLed', 0.3 + 0.7 * (t > 8.6 ? DFX.flick(t, 0.3, 7, 0.7) : 0));
+    var look = K(t, [[8.8, 0], [9.4, -6, 'heavy'], [22.6, -6], [23.2, 0, 'heavy'], [24.6, 0], [25.0, 4, 'out']]);
+    tr('bossHead', 0, 0, look, 460, 660);
+    var bob = Math.sin(t * 1.4) * 0.8; tr('boss', 0, bob);
+
+    // lock-on brackets around the flagged unit (on the belt) and in the bay
+    var lockOn = P(t, 2.4, 2.7) * (1 - P(t, 4.2, 4.5)) + P(t, 9.2, 9.5) * (1 - P(t, 23.2, 23.5));
+    var lc = t < 6 ? [cx0, 334] : [262, 610];
+    var lks = t < 6 ? 0.9 + 0.3 * (1 - E.out(P(t, 2.4, 2.8))) : 1.9 + 0.3 * (1 - E.out(P(t, 9.2, 9.6)));
+    $('lock').setAttribute('transform', 'translate(' + lc[0].toFixed(1) + ' ' + lc[1] + ') scale(' + (t < 6 ? lks * 2.1 : lks * 0.6).toFixed(3) + ' ' + (t < 6 ? lks * 0.75 : lks * 1.15).toFixed(3) + ')');
+    op('lock', lockOn * ((t > 2.4 && t < 2.7) || (t > 9.2 && t < 9.5) ? DFX.flick(t, 0.05, 2, 0.7) : 1));
+
+    // ── grabber: fetch arm → socket, leg → knee, plate → chest ──
+    var sockA = toW(308, 546, B), sockL = toW(280, 694, B), sockP = toW(276, 603, B);
+    var REST_G = [424, 640];
+    var G = [
+      [0, REST_G], [9.6, REST_G],
+      [10.6, RACK.arm], [10.9, RACK.arm], [12.0, sockA], [13.4, sockA], [13.9, REST_G],
+      [14.2, RACK.leg], [14.5, RACK.leg], [15.6, sockL], [17.0, sockL], [17.3, RACK.plate],
+      [17.6, RACK.plate], [18.4, sockP], [19.2, sockP], [19.7, REST_G]
+    ];
+    function track(keys) {
+      if (t <= keys[0][0]) return keys[0][1];
+      for (var i = 1; i < keys.length; i++) if (t < keys[i][0]) {
+        var a = keys[i - 1], b = keys[i], q = E.io((t - a[0]) / (b[0] - a[0]));
+        return [a[1][0] + (b[1][0] - a[1][0]) * q, a[1][1] + (b[1][1] - a[1][1]) * q];
+      }
+      return keys[keys.length - 1][1];
+    }
+    var gp = track(G);
+    var gAng = arm('g', 400, 690 + bob, 122, 112, gp[0], gp[1] + bob, true);
+    $('gClaw').setAttribute('transform', 'translate(' + gp[0].toFixed(1) + ' ' + (gp[1] + bob).toFixed(1) + ') rotate(' + (gAng + 180).toFixed(1) + ')');
+
+    // parts follow: rack → claw → unit
+    function part(id, rack, t0, t1, local, extraR) {
+      var el = $(id);
+      if (t < t0) el.setAttribute('transform', 'translate(' + rack[0] + ' ' + rack[1] + ')');
+      else if (t < t1) el.setAttribute('transform', 'translate(' + gp[0].toFixed(1) + ' ' + (gp[1] + bob).toFixed(1) + ') rotate(' + (Math.sin((t - t0) * 6) * 4).toFixed(1) + ')');
+      else el.setAttribute('transform', bt + ' translate(' + local[0] + ' ' + local[1] + ') rotate(' + (extraR || 0).toFixed(2) + ')');
+    }
+    var twA = K(t, [[23.4, 0], [23.6, -16, 'out'], [23.9, 8, 'out'], [24.2, 0, 'out']]);
+    part('pArm', RACK.arm, 10.9, 12.0, [308, 546], twA);
+    part('pLeg', RACK.leg, 14.5, 15.6, [280, 694], 0);
+    part('pPlate', RACK.plate, 17.6, 18.4, [276, 603], 0);
+    op('wiresArm', 1 - P(t, 11.9, 12.1)); op('wiresLeg', 1 - P(t, 15.5, 15.7));
+
+    // ── welder / washer ──
+    var REST_W = [356, 790];
+    var sweepY = K(t, [[19.8, 440], [22.2, 860, 'io']]);
+    var washX = 330 + Math.sin(t * 7) * 30;
+    var W = [
+      [0, REST_W], [11.7, REST_W], [12.2, [sockA[0] + 10, sockA[1] + 4]], [13.4, [sockA[0] + 10, sockA[1] + 4]], [13.8, REST_W],
+      [15.3, REST_W], [15.8, [sockL[0] + 12, sockL[1] + 4]], [17.0, [sockL[0] + 12, sockL[1] + 4]], [17.4, REST_W],
+      [18.2, REST_W], [18.6, [sockP[0] + 16, sockP[1] + 6]], [19.2, [sockP[0] + 16, sockP[1] + 6]], [19.6, [360, 460]], [19.8, [360, 460]]
+    ];
+    var wp = t >= 22.8 ? REST_W : (t >= 19.8 && t < 22.2) ? [washX + 30, sweepY - 20] : (t >= 22.2 && t < 22.8 ? [360 + (REST_W[0] - 360) * E.io(P(t, 22.2, 22.8)), 840 + (REST_W[1] - 840) * E.io(P(t, 22.2, 22.8))] : track(W));
+    arm('w', 404, 770 + bob, 112, 104, wp[0], wp[1] + bob, false);
+    DFX.attr('wT', 'cx', wp[0]); DFX.attr('wT', 'cy', wp[1] + bob);
+    var weldWin = [[12.3, 13.3, sockA], [15.9, 16.9, sockL], [18.65, 19.15, sockP]], wg = 0;
+    for (var wi = 0; wi < weldWin.length; wi++) {
+      var ww = weldWin[wi];
+      DFX.sparks(ctx, t, { x: ww[2][0] + 4, y: ww[2][1], start: ww[0], end: ww[1], rate: 70, seed: 17 + wi * 31, color: '#ffb84a', dir: -Math.PI * 0.75, spread: 2.4 });
+      if (t > ww[0] && t < ww[1]) { wg = 0.55 + 0.45 * DFX.rnd(Math.floor(t * 24)); DFX.attr('weldGlow', 'cx', ww[2][0] + 4); DFX.attr('weldGlow', 'cy', ww[2][1]); }
+    }
+    op('weldGlow', wg);
+
+    // ── cleaning: mist sweeps the grime away top → bottom ──
+    DFX.attr('grimeRect', 'y', (380 + (sweepY - 440) * 1.0).toFixed(1));
+    if (t > 19.8 && t < 22.4) {
+      for (var m = 0; m < 70; m++) {
+        var age = ((t * 2.2 + DFX.rnd(m) ) % 1);
+        var mx = wp[0] - age * (60 + DFX.rnd(m * 3) * 60), my = wp[1] - 4 + (DFX.rnd(m * 5) - 0.5) * age * 90;
+        ctx.globalAlpha = (1 - age) * 0.35; ctx.fillStyle = DFX.rnd(m * 7) > 0.5 ? '#e8f4f2' : '#fffaf0';
+        ctx.beginPath(); ctx.arc(mx, my, 1.5 + age * 6, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    op('shine', P(t, 22.0, 22.8));
+    var stars = [[232, 470, 22.3], [300, 536, 22.6], [206, 560, 22.9], [244, 650, 23.1], [296, 610, 23.3], [262, 528, 24.6], [312, 580, 24.9]];
+    for (var si = 0; si < stars.length; si++) {
+      var sp = P(t, stars[si][2], stars[si][2] + 0.6);
+      if (sp > 0 && sp < 1) { var wpS = toW(stars[si][0], stars[si][1], B); star(ctx, wpS[0], wpS[1], 4 + 10 * Math.sin(sp * Math.PI), Math.sin(sp * Math.PI)); }
+    }
+
+    // ── activation: lens on, stands on new feet, the bay door opens ──
+    var lensOn = t < 22.9 ? 0 : t < 23.6 ? DFX.flick(t, 0.07, 3, 0.55) * 0.9 : 1;
+    op('lens', lensOn); op('lensGlow', lensOn * (0.75 + 0.25 * Math.sin(t * 6)));
+    var door = E.heavy(P(t, 24.4, 25.8));
+    tr('bayDoor', 0, -door * 360);
+    op('doorLight', door); op('rays', door * 0.9);
+
+    // ── dust ──
+    DFX.dust(ctx, t, { n: 30, x: 20, y: 470, w: 500, h: 400, seed: 5, color: '#f3e6c6', alpha: 0.45 + 0.4 * door });
+    DFX.dust(ctx, t, { n: 14, x: 0, y: 220, w: 540, h: 170, seed: 41, color: '#f3e6c6', alpha: 0.3 });
+
+    // ── HUD ──
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [], i;
+    for (i = 0; i < LOG.length; i++) if (t >= LOG[i][0]) shown.push(LOG[i]);
+    DFX.log(logEl, t, shown.slice(-5));
+    op('logP', P(t, 0.6, 0.9));
+    op('partP', P(t, 9.5, 9.8) * (1 - P(t, 23.8, 24.1)));
+    var ticks = [13.4, 17.0, 19.2, 22.3];
+    for (i = 0; i < 4; i++) {
+      var el = $('d' + (i + 1)), ok = t >= ticks[i];
+      var s = ok ? 'OK' : (t > ticks[i] - 1.2 ? (DFX.flick(t, 0.08, i) ? '··' : '·') : '--');
+      if (el._t !== s) { el.textContent = s; el._t = s; el.style.color = ok ? '#3f6a35' : '#3d382c'; }
+    }
+    var ph = t < 3.9 ? 'INTAKE' : t < 8.6 ? 'TRANSFER' : t < 19.4 ? 'ASSEMBLY' : t < 22.4 ? 'CLEANING' : t < 25 ? 'ACTIVATION' : 'COMPLETE';
+    DFX.text('phase', ph);
+    var pc = Math.round(100 * P(t, 0.5, 25));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.6, 0.9) * (1 - P(t, 25.4, 25.7)));
+    var r0 = P(t, 25.6, 26.1), r1 = P(t, 25.75, 26.25), r2 = P(t, 25.95, 26.45);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'machine';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>

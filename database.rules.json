@@ -18,6 +18,13 @@
       "$code": { ".read": "auth != null" }
     },
 
+    "deathLog": {
+      "$id": {
+        ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid",
+        ".validate": "newData.hasChildren(['uid', 'name', 'side', 'n', 'ts'])"
+      }
+    },
+
     "helpCodes": {
       "$code": {
         ".read": "auth != null && data.child('uid').val() === auth.uid",
