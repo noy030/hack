@@ -100,7 +100,7 @@
         db('PUT', 'deathLog/' + id, rec, function (st) {
           if (st === 200) {
             var p = J('dth_pending', {}); delete p[id]; P('dth_pending', p);
-            db('PATCH', 'players/' + auth.uid, { name: rec.name, deaths: rec.n, lastDeath: rec.ts, lastSeen: Date.now() });
+            if (!rec.test) db('PATCH', 'players/' + auth.uid, { name: rec.name, deaths: rec.n, lastDeath: rec.ts, lastSeen: Date.now() });
           }
           if (--left === 0) { flushing = false; status(); }
         });
@@ -134,6 +134,12 @@
     var list = avail[t], it = list[Math.floor(Math.random() * list.length)];
     seen[it.id] = 1; P('dth_seen', seen);
     return it;
+  }
+  function rollTest() {
+    var POOL = pool(), has = { Q: false, I: false, C: false }, by = { Q: [], I: [], C: [] };
+    for (var i = 0; i < POOL.length; i++) if (by[POOL[i].type]) { by[POOL[i].type].push(POOL[i]); has[POOL[i].type] = true; }
+    var t = pickType(has); if (!t) return null;
+    return by[t][Math.floor(Math.random() * by[t].length)];
   }
   function code() {
     var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
@@ -177,6 +183,8 @@
   var skip = document.createElement('button'); skip.id = 'dSkip'; skip.textContent = 'SKIP ▸'; document.body.appendChild(skip);
 
   var current = null, audio = null, player = window.__player;
+  // ── GM test mode: death-*.html?test=KEY — the key is checked against Firebase (testKeys/KEY) ──
+  var TEST = false, testKey = (/[?&]test=([A-Za-z0-9]+)/.exec(location.search) || [])[1] || null;
 
   function minutesAgo(ts) { return Math.max(0, Math.round((Date.now() - ts) / 60000)); }
 
@@ -189,9 +197,21 @@
       '<div class="dSub">' + esc(TXT.sub) + '</div>' +
       '<div class="cnt">' + (n ? 'DEATHS SO FAR: ' + n : 'FIRST DEATH') + '</div>';
     if (!name) h += '<input id="dName" maxlength="20" placeholder="שם / מספר יחידה" autocomplete="off"/>';
+    if (testKey) h += '<div class="note" id="dTest">🧪 בודק קישור בדיקה...</div>';
     h += '<button class="dBtn" id="dGo">TAP TO REBOOT</button>';
     gate.innerHTML = h; gate.style.display = 'flex';
-    $('dGo').onclick = function () { start(fresh); };
+    $('dGo').onclick = function () { start(TEST || fresh); };
+    if (testKey) checkTest();
+  }
+  function checkTest() {
+    http('GET', FB_URL + '/testKeys/' + testKey + '.json', null, null, function (st, x) {
+      var el = $('dTest'); if (!el) return;
+      if (st === 200 && x === true) {
+        TEST = true;
+        el.innerHTML = '🧪 <b>מצב בדיקה</b> — תמיד יוצאת תוצאה, לא נספר כמוות, ומסומן בלוח כבדיקה.';
+        el.style.color = '#9fd6cf';
+      } else el.innerHTML = st === 0 ? '🧪 אין קליטה — מצב בדיקה צריך אינטרנט' : '🧪 קישור הבדיקה לא תקין';
+    }, 8000);
   }
 
   function start(fresh) {
@@ -204,8 +224,9 @@
     var name = g('htb_name') || '?';
     if (fresh) {
       var n = parseInt(g('dth_count') || '0', 10) + 1, now = Date.now();
-      s('dth_count', String(n)); s('dth_last', String(now));
-      var it = roll(n);
+      var it;
+      if (TEST) { n = 0; it = rollTest(); }
+      else { s('dth_count', String(n)); s('dth_last', String(now)); it = roll(n); }
       var rec = {
         name: name, side: SIDE, n: n, ts: now,
         type: it ? it.type : null, itemId: it ? it.id : null, title: it ? it.title : null, text: it ? it.text : null,
@@ -213,8 +234,9 @@
       };
       var id = now.toString(36) + Math.floor(Math.random() * 1e6).toString(36);
       rec.id = id;
+      if (TEST) rec.test = true;
       var pend = J('dth_pending', {}); pend[id] = rec; P('dth_pending', pend);   // queue first: never lost
-      P('dth_last_out', rec);
+      if (!TEST) P('dth_last_out', rec);
       current = rec;
       retryBurst();
     } else current = J('dth_last_out', null);
@@ -228,7 +250,7 @@
     } catch (e) { audio = null; }
     player.onEnd = function () { showOutcome(current); };
     player.play(audio ? function () { return audio.currentTime || 0; } : null);
-    var canSkip = parseInt(g('dth_count') || '0', 10) > 1;
+    var canSkip = TEST || parseInt(g('dth_count') || '0', 10) > 1;
     if (canSkip) setTimeout(function () { if (out.style.display !== 'flex') skip.style.display = 'block'; }, CFG.skipAfterSec * 1000);
   }
   skip.onclick = function () {
@@ -243,7 +265,7 @@
   function showOutcome(rec) {
     skip.style.display = 'none';
     if (!rec) return;
-    var h = '<div class="card"><div class="hd" style="direction:rtl;font-family:Heb,sans-serif;letter-spacing:1px;font-size:13px"><span>' + esc(TXT.from) + '</span><span style="font-family:STM,monospace;letter-spacing:2px;font-size:11px">' + esc(rec.name) + '</span></div>';
+    var h = '<div class="card"><div class="hd" style="direction:rtl;font-family:Heb,sans-serif;letter-spacing:1px;font-size:13px"><span>' + (rec.test ? '🧪 בדיקה · ' : '') + esc(TXT.from) + '</span><span style="font-family:STM,monospace;letter-spacing:2px;font-size:11px">' + esc(rec.name) + '</span></div>';
     if (rec.type) {
       var T = TYPES[rec.type];
       h += '<div class="ty" style="color:' + T.color + '">■ ' + T.en + ' · <span style="font-family:Heb,sans-serif">' + T.he + '</span></div>' +

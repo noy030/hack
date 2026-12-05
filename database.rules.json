@@ -13,6 +13,7 @@
 
     "boxCodesEnc": { ".read": true },
     "deathPool": { ".read": true },
+    "testKeys": { "$key": { ".read": true } },
     "helpCodeHashes": { ".read": true },
 
     "helpCodeDefs": {
