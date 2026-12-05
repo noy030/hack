@@ -14,6 +14,13 @@
     "boxCodesEnc": { ".read": true },
     "deathPool": { ".read": true },
     "testKeys": { "$key": { ".read": true } },
+    "deadNames": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 24"
+      }
+    },
     "helpCodeHashes": { ".read": true },
 
     "helpCodeDefs": {

@@ -56,6 +56,31 @@
     <g fill="#2a251f"><rect x="40" y="30" width="8" height="8" transform="rotate(20 44 34)"/><rect x="150" y="80" width="12" height="6" transform="rotate(-30 156 83)"/><rect x="100" y="16" width="5" height="5"/><rect x="70" y="96" width="6" height="10" transform="rotate(40 73 101)"/></g>
     <circle cx="104" cy="66" r="30" fill="#fffbe8"/>
   </symbol>
+  <symbol id="mForest" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#b9b394"/>
+    <g fill="#4a5038"><path d="M20 130 L38 40 L56 130 Z"/><path d="M60 130 L84 22 L108 130 Z"/><path d="M118 130 L136 52 L154 130 Z"/><path d="M150 130 L172 30 L194 130 Z"/></g>
+    <rect x="86" y="84" width="34" height="46" fill="#5a5244"/><rect x="92" y="92" width="10" height="12" fill="#2a251f"/>
+    <path d="M86 84 q10 -14 20 0 q8 -10 14 0" stroke="#5f6a44" stroke-width="3" fill="none"/>
+  </symbol>
+  <symbol id="mMoon" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#3a3a44"/>
+    <circle cx="146" cy="38" r="18" fill="#e8e3da"/><circle cx="140" cy="34" r="16" fill="#3a3a44" opacity=".25"/>
+    <g fill="#e8e3da" opacity=".7"><circle cx="30" cy="20" r="1.2"/><circle cx="70" cy="34" r="1"/><circle cx="96" cy="14" r="1.3"/><circle cx="180" cy="80" r="1"/></g>
+    <path d="M0 130 L0 92 L22 92 L22 74 L40 74 L46 64 L52 80 L52 98 L80 98 L80 70 L100 70 L100 104 L132 104 L132 86 L150 86 L158 76 L164 96 L200 96 L200 130 Z" fill="#1c1c22"/>
+  </symbol>
+  <symbol id="mEye" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#2a251f"/>
+    <circle cx="100" cy="65" r="46" fill="#1a1713"/><circle cx="100" cy="65" r="34" fill="#0e0d0b"/>
+    <circle cx="100" cy="65" r="18" fill="#e0a040"/><circle cx="100" cy="65" r="7" fill="#fff2c8"/>
+    <path d="M30 20 L54 36 M170 20 L146 36 M30 110 L54 94 M170 110 L146 94" stroke="#4a4438" stroke-width="5"/>
+  </symbol>
+  <symbol id="mRain" viewBox="0 0 200 130">
+    <rect width="200" height="130" fill="#8e9290"/>
+    <g stroke="#d6dcd8" stroke-width="1.5" opacity=".7"><line x1="20" y1="0" x2="10" y2="40"/><line x1="60" y1="10" x2="50" y2="50"/><line x1="110" y1="0" x2="100" y2="40"/><line x1="150" y1="20" x2="140" y2="60"/><line x1="185" y1="4" x2="175" y2="44"/><line x1="40" y1="60" x2="30" y2="100"/><line x1="130" y1="64" x2="120" y2="104"/></g>
+    <rect y="104" width="200" height="26" fill="#4a4c4a"/>
+    <g fill="#1c1c1c"><rect x="90" y="70" width="14" height="36" rx="4"/><circle cx="97" cy="64" r="7"/></g>
+    <path d="M80 62 Q97 44 114 62 Z" fill="#2a2a2a"/>
+  </symbol>
   <symbol id="mSquad" viewBox="0 0 200 130">
     <rect width="200" height="130" fill="#d9a873"/>
     <circle cx="100" cy="86" r="34" fill="#f0c890"/>
@@ -154,12 +179,12 @@
 
 <!-- ══ memory fragments ══ -->
 <g id="mems">
-  <g id="fr0"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mCity" x="-100" y="-65" width="200" height="130"/></g>
-  <g id="fr1"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mBattle" x="-100" y="-65" width="200" height="130"/></g>
-  <g id="fr2"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mSquad" x="-100" y="-65" width="200" height="130"/></g>
-  <g id="fr3"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mBattle" x="-100" y="-65" width="200" height="130" transform="scale(-1 1)"/></g>
-  <g id="fr4"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mHit" x="-100" y="-65" width="200" height="130"/></g>
-  <g id="fr5"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use href="#mCity" x="-100" y="-65" width="200" height="130" transform="scale(-1 1)"/></g>
+  <g id="fr0"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use id="fu0" href="#mCity" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr1"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use id="fu1" href="#mCity" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr2"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use id="fu2" href="#mCity" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr3"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use id="fu3" href="#mCity" x="-100" y="-65" width="200" height="130" transform="scale(-1 1)"/></g>
+  <g id="fr4"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use id="fu4" href="#mCity" x="-100" y="-65" width="200" height="130"/></g>
+  <g id="fr5"><rect x="-102" y="-67" width="204" height="134" fill="#dad4bb"/><use id="fu5" href="#mCity" x="-100" y="-65" width="200" height="130" transform="scale(-1 1)"/></g>
 </g>
 <circle id="core" cx="270" cy="420" r="6" fill="#f3ecda" opacity="0"/>
 <circle id="ring" cx="270" cy="420" r="40" fill="none" stroke="#f3ecda" stroke-width="2" opacity="0"/>
@@ -185,7 +210,7 @@
 <div class="ov scan"></div>
 
 <div id="hud">
-  <div class="hud top" id="topP"><span><b></b> REBOOT SEQUENCE // UNIT 7E-04</span><span id="clock">T+00:00</span></div>
+  <div class="hud top" id="topP"><span><b></b> REBOOT SEQUENCE // UNIT 7E-04 · <span id="bodyN">BODY 1</span></span><span id="clock">T+00:00</span></div>
   <div class="topline hud" id="topL"></div>
   <div class="panel hud" id="logP" style="left:18px;top:54px;width:292px;">
     <div class="hd"><span>SYSTEM LOG</span><span>◆</span></div>
@@ -225,10 +250,10 @@
 <script>
 (function () {
   var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E;
-  var DUR = 27;
+  var DUR = 30;
 
   // radar
-  var AX = ['MOBILITY', 'STRENGTH', 'SENSORS', 'COMBAT', 'SYNC', 'REFLEX'], VAL = [0.82, 0.7, 0.9, 0.76, 0.95, 0.86];
+  var AX = ['MOBILITY', 'STRENGTH', 'SENSORS', 'COMBAT', 'SYNC', 'REFLEX'], VAL0 = [0.82, 0.7, 0.9, 0.76, 0.95, 0.86], VAL = VAL0.slice(0);
   var RC = [89, 78], RR = 52;
   function rp(i, f) { var a = -Math.PI / 2 + i * Math.PI / 3; return [RC[0] + Math.cos(a) * RR * f, RC[1] + Math.sin(a) * RR * f]; }
   (function () {
@@ -256,19 +281,57 @@
     { t: 5.3, x: 120, y: 690, r: -4, s: 0.8, gx: 338, gy: 520 }
   ];
 
-  var LOG = [
-    [0.7, '&gt; CRITICAL DAMAGE', 'hot'],
-    [1.4, '&gt; UNIT 7E-04: SIGNAL LOST', 'hot'],
-    [2.3, '&gt; BLACK BOX DETECTED'],
-    [3.0, '&gt; RESTORING MEMORY...'],
-    [7.1, '&gt; MEMORY 100%', 'ok'],
-    [9.4, '&gt; CALIBRATING SENSES'],
-    [12.4, '&gt; OPTICS ONLINE', 'ok'],
-    [17.4, '&gt; MOTOR CONTROL'],
-    [20.4, '&gt; ABILITY TEST: PASS', 'ok'],
-    [21.8, '&gt; REACTIVATION COMPLETE', 'ok']
+  // ═══ VARIANT: every death looks and sounds a little different (set by death.js) ═══
+  var MEMS = ['mCity', 'mBattle', 'mSquad', 'mForest', 'mMoon', 'mEye', 'mRain'];
+  var LINES = [
+    null,
+    ['שומעים אותי?', 'יופי. ברוך שובך.'],
+    ['שוב כאן?', 'הגוף החדש מחזיק. נסה/י לשמור עליו.'],
+    ['...את/ה איתנו?', 'פעם שלישית. הקופסה השחורה מתחילה להתמלא.'],
+    ['אני כבר מכירה את הנתונים שלך בעל פה.', 'תחזור/י בחתיכה אחת, טוב?']
   ];
-  var SAY = [[14.8, 17.6, 'שומעים אותי?'], [20.0, 22.6, 'יופי. ברוך שובך.']];
+  var LINES_LATE = [
+    ['הקופסה השחורה כמעט מלאה.', 'אני לא יודעת כמה פעמים עוד אפשר לעשות את זה. תיזהר/י.'],
+    ['...שוב.', 'יש בזיכרון שלך רעש שלא היה שם קודם. אל תתעלם/י ממנו.'],
+    ['אתה/את עדיין שם?', 'כל גוף חדש מקבל קצת פחות ממך. תזכור/י את זה.']
+  ];
+  var LOG = [], SAY = [], MEMEND = 100, NOISE = 1;
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), r = srnd((V.seed || 7) % 233280), i;
+    // memory fragments: 5 random moments + the moment of death (slot 4)
+    var pool = MEMS.slice(0);
+    for (i = pool.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
+    var k = 0;
+    for (i = 0; i < 6; i++) {
+      var u = $('fu' + i), id = i === 4 ? 'mHit' : pool[k++ % pool.length];
+      u.setAttribute('href', '#' + id);
+      if (r() < 0.35 && i !== 4) u.setAttribute('transform', 'scale(-1 1)'); else u.removeAttribute('transform');
+    }
+    // the technician remembers you
+    SAY = n < LINES.length ? LINES[n] : LINES_LATE[Math.floor(r() * LINES_LATE.length)];
+    SAY = [[14.8, 17.8, SAY[0]], [19.8, 23.6, SAY[1]]];
+    // a little less of you comes back each time
+    MEMEND = n === 1 ? 100 : Math.max(80, 100 - (n - 1) * 1.6 - r() * 1.2);
+    for (i = 0; i < 6; i++) VAL[i] = Math.max(0.35, VAL0[i] * (1 - 0.06 * (n - 1)) - r() * 0.05);
+    NOISE = 1 + Math.min(1.5, 0.25 * (n - 1));
+    DFX.text('bodyN', 'BODY ' + n);
+    var memTxt = MEMEND >= 100 ? '100%' : MEMEND.toFixed(1) + '%';
+    LOG = [
+      [0.7, '&gt; CRITICAL DAMAGE', 'hot'],
+      [1.4, '&gt; UNIT 7E-04: SIGNAL LOST', 'hot'],
+      [2.3, '&gt; BLACK BOX DETECTED' + (n > 1 ? ' // ' + (n - 1) + ' PRIOR BODIES' : '')],
+      [3.0, '&gt; RESTORING MEMORY...'],
+      [7.1, '&gt; MEMORY ' + memTxt, MEMEND >= 99 ? 'ok' : 'hot'],
+      [9.4, '&gt; CALIBRATING SENSES'],
+      [12.4, '&gt; OPTICS ONLINE', 'ok'],
+      [17.4, '&gt; MOTOR CONTROL'],
+      [20.4, '&gt; ABILITY TEST: ' + (n >= 4 ? 'DEGRADED' : 'PASS'), n >= 4 ? 'hot' : 'ok'],
+      [21.8, '&gt; REACTIVATION COMPLETE', 'ok']
+    ];
+  }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
   var logEl = $('log');
 
   function noise(ctx, t, amt) {
@@ -385,7 +448,7 @@
   function render(t, ctx) {
     // ── 1. signal lost: static ──
     var st = K(t, [[0, 1], [1.8, 0.8], [2.4, 0.25, 'out'], [6.4, 0.25], [7.0, 0, 'out'], [8.6, 0], [8.7, 0.9, 'lin'], [9.2, 0, 'out']]);
-    noise(ctx, t, st);
+    noise(ctx, t, Math.min(1, st * NOISE));
 
     // ── 2. memory fragments flicker in, drift, then assemble ──
     var asm = E.io(P(t, 6.5, 7.6)), shrink = E.heavy(P(t, 7.8, 8.6));
@@ -401,7 +464,8 @@
       op(el, on * (1 - P(t, 8.4, 8.6)));
     }
     op('memT', P(t, 2.9, 3.2) * (1 - P(t, 7.6, 7.9)));
-    DFX.text('memP', Math.round(100 * P(t, 3.0, 7.0)) + '%');
+    var mp = MEMEND * P(t, 3.0, 7.0);
+    DFX.text('memP', (MEMEND < 100 && t > 6.5 ? mp.toFixed(1) : Math.round(mp)) + '%');
     var cA = P(t, 8.3, 8.6) * (1 - P(t, 8.8, 9.0));
     op('core', cA); DFX.attr('ring', 'r', (20 + 260 * E.out(P(t, 8.6, 9.3))).toFixed(1)); op('ring', P(t, 8.55, 8.65) * (1 - P(t, 8.9, 9.3)));
     op('flash', K(t, [[8.55, 0], [8.65, 0.9, 'lin'], [9.4, 0, 'out']]));
@@ -482,7 +546,7 @@
     DFX.log(logEl, t, shown.slice(-5));
     op('logP', P(t, 0.5, 0.8) * (t < 1.4 ? DFX.flick(t, 0.07, 1, 0.7) : 1));
     var say = '', sa = 0;
-    for (j = 0; j < SAY.length; j++) if (t >= SAY[j][0] && t < SAY[j][1]) { say = SAY[j][2].slice(0, Math.floor((t - SAY[j][0]) * 18)); sa = P(t, SAY[j][0], SAY[j][0] + 0.2) * (1 - P(t, SAY[j][1] - 0.3, SAY[j][1])); }
+    for (j = 0; j < SAY.length; j++) if (t >= SAY[j][0] && t < SAY[j][1]) { say = SAY[j][2].slice(0, Math.floor((t - SAY[j][0]) * 26)); sa = P(t, SAY[j][0], SAY[j][0] + 0.2) * (1 - P(t, SAY[j][1] - 0.3, SAY[j][1])); }
     DFX.text('say', say); op('subP', sa);
     op('abP', P(t, 18.4, 18.7) * (1 - P(t, 23.4, 23.7)));
     var rpts = [], nAx = 0;
@@ -503,6 +567,7 @@
     op('r2', r2);
   }
 
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
   window.__player = DFX.stage(render, DUR);
 })();
 </script>
