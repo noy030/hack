@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>UNIT RECOVERY — VILLAGE</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+.sub{position:absolute;left:60px;right:60px;top:200px;text-align:center;}
+.sub .panel{display:inline-block;min-width:250px;max-width:420px;}
+.sub .bd{font-family:'Heb',sans-serif;font-size:19px;direction:rtl;color:#3d382c;line-height:1.5;padding:6px 14px 7px;letter-spacing:0;}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" gradientUnits="userSpaceOnUse" x1="0" y1="-900" x2="0" y2="800">
+    <stop offset="0" stop-color="#0c0e15"/><stop offset=".48" stop-color="#191c27"/>
+    <stop id="sk2" offset=".74" stop-color="#3a3640"/><stop id="sk3" offset=".9" stop-color="#7a5a42"/><stop id="sk4" offset="1" stop-color="#a07650"/>
+  </linearGradient>
+  <linearGradient id="winNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121826"/><stop offset="1" stop-color="#2a3446"/></linearGradient>
+  <radialGradient id="amber"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".35" stop-color="#e0a040" stop-opacity=".35"/><stop offset="1" stop-color="#e0a040" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset=".45" stop-color="#e09a48" stop-opacity=".18"/><stop offset="1" stop-color="#e09a48" stop-opacity="0"/></radialGradient>
+  <radialGradient id="flameG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient>
+  <radialGradient id="roomDark" gradientUnits="userSpaceOnUse" cx="250" cy="640" r="520"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+  <linearGradient id="doorLightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a6"/><stop offset="1" stop-color="#f0b860"/></linearGradient>
+  <clipPath id="doorClip"><rect x="885" y="600" width="60" height="190"/></clipPath>
+  <clipPath id="winClip"><rect x="36" y="236" width="140" height="120"/></clipPath>
+  <g id="nut"><polygon points="-5,0 -2.5,-4 2.5,-4 5,0 2.5,4 -2.5,4" fill="#8f8670"/><circle r="1.6" fill="#3a342b"/></g>
+</defs>
+
+<!-- ═══════════════ EXTERIOR: dusk in the ruins ═══════════════ -->
+<g id="ext">
+  <rect x="-200" y="-900" width="940" height="1700" fill="url(#skyG)"/>
+  <g id="stars" fill="#efe3c4">
+    <circle cx="40" cy="120" r="1.1"/><circle cx="130" cy="40" r=".9"/><circle cx="210" cy="210" r="1.2"/><circle cx="300" cy="90" r="1"/>
+    <circle cx="380" cy="180" r=".8"/><circle cx="470" cy="60" r="1.3"/><circle cx="510" cy="230" r=".9"/><circle cx="90" cy="300" r=".8"/>
+    <circle cx="260" cy="330" r=".9"/><circle cx="420" cy="380" r=".8"/><circle cx="60" cy="-120" r="1"/><circle cx="330" cy="-60" r="1.1"/>
+    <circle cx="480" cy="-200" r=".9"/><circle cx="170" cy="-260" r="1"/><circle cx="20" cy="-400" r=".9"/><circle cx="400" cy="-420" r="1.2"/>
+  </g>
+  <g id="moon"><circle cx="438" cy="300" r="20" fill="#e8dcc0" opacity=".85"/><circle cx="430" cy="294" r="20" fill="#2a2a33" opacity=".55"/></g>
+  <!-- far ruins (parallax .35) -->
+  <g id="far" fill="#23222a">
+    <path d="M-60 640 L-60 380 L-20 380 L-10 360 L10 372 L30 330 L40 640 Z"/>
+    <path d="M60 640 L60 300 L80 290 L96 310 L120 276 L140 300 L140 640 Z"/>
+    <path d="M170 640 L170 420 L190 400 L230 410 L240 640 Z"/>
+    <path d="M270 640 L270 250 L300 240 L312 262 L330 230 L350 252 L350 640 Z"/>
+    <path d="M390 640 L390 360 L420 350 L430 372 L460 340 L470 640 Z"/>
+    <path d="M500 640 L500 280 L530 270 L540 300 L566 260 L580 640 Z"/>
+    <path d="M610 640 L610 400 L650 380 L680 410 L690 640 Z"/>
+    <path d="M720 640 L720 320 L760 300 L790 330 L800 640 Z"/>
+    <g fill="#2e2c32"><rect x="74" y="320" width="8" height="10"/><rect x="100" y="320" width="8" height="10"/><rect x="74" y="350" width="8" height="10"/><rect x="122" y="380" width="8" height="10"/><rect x="284" y="280" width="8" height="10"/><rect x="314" y="280" width="8" height="10"/><rect x="284" y="320" width="8" height="10"/><rect x="330" y="360" width="8" height="10"/><rect x="514" y="300" width="8" height="10"/><rect x="544" y="330" width="8" height="10"/><rect x="734" y="340" width="8" height="10"/><rect x="766" y="370" width="8" height="10"/></g>
+    <g stroke="#262a24" stroke-width="3" fill="none"><path d="M96 310 q6 40 -4 80 q-6 30 4 60"/><path d="M330 232 q-10 50 2 90 q8 40 -4 80"/><path d="M566 262 q8 60 -6 120"/></g>
+  </g>
+  <!-- mid ground (parallax .65) -->
+  <g id="mid">
+    <path d="M-80 700 Q0 640 90 668 Q160 610 260 660 Q340 630 420 664 Q520 618 600 662 Q700 630 820 668 Q900 640 980 666 L980 800 L-80 800 Z" fill="#1d1b1d"/>
+    <g fill="#18171a"><rect x="128" y="560" width="6" height="110"/><path d="M131 560 q20 -6 34 4" stroke="#18171a" stroke-width="5" fill="none"/>
+    <path d="M610 668 l20 -40 l10 18 l16 -28 l8 50 Z"/>
+    <path d="M330 664 l10 -30 l40 -6 l30 10 l12 26 Z"/><circle cx="350" cy="664" r="10"/><circle cx="400" cy="664" r="10"/></g>
+    <g stroke="#1f201c" stroke-width="3" fill="none"><path d="M760 668 q-4 -50 12 -90 M766 612 q20 -12 28 -30 M770 630 q-18 -10 -26 -28"/></g>
+  </g>
+  <rect x="-200" y="778" width="1500" height="1100" fill="#17140f"/>
+  <path d="M-200 782 Q100 772 400 784 Q700 776 1300 782 L1300 800 L-200 800 Z" fill="#221d16"/>
+  <!-- near: moves with camera -->
+  <g id="near">
+    <!-- rubble + grass along the path -->
+    <g fill="#2a241c">
+      <path d="M60 790 l12 -16 l20 -2 l8 18 Z"/><path d="M500 792 l8 -12 l22 -4 l14 16 Z"/><path d="M672 792 l10 -14 l18 0 l6 14 Z"/>
+      <path d="M1100 792 l14 -22 l30 -6 l20 28 Z"/><path d="M180 792 l6 -6 l10 0 l4 6 Z"/>
+    </g>
+    <g stroke="#2c3024" stroke-width="2" fill="none"><path d="M30 790 l-4 -14 M34 790 l2 -16 M38 790 l6 -12"/><path d="M450 790 l-4 -12 M454 790 l2 -14"/><path d="M610 790 l-3 -12 M614 790 l3 -14 M618 790 l6 -10"/><path d="M760 790 l-4 -12 M764 790 l3 -14"/></g>
+    <!-- THE HUT -->
+    <g id="hut">
+      <ellipse id="spill" cx="915" cy="806" rx="120" ry="20" fill="#f0b860" opacity="0"/>
+      <rect class="hA" x="780" y="560" width="82" height="230" fill="#6b4a33"/>
+      <rect class="hB" x="860" y="540" width="102" height="250" fill="#4c5e58"/>
+      <rect class="hC" x="958" y="570" width="112" height="220" fill="#7a6338"/>
+      <g stroke="#000" stroke-opacity=".25" stroke-width="2"><line x1="800" y1="560" x2="800" y2="790"/><line x1="824" y1="560" x2="824" y2="790"/><line x1="846" y1="560" x2="846" y2="790"/><line x1="958" y1="680" x2="1070" y2="680"/><line x1="860" y1="600" x2="962" y2="600"/></g>
+      <g fill="#3a342b"><circle cx="786" cy="570" r="2"/><circle cx="856" cy="570" r="2"/><circle cx="866" cy="550" r="2"/><circle cx="956" cy="550" r="2"/><circle cx="964" cy="580" r="2"/><circle cx="1064" cy="580" r="2"/></g>
+      <rect x="1010" y="470" width="16" height="90" fill="#3a342b"/><rect x="1006" y="466" width="24" height="8" fill="#4a4438"/>
+      <polygon class="hR" points="762,574 1090,530 1094,552 766,596" fill="#5a5244"/>
+      <g stroke="#000" stroke-opacity=".28" stroke-width="2"><line x1="800" y1="570" x2="802" y2="591"/><line x1="840" y1="564" x2="842" y2="586"/><line x1="880" y1="559" x2="882" y2="580"/><line x1="920" y1="553" x2="922" y2="575"/><line x1="960" y1="548" x2="962" y2="570"/><line x1="1000" y1="543" x2="1002" y2="564"/><line x1="1040" y1="537" x2="1042" y2="559"/></g>
+      <!-- string lights -->
+      <path d="M770 600 Q830 618 880 598 Q940 616 1000 590 Q1050 606 1086 584" stroke="#2a251e" stroke-width="1.5" fill="none"/>
+      <g id="bulbs" fill="#ffcf7a"><circle cx="796" cy="608" r="3"/><circle cx="828" cy="611" r="3"/><circle cx="858" cy="604" r="3"/><circle cx="908" cy="606" r="3"/><circle cx="944" cy="606" r="3"/><circle cx="978" cy="598" r="3"/><circle cx="1026" cy="596" r="3"/><circle cx="1062" cy="592" r="3"/></g>
+      <!-- windows -->
+      <circle cx="1015" cy="650" r="24" fill="#2a251e"/><circle id="win1" cx="1015" cy="650" r="19" fill="#f3c477"/>
+      <g stroke="#2a251e" stroke-width="3"><line x1="1015" y1="631" x2="1015" y2="669"/><line x1="996" y1="650" x2="1034" y2="650"/></g>
+      <rect x="796" y="624" width="48" height="40" fill="#2a251e"/><rect id="win2" x="800" y="628" width="40" height="32" fill="#e8b468" opacity=".8"/>
+      <line x1="820" y1="628" x2="820" y2="660" stroke="#2a251e" stroke-width="3"/>
+      <!-- doorway -->
+      <rect x="885" y="600" width="60" height="190" fill="url(#doorLightG)"/>
+      <g clip-path="url(#doorClip)" id="famSil" fill="#1a1410">
+        <rect x="878" y="664" width="44" height="130" rx="10"/><rect x="872" y="618" width="52" height="44" rx="8"/>
+        <circle cx="898" cy="618" r="4"/><circle cx="886" cy="614" r="4"/><circle cx="910" cy="614" r="4"/>
+        <rect x="918" y="704" width="40" height="90" rx="14"/><rect x="924" y="670" width="32" height="30" rx="5"/>
+        <circle id="sLensA" cx="902" cy="640" r="4" fill="#ffcf7a"/><circle id="sLensB" cx="934" cy="684" r="3" fill="#ffcf7a"/>
+        <line id="sArm" x1="880" y1="680" x2="870" y2="720" stroke="#1a1410" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <rect id="door" class="hD" x="885" y="600" width="60" height="190" fill="#3a2a1e"/>
+      <rect x="881" y="596" width="68" height="6" fill="#2a251e"/>
+      <g id="sign" transform="rotate(-5 915 578)"><rect x="884" y="566" width="62" height="22" fill="#cfc3a3"/><text x="915" y="582" text-anchor="middle" font-family="STM" font-size="13" fill="#3d382c" letter-spacing="2">HOME</text></g>
+      <rect x="1074" y="712" width="5" height="78" fill="#3a342b"/><rect x="1062" y="696" width="30" height="20" rx="8" fill="#6f6754"/>
+      <rect x="740" y="744" width="38" height="46" fill="#3a342b"/><line x1="740" y1="760" x2="778" y2="760" stroke="#2a251e" stroke-width="2"/>
+    </g>
+    <!-- lying unit (local: shoulder 0,0; ground y 28) -->
+    <g id="uL">
+      <g id="uL_legs">
+        <rect x="-176" y="-2" width="70" height="13" rx="4" fill="#a89c7e"/>
+        <rect id="uL_leg2" x="-172" y="12" width="66" height="13" rx="4" fill="#b2a688"/>
+        <path id="uL_leg2m" d="M-112 14 l-10 2 m10 4 l-14 6" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+        <rect x="-188" y="-4" width="14" height="16" rx="3" fill="#5a5244"/><rect id="uL_foot2" x="-184" y="10" width="14" height="16" rx="3" fill="#5a5244"/>
+      </g>
+      <rect x="-116" y="-24" width="112" height="52" rx="13" fill="#b9ad8f"/>
+      <rect x="-96" y="-14" width="56" height="30" rx="4" fill="#a39878"/>
+      <g stroke="#8f8670" stroke-width="2"><line x1="-90" y1="-6" x2="-48" y2="-6"/><line x1="-90" y1="2" x2="-48" y2="2"/></g>
+      <ellipse id="uL_plateM" cx="-24" cy="10" rx="9" ry="6" fill="#1a1713"/>
+      <g id="uL_arm"><rect x="-64" y="16" width="58" height="12" rx="5" fill="#b2a688"/><path d="M-64 18 l-8 -4 M-64 22 l-10 0 M-64 26 l-8 4" stroke="#5a5244" stroke-width="2.5" stroke-linecap="round"/></g>
+      <path id="uL_armM" d="M-8 20 q-12 6 -22 2 M-8 24 q-8 8 -18 8" stroke="#8a5a3a" stroke-width="1.6" fill="none"/>
+      <g id="uL_scars" stroke="#3a2e22" stroke-width="1.6" fill="none"><path d="M-100 -20 l8 10 l-2 6 M-30 -18 l-8 10 M-70 20 l10 -6"/></g>
+      <g id="uL_head">
+        <rect x="-8" y="-6" width="14" height="16" fill="#6f6754"/>
+        <rect x="4" y="-26" width="54" height="50" rx="9" fill="#c8bfa8"/>
+        <rect x="48" y="-26" width="10" height="50" rx="5" fill="#a39878"/>
+        <circle cx="26" cy="-2" r="11" fill="#2a2620"/><circle cx="26" cy="-2" r="7" fill="#14110e"/>
+        <path id="uL_lensM" d="M22 -6 l-6 -6 M30 2 l6 5" stroke="#8a5a3a" stroke-width="1.5"/>
+        <g id="uL_ant"><path d="M52 -22 L66 -32 L72 -30" stroke="#6f6754" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="72" cy="-30" r="3" fill="#8f8670"/></g>
+      </g>
+    </g>
+    <path id="uL_dArm" d="" stroke="#b2a688" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- the kid (local: feet 0,0; faces +x) -->
+    <g id="kidE">
+      <g id="kE_legA"><rect x="-10" y="-30" width="9" height="30" rx="3" fill="#6f7470"/><rect x="-12" y="-4" width="14" height="6" rx="2" fill="#4a4438"/></g>
+      <g id="kE_legB"><rect x="2" y="-30" width="9" height="30" rx="3" fill="#7d8580"/><rect x="0" y="-4" width="14" height="6" rx="2" fill="#4a4438"/></g>
+      <rect x="-17" y="-60" width="34" height="34" rx="6" fill="#8a8f86"/>
+      <rect x="-9" y="-52" width="14" height="10" rx="2" fill="#a5410e" opacity=".6"/>
+      <g id="kE_head">
+        <rect x="-3" y="-64" width="6" height="6" fill="#4a4438"/>
+        <path d="M-22 -104 L22 -104 L17 -62 L-17 -62 Z" fill="#9aa19a"/>
+        <rect x="-24" y="-107" width="48" height="6" rx="2" fill="#b4bab0"/>
+        <g stroke="#7a817a" stroke-width="1.5"><line x1="-20" y1="-92" x2="20" y2="-92"/><line x1="-19" y1="-78" x2="19" y2="-78"/></g>
+        <path d="M-21 -104 Q0 -132 21 -104" stroke="#6f7470" stroke-width="2.5" fill="none"/>
+        <circle cx="9" cy="-84" r="8" fill="#14110e"/><circle id="kE_lens" cx="11" cy="-84" r="4" fill="#ffc35a"/><circle cx="9" cy="-84" r="16" fill="url(#amber)" opacity=".5"/>
+      </g>
+      <line id="kE_armF" x1="4" y1="-52" x2="16" y2="-36" stroke="#6f7470" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <line id="kE_armB" x1="0" y1="0" x2="0" y2="0" stroke="#7d8580" stroke-width="5" stroke-linecap="round"/>
+    <text id="qmark" x="0" y="0" font-family="Raj" font-weight="700" font-size="26" fill="#efe3c4" text-anchor="middle" opacity="0">?</text>
+  </g>
+</g>
+
+<!-- ═══════════════ INTERIOR: dinner ═══════════════ -->
+<g id="int" opacity="0">
+  <g id="intCam">
+  <rect x="-60" y="-900" width="660" height="1740" fill="#2a2420"/>
+  <g id="wallP">
+    <rect class="hA" x="-60" y="-900" width="150" height="1730" fill="#6b4a33"/>
+    <rect class="hB" x="90" y="-900" width="190" height="1730" fill="#4c5e58"/>
+    <rect class="hC" x="280" y="-900" width="140" height="1730" fill="#7a6338"/>
+    <rect class="hA" x="420" y="-900" width="180" height="1730" fill="#6b4a33"/>
+  </g>
+  <g stroke="#000" stroke-opacity=".22" stroke-width="3">
+    <line x1="20" y1="-900" x2="20" y2="830"/><line x1="56" y1="-900" x2="56" y2="830"/><line x1="130" y1="-900" x2="130" y2="830"/><line x1="200" y1="-900" x2="200" y2="830"/><line x1="240" y1="-900" x2="240" y2="830"/>
+    <line x1="320" y1="-900" x2="320" y2="830"/><line x1="370" y1="-900" x2="370" y2="830"/><line x1="460" y1="-900" x2="460" y2="830"/><line x1="510" y1="-900" x2="510" y2="830"/>
+  </g>
+  <rect x="-60" y="180" width="660" height="14" fill="#2a2420"/>
+  <rect x="-60" y="-900" width="660" height="1080" fill="#000" opacity=".35"/>
+  <!-- window: the cold night -->
+  <rect x="28" y="228" width="156" height="136" fill="#2a251e"/>
+  <rect x="36" y="236" width="140" height="120" fill="url(#winNight)"/>
+  <g clip-path="url(#winClip)">
+    <circle id="iMoon" cx="140" cy="266" r="12" fill="#dfe6ea" opacity=".8"/>
+    <g fill="#cfd8e0"><circle cx="60" cy="256" r="1"/><circle cx="96" cy="272" r=".9"/><circle cx="74" cy="300" r=".8"/><circle cx="120" cy="300" r="1"/></g>
+    <path d="M36 356 L36 320 L52 318 L56 300 L70 310 L74 290 L90 296 L96 324 L120 316 L126 300 L140 306 L150 326 L176 320 L176 356 Z" fill="#0f131c"/>
+  </g>
+  <g stroke="#2a251e" stroke-width="5"><line x1="106" y1="236" x2="106" y2="356"/><line x1="36" y1="296" x2="176" y2="296"/></g>
+  <rect x="22" y="360" width="168" height="8" fill="#3a342b"/>
+  <!-- the picture: a human family torn from a magazine -->
+  <g id="pic">
+    <rect x="344" y="270" width="118" height="94" fill="#3a2e22"/>
+    <rect x="350" y="276" width="106" height="82" fill="#1d1a15"/>
+    <path id="page" d="M356 282 L388 280 L392 286 L420 281 L450 283 L452 300 L447 312 L451 330 L449 352 L418 350 L412 345 L384 352 L357 350 L360 332 L355 316 Z" fill="#d8cdb0"/>
+    <rect x="356" y="282" width="94" height="14" fill="#8a6a48" opacity=".55"/>
+    <circle cx="436" cy="292" r="7" fill="#e0a040" opacity=".7"/>
+    <path d="M356 340 L450 334 L450 350 L356 350 Z" fill="#7a8a6a" opacity=".55"/>
+    <g fill="#6a5a4a">
+      <circle cx="376" cy="306" r="5.5"/><path d="M369 314 Q376 310 383 314 L384 342 L368 342 Z"/>
+      <circle cx="398" cy="304" r="6"/><path d="M390 313 Q398 308 406 313 L407 342 L389 342 Z"/>
+      <circle cx="418" cy="320" r="4"/><path d="M413 326 Q418 323 423 326 L424 342 L412 342 Z"/>
+      <circle cx="434" cy="324" r="3.5" fill="#8a6a48"/><path d="M430 329 L438 329 L440 342 L428 342 Z" fill="#8a6a48"/>
+    </g>
+    <text x="403" y="347" font-family="STM" font-size="6" fill="#3d382c" text-anchor="middle" letter-spacing="1">HAPPY FAMILY</text>
+    <g fill="#cfc3a3" opacity=".85"><rect x="352" y="276" width="16" height="6" transform="rotate(-20 360 279)"/><rect x="440" y="346" width="16" height="6" transform="rotate(-20 448 349)"/></g>
+    <path id="crack" d="M352 278 L380 306 L372 320 L400 340" stroke="#efe3c4" stroke-width="1" fill="none" opacity="0"/>
+    <line x1="403" y1="270" x2="403" y2="246" stroke="#1a1713" stroke-width="1.5"/><circle cx="403" cy="244" r="2.5" fill="#6f6754"/>
+  </g>
+  <!-- shelf -->
+  <rect x="458" y="410" width="90" height="6" fill="#3a342b"/>
+  <g><rect x="470" y="388" width="14" height="22" fill="#6f6754"/><rect x="492" y="394" width="16" height="16" fill="#8a5a3a"/><rect x="514" y="384" width="10" height="26" fill="#5a6a64"/></g>
+  <rect x="-60" y="830" width="660" height="1040" fill="#1c1712"/>
+  <g stroke="#2a221a" stroke-width="2"><line x1="-60" y1="860" x2="600" y2="860"/><line x1="-60" y1="900" x2="600" y2="900"/><line x1="-60" y1="950" x2="600" y2="950"/><line x1="-60" y1="1010" x2="600" y2="1010"/></g>
+  <line x1="-60" y1="830" x2="600" y2="830" stroke="#3a3026" stroke-width="3"/>
+
+  <!-- MOM (host A) -->
+  <g id="mom">
+    <rect x="38" y="584" width="8" height="120" fill="#2a251e"/><rect x="190" y="584" width="8" height="120" fill="#2a251e"/>
+    <rect x="34" y="576" width="168" height="10" rx="3" fill="#3a2e22"/>
+    <rect class="mA" x="50" y="520" width="136" height="180" rx="22" fill="#8a7a62"/>
+    <path d="M72 560 Q118 548 164 560 L164 700 L72 700 Z" fill="#cfc3a3"/>
+    <path d="M72 560 q8 8 15 0 q8 8 15 0 q8 8 16 0 q8 8 15 0 q8 8 16 0 q8 8 15 0" stroke="#efe3c4" stroke-width="2" fill="none"/>
+    <rect x="98" y="612" width="40" height="26" rx="3" fill="#b9ad8f"/><line x1="98" y1="618" x2="138" y2="618" stroke="#8f8670" stroke-width="1.5"/>
+    <g id="momHead">
+      <rect x="104" y="498" width="28" height="26" fill="#4a4438"/>
+      <rect class="mH" x="58" y="412" width="120" height="92" rx="16" fill="#a8977a"/>
+      <rect x="58" y="412" width="120" height="20" rx="10" fill="#8a7a62"/>
+      <g fill="#cfc3a3"><rect x="74" y="396" width="14" height="20" rx="5"/><rect x="98" y="392" width="14" height="22" rx="5"/><rect x="122" y="394" width="14" height="20" rx="5"/><rect x="146" y="398" width="14" height="18" rx="5"/></g>
+      <g stroke="#8f8670" stroke-width="1.5"><line x1="74" y1="402" x2="88" y2="402"/><line x1="98" y1="398" x2="112" y2="398"/><line x1="122" y1="400" x2="136" y2="400"/><line x1="146" y1="404" x2="160" y2="404"/></g>
+      <circle cx="128" cy="460" r="22" fill="#2a2620"/><circle cx="128" cy="460" r="16" fill="#14110e"/>
+      <circle id="momGlow" cx="128" cy="460" r="40" fill="url(#amber)"/><circle id="momLens" cx="128" cy="460" r="7.5" fill="#e0a040"/><circle cx="125" cy="457" r="2" fill="#fff6dc" opacity=".8"/>
+      <circle cx="80" cy="444" r="5" fill="#2a2620"/><circle cx="80" cy="444" r="2.2" fill="#e0a040" opacity=".8"/>
+      <g stroke="#6f6754" stroke-width="2"><line x1="74" y1="476" x2="96" y2="476"/><line x1="74" y1="484" x2="96" y2="484"/></g>
+    </g>
+    <circle cx="58" cy="566" r="13" fill="#6f6754"/><circle cx="178" cy="566" r="13" fill="#6f6754"/>
+  </g>
+  <!-- DAD (host B) -->
+  <g id="dad">
+    <rect x="356" y="596" width="8" height="110" fill="#2a251e"/><rect x="484" y="596" width="8" height="110" fill="#2a251e"/>
+    <rect x="352" y="588" width="144" height="10" rx="3" fill="#3a2e22"/>
+    <rect class="dA" x="362" y="560" width="124" height="140" rx="28" fill="#6f6754"/>
+    <g stroke="#000" stroke-opacity=".25" stroke-width="3"><line x1="366" y1="610" x2="482" y2="610"/><line x1="366" y1="660" x2="482" y2="660"/></g>
+    <path d="M418 566 L426 566 L430 584 L434 640 L422 654 L410 640 L414 584 Z" class="tie" fill="#6e3f35"/>
+    <g id="dadHead">
+      <rect x="412" y="540" width="20" height="24" fill="#3a342b"/>
+      <g id="dadHeadIn">
+      <rect class="dH" x="384" y="474" width="78" height="72" rx="9" fill="#8f8670"/>
+      <rect x="384" y="474" width="78" height="14" rx="7" fill="#6f6754"/>
+      <circle cx="414" cy="512" r="15" fill="#2a2620"/><circle cx="414" cy="512" r="10" fill="#14110e"/>
+      <circle id="dadGlow" cx="414" cy="512" r="30" fill="url(#amber)"/><circle id="dadLens" cx="414" cy="512" r="5" fill="#e0a040"/>
+      <circle cx="414" cy="512" r="19" fill="none" stroke="#2a251e" stroke-width="2.5"/><line x1="395" y1="510" x2="386" y2="506" stroke="#2a251e" stroke-width="2.5"/>
+      <g stroke="#5a5244" stroke-width="2"><line x1="438" y1="526" x2="456" y2="526"/><line x1="438" y1="532" x2="456" y2="532"/><line x1="438" y1="538" x2="456" y2="538"/></g>
+      <path d="M450 474 L456 452" stroke="#5a5244" stroke-width="3"/><circle id="dadBulb" cx="456" cy="450" r="4" fill="#a5410e"/>
+      <g id="oilDrip" stroke="#14110e" stroke-width="3" stroke-linecap="round" opacity="0"><line x1="408" y1="520" x2="406" y2="540"/><line x1="418" y1="522" x2="419" y2="548"/><line x1="412" y1="525" x2="412" y2="560"/></g>
+      <g id="napOn" opacity="0"><path d="M386 470 L462 470 L458 492 Q440 540 414 552 Q392 530 384 492 Z" fill="#e8e0cc"/><path d="M392 486 L456 486" stroke="#a5410e" stroke-width="2" opacity=".5"/><path id="napFlap" d="M398 520 Q412 556 430 530 Z" fill="#cfc3a3"/></g>
+      </g>
+    </g>
+    <circle cx="362" cy="596" r="12" fill="#5a5244"/><circle cx="486" cy="596" r="12" fill="#5a5244"/>
+  </g>
+  <!-- THE PLAYER'S UNIT, slumped in a chair -->
+  <g id="uChair"><rect x="216" y="560" width="108" height="10" rx="3" fill="#3a2e22"/><rect x="220" y="566" width="7" height="140" fill="#2a251e"/><rect x="313" y="566" width="7" height="140" fill="#2a251e"/></g>
+  <g id="uB">
+    <rect x="226" y="584" width="88" height="116" rx="14" fill="#b9ad8f"/>
+    <rect x="238" y="598" width="40" height="30" rx="4" fill="#a39878"/>
+    <g stroke="#8f8670" stroke-width="2"><line x1="244" y1="606" x2="272" y2="606"/><line x1="244" y1="614" x2="272" y2="614"/></g>
+    <g id="u_plateM"><ellipse cx="290" cy="652" rx="13" ry="9" fill="#1a1713"/><path d="M278 648 l-8 -5 M302 656 l6 4" stroke="#1a1713" stroke-width="1.5"/></g>
+    <g id="u_plateO"><rect x="275" y="641" width="30" height="22" rx="4" fill="#a89c7e"/><g fill="#8f8670"><circle cx="279" cy="645" r="1.6"/><circle cx="301" cy="645" r="1.6"/><circle cx="279" cy="659" r="1.6"/><circle cx="301" cy="659" r="1.6"/></g></g>
+    <g id="u_scars" stroke="#3a2e22" stroke-width="1.6" fill="none"><path d="M232 592 l10 8 l-2 6 M306 600 l-8 8 M240 646 l12 -4 l4 10"/><circle cx="260" cy="660" r="3" fill="#3a2e22" stroke="none"/></g>
+    <!-- right arm (screen right): always original -->
+    <g id="u_armR2"><circle cx="318" cy="600" r="9" fill="#8f8670"/><rect x="312" y="602" width="13" height="38" rx="5" fill="#b2a688"/><circle cx="318" cy="644" r="6" fill="#6f6754"/><rect x="312" y="648" width="12" height="32" rx="5" fill="#a89c7e"/></g>
+    <!-- left arm (screen left): original / missing -->
+    <g id="u_armO"><circle cx="222" cy="600" r="9" fill="#8f8670"/><rect x="215" y="602" width="13" height="38" rx="5" fill="#b2a688"/><circle cx="222" cy="644" r="6" fill="#6f6754"/><rect x="216" y="648" width="12" height="32" rx="5" fill="#a89c7e"/></g>
+    <g id="u_armM"><circle cx="222" cy="600" r="8" fill="#1a1713" stroke="#8f8670" stroke-width="3"/><path id="u_armW" d="M220 606 q-8 14 2 26 M224 607 q6 12 0 22" stroke="#8a5a3a" stroke-width="1.6" fill="none"/></g>
+    <g id="uH">
+      <rect x="262" y="574" width="16" height="14" fill="#6f6754"/>
+      <rect x="234" y="528" width="72" height="54" rx="10" fill="#c8bfa8"/>
+      <rect x="234" y="528" width="72" height="13" rx="6" fill="#a39878"/>
+      <circle cx="256" cy="556" r="13" fill="#2a2620"/><circle cx="256" cy="556" r="9" fill="#14110e"/>
+      <g id="u_lensO"><circle id="uGlow" cx="256" cy="556" r="28" fill="url(#amber)" opacity="0"/><circle id="uLens" cx="256" cy="556" r="5" fill="#e0a040" opacity="0"/><circle cx="253" cy="553" r="1.6" fill="#fff6dc" opacity=".7"/></g>
+      <path id="u_lensM" d="M250 551 l-6 -7 M262 560 l7 5 M256 565 q-3 8 2 12" stroke="#8a5a3a" stroke-width="1.5" fill="none"/>
+      <g stroke="#8f8670" stroke-width="2"><line x1="278" y1="550" x2="298" y2="550"/><line x1="278" y1="558" x2="298" y2="558"/><line x1="278" y1="566" x2="298" y2="566"/></g>
+      <g id="u_antO"><path d="M296 528 L300 512 L306 508" stroke="#6f6754" stroke-width="3" fill="none" stroke-linecap="round"/><circle id="uAntTip" cx="306" cy="508" r="3.5" fill="#8f8670"/></g>
+      <g id="u_antM"><rect x="292" y="524" width="8" height="5" fill="#1a1713"/><path d="M296 524 q-4 -8 2 -12 M297 524 q6 -6 4 -12" stroke="#8a5a3a" stroke-width="1.4" fill="none"/></g>
+      <g id="u_hscars" stroke="#3a2e22" stroke-width="1.6" fill="none"><path d="M240 536 l10 8 l-4 6 M300 570 l-8 6"/></g>
+    </g>
+  </g>
+  <!-- the new part (attached copies live inside the unit; this one travels in Mom's hand) -->
+  <g id="pCarry"></g>
+
+  <!-- TABLE -->
+  <polygon id="tTop" points="40,682 500,682 520,708 20,708" fill="#5a4a38"/>
+  <g stroke="#4a3c2c" stroke-width="1.5"><line x1="30" y1="695" x2="510" y2="695"/></g>
+  <rect x="18" y="706" width="504" height="12" fill="#3a2e22"/>
+  <path id="cloth" d="M30 708 L510 708 L506 772 Q470 780 440 768 Q400 782 360 770 Q320 780 280 770 Q240 782 200 770 Q160 780 120 768 Q80 780 34 772 Z" fill="#cfc3a3"/>
+  <g id="clothStripes" stroke="#a5410e" stroke-width="3" opacity=".55"><line x1="32" y1="722" x2="508" y2="722"/><line x1="33" y1="756" x2="507" y2="756"/></g>
+  <rect x="40" y="770" width="12" height="62" fill="#2a2118"/><rect x="488" y="770" width="12" height="62" fill="#2a2118"/>
+  <!-- table things -->
+  <g id="pbox"><rect x="46" y="660" width="46" height="26" rx="2" fill="#5a6a64"/><rect x="44" y="656" width="50" height="7" rx="2" fill="#6f8078"/><text x="69" y="680" text-anchor="middle" font-family="STM" font-size="7" fill="#cfc3a3" letter-spacing="1">PARTS</text></g>
+  <g id="plA"><ellipse cx="128" cy="694" rx="30" ry="7" fill="#d8d0bc"/><ellipse cx="128" cy="693" rx="20" ry="4" fill="#c4bba5"/></g>
+  <g id="plU"><ellipse cx="262" cy="696" rx="30" ry="7" fill="#d8d0bc"/><ellipse cx="262" cy="695" rx="20" ry="4" fill="#c4bba5"/></g>
+  <g id="plB"><ellipse cx="438" cy="694" rx="30" ry="7" fill="#d8d0bc"/><ellipse cx="438" cy="693" rx="20" ry="4" fill="#c4bba5"/></g>
+  <g id="food">
+    <g id="fA"><use href="#nut" x="120" y="688"/><use href="#nut" x="132" y="688"/><use href="#nut" x="126" y="682"/></g>
+    <g id="fU"><use href="#nut" x="254" y="690"/><use href="#nut" x="266" y="690"/><use href="#nut" x="260" y="684"/><path d="M246 690 q6 -10 12 0 q6 -10 12 0" stroke="#8f8670" stroke-width="2" fill="none"/></g>
+    <g id="fB"><use href="#nut" x="432" y="688"/><use href="#nut" x="444" y="688"/></g>
+  </g>
+  <g id="cupA"><path d="M160 668 L176 668 L174 690 L162 690 Z" fill="#8f8670"/></g>
+  <g id="cupU"><path d="M312 666 L330 666 L328 690 L314 690 Z" fill="#8f8670"/><rect id="cupUoil" x="314" y="684" width="14" height="0" fill="#14110e"/></g>
+  <g id="cupB"><path d="M396 668 L412 668 L410 690 L398 690 Z" fill="#8f8670"/></g>
+  <g id="flower" transform="translate(290 0)"><rect x="196" y="670" width="14" height="20" fill="#6f8078"/><path id="stem" d="M203 670 Q200 650 206 632" stroke="#4a5a40" stroke-width="2" fill="none"/><g id="bloom"><circle cx="206" cy="630" r="6" fill="#a5410e"/><circle cx="206" cy="630" r="2.4" fill="#e0a040"/></g></g>
+  <!-- candle -->
+  <g transform="translate(-32 0)"><g id="candle"><rect id="cWax" x="222" y="640" width="12" height="50" rx="2" fill="#efe3c4"/><rect x="216" y="688" width="24" height="5" rx="2" fill="#6f6754"/><line id="cWick" x1="228" y1="640" x2="228" y2="634" stroke="#2a251e" stroke-width="1.5"/></g>
+  <ellipse id="flame" cx="228" cy="626" rx="5" ry="10" fill="url(#flameG)"/></g>
+  <!-- gag props -->
+  <g id="oilCan"><path d="M-10 -14 L10 -14 L12 14 L-12 14 Z" fill="#a5410e"/><rect x="-12" y="-6" width="24" height="5" fill="#cfc3a3" opacity=".7"/><path d="M-10 -10 L-26 -22" stroke="#6f6754" stroke-width="3"/><path d="M10 -10 q12 4 8 18" stroke="#3a342b" stroke-width="3" fill="none"/></g>
+  <line id="oilStream" x1="0" y1="0" x2="0" y2="0" stroke="#14110e" stroke-width="3" stroke-linecap="round" opacity="0"/>
+  <g id="fork"><line x1="0" y1="0" x2="0" y2="34" stroke="#cfc3a3" stroke-width="3" stroke-linecap="round"/><path d="M-5 0 L-5 -12 M0 0 L0 -13 M5 0 L5 -12 M-5 0 L5 0" stroke="#cfc3a3" stroke-width="2" fill="none"/></g>
+  <g id="napkin"><path d="M-16 -4 L16 -4 L12 4 L-12 4 Z" fill="#e8e0cc"/></g>
+
+  <!-- arms (IK) -->
+  <g stroke-linecap="round">
+    <line id="maU" stroke="#6f6754" stroke-width="12"/><line id="maF" stroke="#8a7a62" stroke-width="9"/><circle id="maE" r="6" fill="#4a4438"/>
+    <line id="mbU" stroke="#6f6754" stroke-width="12"/><line id="mbF" stroke="#8a7a62" stroke-width="9"/><circle id="mbE" r="6" fill="#4a4438"/>
+    <line id="daU" stroke="#5a5244" stroke-width="11"/><line id="daF" stroke="#6f6754" stroke-width="8"/><circle id="daE" r="5.5" fill="#3a342b"/>
+    <line id="dbU" stroke="#5a5244" stroke-width="11"/><line id="dbF" stroke="#6f6754" stroke-width="8"/><circle id="dbE" r="5.5" fill="#3a342b"/>
+  </g>
+  <g id="maH"><circle r="6" fill="#4a4438"/><path d="M0 0 L9 -7 L15 -4 M0 0 L9 7 L15 4" stroke="#5a5244" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+  <g id="mbH"><circle r="6" fill="#4a4438"/><path d="M0 0 L9 -7 L15 -4 M0 0 L9 7 L15 4" stroke="#5a5244" stroke-width="3.5" fill="none" stroke-linecap="round"/><line id="bit" x1="15" y1="0" x2="26" y2="0" stroke="#cfc3a3" stroke-width="2.5" opacity="0"/></g>
+  <g id="daH"><circle r="5.5" fill="#3a342b"/><path d="M0 0 L8 -6 L13 -3 M0 0 L8 6 L13 3" stroke="#4a4438" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g id="dbH"><circle r="5.5" fill="#3a342b"/><path d="M0 0 L8 -6 L13 -3 M0 0 L8 6 L13 3" stroke="#4a4438" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g id="clacks" stroke="#efe3c4" stroke-width="2" stroke-linecap="round" opacity="0">
+    <g id="clkA"><line x1="-10" y1="-18" x2="-14" y2="-28"/><line x1="0" y1="-20" x2="0" y2="-31"/><line x1="10" y1="-18" x2="14" y2="-28"/></g>
+    <g id="clkB"><line x1="-10" y1="-18" x2="-14" y2="-28"/><line x1="0" y1="-20" x2="0" y2="-31"/><line x1="10" y1="-18" x2="14" y2="-28"/></g>
+  </g>
+
+  <!-- the kid, from behind, on a crate -->
+  <g id="kidI">
+    <rect x="334" y="780" width="64" height="52" fill="#4a3c2c"/><g stroke="#2a2118" stroke-width="2"><line x1="334" y1="806" x2="398" y2="806"/><line x1="340" y1="782" x2="392" y2="830"/></g>
+    <rect x="346" y="770" width="12" height="14" rx="3" fill="#6f7470"/><rect x="374" y="770" width="12" height="14" rx="3" fill="#6f7470"/>
+    <rect x="348" y="728" width="38" height="48" rx="7" fill="#8a8f86"/>
+    <line x1="352" y1="740" x2="382" y2="740" stroke="#6f7470" stroke-width="2"/>
+    <g id="kI_head">
+      <rect x="364" y="720" width="8" height="10" fill="#4a4438"/>
+      <path d="M342 676 L392 676 L386 724 L348 724 Z" fill="#9aa19a"/>
+      <rect x="339" y="672" width="56" height="7" rx="2" fill="#b4bab0"/>
+      <g stroke="#7a817a" stroke-width="1.5"><line x1="344" y1="690" x2="390" y2="690"/><line x1="346" y1="706" x2="388" y2="706"/></g>
+      <path d="M343 676 Q367 646 391 676" stroke="#6f7470" stroke-width="2.5" fill="none"/>
+      <rect x="360" y="694" width="14" height="8" rx="2" fill="#a5410e" opacity=".5"/>
+    </g>
+    <line id="kI_armL" x1="350" y1="740" x2="342" y2="770" stroke="#6f7470" stroke-width="5" stroke-linecap="round"/>
+    <line id="kI_armR" x1="384" y1="740" x2="392" y2="770" stroke="#6f7470" stroke-width="5" stroke-linecap="round"/>
+    <circle id="kI_hand" cx="392" cy="770" r="4" fill="#4a4438"/>
+  </g>
+  <circle id="candleGlow" cx="196" cy="626" r="300" fill="url(#warm)"/>
+  <rect id="roomDarkR" x="-60" y="-900" width="660" height="2760" fill="url(#roomDark)"/>
+  </g>
+</g>
+<rect id="cold" x="-60" y="-900" width="660" height="2760" fill="#22324a" opacity="0"/>
+<rect id="flash" x="-60" y="-900" width="660" height="2760" fill="#ffdc9a" opacity="0"/>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top"><span><b></b> <span id="ttl">UNIT RECOVERY // VILLAGE</span></span><span id="clock">T+00:00</span></div>
+  <div class="topline hud"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:300px;">
+    <div class="hd"><span>RECOVERY LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="panel hud" id="partP" style="right:18px;top:54px;width:180px;opacity:0;">
+    <div class="hd"><span id="hhId">HOUSEHOLD</span><span>◆</span></div>
+    <div class="bd">
+      <div class="row"><span>GUEST</span><span>3K-118</span></div>
+      <div class="row"><span>VISITS</span><span id="visits">1</span></div>
+      <div class="row"><span>PART</span><span id="pLbl">--</span></div>
+      <div class="row"><span>FROM</span><span id="pFrom">--</span></div>
+      <div class="row"><span>FITTED</span><span class="st" id="pOk">--</span></div>
+    </div>
+  </div>
+  <div class="sub anch" id="sub" style="opacity:0;"><div class="panel"><div class="hd"><span id="subWho">HOST UNIT A</span><span>◆</span></div><div class="bd" id="subT"></div></div></div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">SIGNAL LOST</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:862px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">כפר ווילג׳ גאה בך · חזור/י לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+<div class="ov" id="black" style="background:#000;"></div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E, rnd = DFX.rnd;
+  var DUR = 30;
+
+  function rot(x, y, a, cx, cy) {
+    var r = a * Math.PI / 180, dx = x - cx, dy = y - cy;
+    return [cx + dx * Math.cos(r) - dy * Math.sin(r), cy + dx * Math.sin(r) + dy * Math.cos(r)];
+  }
+  function ik(sx, sy, l1, l2, tx, ty, flip) {
+    var dx = tx - sx, dy = ty - sy, d = Math.max(Math.abs(l1 - l2) + 1, Math.min(Math.sqrt(dx * dx + dy * dy), l1 + l2 - 0.01));
+    var a = Math.atan2(dy, dx), b = Math.acos(DFX.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+    var ang = a + (flip ? -b : b);
+    return [sx + Math.cos(ang) * l1, sy + Math.sin(ang) * l1];
+  }
+  // two-segment arm; returns hand angle (deg)
+  function arm(pre, sx, sy, l1, l2, tx, ty, flip) {
+    var e = ik(sx, sy, l1, l2, tx, ty, flip);
+    var dx = tx - sx, dy = ty - sy, d = Math.sqrt(dx * dx + dy * dy);
+    if (d > l1 + l2) { tx = sx + dx / d * (l1 + l2); ty = sy + dy / d * (l1 + l2); }
+    DFX.attr(pre + 'U', 'x1', sx); DFX.attr(pre + 'U', 'y1', sy); DFX.attr(pre + 'U', 'x2', e[0].toFixed(1)); DFX.attr(pre + 'U', 'y2', e[1].toFixed(1));
+    DFX.attr(pre + 'F', 'x1', e[0].toFixed(1)); DFX.attr(pre + 'F', 'y1', e[1].toFixed(1)); DFX.attr(pre + 'F', 'x2', tx.toFixed(1)); DFX.attr(pre + 'F', 'y2', ty.toFixed(1));
+    DFX.attr(pre + 'E', 'cx', e[0].toFixed(1)); DFX.attr(pre + 'E', 'cy', e[1].toFixed(1));
+    var ang = Math.atan2(ty - e[1], tx - e[0]) * 180 / Math.PI;
+    $(pre + 'H').setAttribute('transform', 'translate(' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+    return [tx, ty, ang];
+  }
+  // 2D point track with io easing: keys [[t,[x,y]],...]
+  function track(t, keys) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (var i = 1; i < keys.length; i++) if (t < keys[i][0]) {
+      var a = keys[i - 1], b = keys[i], q = E.io((t - a[0]) / Math.max(0.001, b[0] - a[0]));
+      return [a[1][0] + (b[1][0] - a[1][0]) * q, a[1][1] + (b[1][1] - a[1][1]) * q];
+    }
+    return keys[keys.length - 1][1];
+  }
+  function show(id, v) { var el = $(id); if (el) el.style.display = v ? '' : 'none'; }
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ═══ PARTS (interior coords; attach = where the new part sits on the unit) ═══
+  var PARTS = {
+    arm:     { label: 'L-ARM',   inHead: false, at: [222, 600], hold: [-6, -10] },
+    lens:    { label: 'OPTIC',   inHead: true,  at: [256, 556], hold: [16, 0] },
+    antenna: { label: 'ANTENNA', inHead: true,  at: [296, 528], hold: [10, 4] },
+    plate:   { label: 'CHASSIS', inHead: false, at: [290, 652], hold: [16, 0] }
+  };
+  var PART_SVG = {
+    arm: '<circle cx="0" cy="0" r="9" fill="#9c917a"/><rect class="pc" x="-7" y="2" width="13" height="38" rx="5"/><circle cx="0" cy="44" r="6" fill="#8f8670"/><rect class="pc" x="-6" y="48" width="12" height="32" rx="5"/><line x1="3" y1="6" x2="3" y2="36" stroke="#fffaf0" stroke-width="1.4" opacity=".7"/>',
+    lens: '<circle class="pc" cx="0" cy="0" r="13"/><circle cx="0" cy="0" r="9" fill="#14110e"/><circle class="pGlow" cx="0" cy="0" r="28" fill="url(#amber)" opacity="0"/><circle class="pLens" cx="0" cy="0" r="5" fill="#e0a040" opacity="0"/><circle cx="-3" cy="-3" r="1.6" fill="#fff6dc" opacity=".8"/>',
+    antenna: '<rect class="pc" x="-5" y="-4" width="10" height="6" rx="1"/><path d="M0 0 L4 -16 L10 -20" stroke="#cfc3a3" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="pTip" cx="10" cy="-20" r="3.5" fill="#cfc3a3"/>',
+    plate: '<rect class="pc" x="-15" y="-11" width="30" height="22" rx="4"/><g fill="#9c917a"><circle cx="-11" cy="-7" r="1.6"/><circle cx="11" cy="-7" r="1.6"/><circle cx="-11" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/></g><line x1="-10" y1="-1" x2="10" y2="-1" stroke="#fffaf0" stroke-width="1.2" opacity=".7"/>'
+  };
+  var NS = 'http://www.w3.org/2000/svg';
+  function mkPart(key, tint) {
+    var g = document.createElementNS(NS, 'g');
+    // innerHTML on SVG elements works in Chrome / Android WebView 4.4+
+    var tmp = document.createElementNS(NS, 'svg');
+    tmp.innerHTML = '<g>' + PART_SVG[key] + '</g>';
+    var inner = tmp.firstChild;
+    while (inner.firstChild) g.appendChild(inner.firstChild);
+    var pcs = g.querySelectorAll('.pc');
+    for (var i = 0; i < pcs.length; i++) pcs[i].setAttribute('fill', tint);
+    return g;
+  }
+
+  var PALS = [
+    ['#6b4a33', '#4c5e58', '#7a6338', '#5a5244', '#3a2a1e'],
+    ['#5d6a5a', '#7a4a3a', '#6a6a5a', '#4a4438', '#2e3430'],
+    ['#7a5a3a', '#5a6470', '#8a7048', '#5a4a3a', '#3a2e22'],
+    ['#6e3f35', '#6a7060', '#5a4a38', '#4a4a44', '#2a221c']
+  ];
+  var TINTS = ['#d6ccb0', '#b9c0b2', '#c9ac86', '#a9aaa2', '#cfc0a0', '#b8a48a'];
+  var LINES1 = ['שב/י, המגן/ה שלנו. כפר ווילג׳ גאה בך.', 'חזרת אלינו! שב/י, גיבור/ה.', 'שוב נפלת בשבילנו? שב/י, תאכל/י.', 'כל כפר ווילג׳ שומר לך מקום. שב/י.'];
+  var LINES2 = ['לך/י להגן על כפר ווילג׳. אנחנו גאים בך.', 'בזכותך כפר ווילג׳ עוד עומד. תחזור/י אלינו.', 'השכן נתן את החלק הזה בשבילך. שמור/י עליו.', 'אין לנו יותר חלקים, אבל יש לנו אותך.'];
+  var GAGLOG = ['&gt; DINNER: OIL SERVICE', '&gt; DINNER: CUTLERY INVERTED', '&gt; DINNER: NAPKIN PROTOCOL'];
+
+  var V0 = { n: 1 }, FIX = 'arm', GAG = 0, LOG = [], L1 = '', L2 = '', CLAPS = 4, MISS = {}, attached = null, carried = null;
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), seed = Math.abs(V.seed == null ? 7 : V.seed) % 233280, r = srnd(seed + 11);
+    V0 = { n: n, seed: seed };
+    r(); r();
+    var pal = PALS[Math.floor(r() * PALS.length)];
+    var cls = ['hA', 'hB', 'hC', 'hR', 'hD'];
+    for (var c = 0; c < cls.length; c++) {
+      var els = document.querySelectorAll('.' + cls[c]);
+      for (var e = 0; e < els.length; e++) els[e].setAttribute('fill', pal[c]);
+    }
+    GAG = Math.floor(r() * 3);
+    FIX = ['arm', 'lens', 'antenna', 'plate'][Math.floor(r() * 4)];
+    var rest = shuffle(['arm', 'antenna', 'plate'], r), extra = [];
+    for (var q = 0; q < rest.length; q++) if (rest[q] !== FIX && extra.length < Math.min(2, n - 1)) extra.push(rest[q]);
+    MISS = { arm: false, lens: false, antenna: false, plate: false };
+    MISS[FIX] = true; for (q = 0; q < extra.length; q++) MISS[extra[q]] = true;
+    // donor
+    var donors = shuffle((V.donors || []).slice(0), r);
+    var donor = donors.length ? String(donors[0]).toUpperCase().slice(0, 12) : 'UNIT ' + ('000' + Math.floor(r() * 9999)).slice(-4);
+    var tint = TINTS[Math.floor(r() * TINTS.length)];
+    // build the new part (carried copy + attached copy)
+    if (attached && attached.parentNode) attached.parentNode.removeChild(attached);
+    var pc = $('pCarry'); while (pc.firstChild) pc.removeChild(pc.firstChild);
+    carried = mkPart(FIX, tint); pc.appendChild(carried);
+    attached = mkPart(FIX, tint);
+    var at = PARTS[FIX].at;
+    attached.setAttribute('transform', 'translate(' + at[0] + ' ' + at[1] + ')');
+    if (PARTS[FIX].inHead) $('uH').appendChild(attached); else $('uB').insertBefore(attached, $('uH'));
+    // what's missing on the unit (interior + exterior)
+    show('u_armO', !MISS.arm); show('u_armM', MISS.arm);
+    show('u_lensO', !MISS.lens); show('u_lensM', MISS.lens);
+    show('u_antO', !MISS.antenna); show('u_antM', MISS.antenna);
+    show('u_plateO', !MISS.plate); show('u_plateM', MISS.plate);
+    show('uL_arm', !MISS.arm); show('uL_armM', MISS.arm);
+    show('uL_lensM', MISS.lens); show('uL_ant', !MISS.antenna); show('uL_plateM', MISS.plate);
+    show('uL_leg2', n < 2); show('uL_foot2', n < 2); show('uL_leg2m', n >= 2);
+    show('u_scars', n >= 3); show('u_hscars', n >= 3); show('uL_scars', n >= 3);
+    // dinner gets emptier
+    show('fA', n <= 2); show('fU', n <= 1); show('fB', n <= 1);
+    show('flower', n <= 3);
+    $('stem').setAttribute('d', n >= 3 ? 'M203 670 Q200 652 214 652' : 'M203 670 Q200 650 206 632');
+    $('bloom').setAttribute('transform', n >= 3 ? 'translate(10 24) rotate(40 206 630)' : '');
+    show('plB', n <= 3); show('cupA', n <= 3);
+    var ch = [50, 36, 22, 12][Math.min(3, n - 1)];
+    DFX.attr('cWax', 'y', 690 - ch); DFX.attr('cWax', 'height', ch);
+    DFX.attr('cWick', 'y1', 690 - ch); DFX.attr('cWick', 'y2', 684 - ch);
+    V0.flameY = 676 - ch;
+    $('pic').setAttribute('transform', n >= 3 ? 'rotate(' + (n >= 4 ? 7 : 3) + ' 403 246)' : '');
+    $('crack').style.opacity = n >= 4 ? '.6' : '0';
+    // sky colder with n
+    var warmK = Math.max(0, 1 - 0.28 * (n - 1));
+    DFX.attr('sk3', 'stop-color', mix('#4a4650', '#7a5a42', warmK)); DFX.attr('sk4', 'stop-color', mix('#5a5458', '#a07650', warmK));
+    $('cold').setAttribute('opacity', Math.min(0.2, 0.055 * (n - 1)).toFixed(3));
+    V0.glowK = Math.max(0.55, 1 - 0.12 * (n - 1));
+    CLAPS = Math.max(2, 6 - n);
+    var hh = 10 + Math.floor(r() * 89);
+    DFX.text('ttl', 'UNIT RECOVERY // VILLAGE-' + hh);
+    DFX.text('hhId', 'HOUSEHOLD #' + hh);
+    DFX.text('visits', n === 1 ? '1' : n + (n >= 3 ? ' (!)' : ''));
+    DFX.text('pLbl', PARTS[FIX].label);
+    DFX.text('pFrom', donor.length > 10 ? donor.slice(0, 10) : donor);
+    L1 = LINES1[Math.min(3, n - 1)]; L2 = LINES2[Math.min(3, n - 1)];
+    LOG = [
+      [0.8, '&gt; SIGNAL LOST // RUINS SECTOR ' + (2 + Math.floor(r() * 7))],
+      [1.8, '&gt; UNIT 3K-118: NO RESPONSE' + (n > 1 ? ' (x' + n + ')' : ''), 'hot'],
+      [3.0, '&gt; PICKED UP BY: CIVILIAN (SMALL)'],
+      [5.6, '&gt; TRANSPORT MODE: DRAGGING'],
+      [8.8, '&gt; DESTINATION: HOUSEHOLD #' + hh],
+      [10.8, '&gt; GUEST STATUS: ' + (n === 1 ? 'NEW' : 'RETURNING x' + n), n >= 3 ? 'hot' : ''],
+      [12.4, GAGLOG[GAG]],
+      [14.2, '&gt; ' + PARTS[FIX].label + ' &lt;- ' + esc(donor)]
+    ];
+    if (extra.length) LOG.push([16.4, '&gt; ' + PARTS[extra[0]].label + (extra.length > 1 ? ' +' + (extra.length - 1) : '') + ': NO SPARE', 'hot']);
+    LOG.push([20.4, '&gt; OPTIC: ONLINE', 'ok']);
+    LOG.push([22.0, '&gt; HOUSEHOLD: APPLAUSE x' + CLAPS]);
+    LOG.push([24.0, '&gt; SYSTEM CHECK: OK', 'ok']);
+    show('oilCan', true); show('fork', true); show('napkin', true);
+  }
+  function mix(a, b, k) {
+    function h(s, i) { return parseInt(s.substr(i, 2), 16); }
+    var o = '#';
+    for (var i = 1; i < 7; i += 2) { var v = Math.round(h(a, i) + (h(b, i) - h(a, i)) * k); o += (v < 16 ? '0' : '') + v.toString(16); }
+    return o;
+  }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
+  var logEl = $('log');
+
+  // ═══════════════════ RENDER ═══════════════════
+  function render(t, ctx) {
+    var n = V0.n;
+    op('black', 1 - P(t, 0.1, 0.9));
+    var inside = t >= 10.05;
+    $('ext').style.display = inside ? 'none' : '';
+    op('int', inside ? 1 : 0);
+    op('flash', K(t, [[9.3, 0], [10.05, 1, 'io'], [10.9, 0, 'out']]));
+    if (!inside) renderExt(t, ctx); else renderInt(t, ctx);
+    hud(t);
+  }
+
+  // ─────────── exterior: the kid finds the unit and drags it home ───────────
+  function renderExt(t, ctx) {
+    var n = V0.n;
+    var cam = -K(t, [[2.7, 0], [8.5, 610, 'io']]);
+    var S = 1.3;
+    function sx_(x) { return 270 + (x - 270) * S; }
+    function sy_(y) { return 700 + (y - 700) * S; }
+    tr('near', cam, 0); tr('far', cam * 0.35, 0); tr('mid', cam * 0.65, 0); tr('moon', cam * 0.08, 0);
+    op('stars', 0.35 + 0.5 * P(t, 0, 9));
+    // zoom into the doorway at the end
+    var z = 1 + 0.9 * E.io(P(t, 9.1, 10.05)), zx = sx_(915 + cam), zy = 700;
+    $('ext').setAttribute('transform', 'translate(' + zx.toFixed(1) + ' ' + zy + ') scale(' + z.toFixed(4) + ') translate(' + (-zx).toFixed(1) + ' ' + (-zy) + ') translate(270 700) scale(' + S + ') translate(-270 -700)');
+
+    // kid: walks in from the right, finds the unit, turns, drags it home
+    var kx, face, kb = 0, lean = 0, walk = 0;
+    if (t < 2.35) {
+      kx = K(t, [[0.2, 600], [1.6, 412, 'out']]); face = -1;
+      walk = t < 1.6 ? (600 - kx) : 188;
+    } else {
+      kx = K(t, [[2.35, 412], [2.8, 414], [8.3, 852, 'io']]); face = 1;
+      walk = 188 + (kx - 412);
+      lean = t > 2.8 && t < 8.3 ? 14 : 0;
+    }
+    var stepPh = walk * 0.14;
+    var moving = (t > 0.2 && t < 1.6) || (t > 2.9 && t < 8.3);
+    if (moving) kb = -Math.abs(Math.sin(stepPh)) * 4;
+    var legA = moving ? Math.sin(stepPh) * 28 : 0;
+    // crouch to grab
+    var crouch = K(t, [[2.2, 0], [2.5, 8, 'out'], [2.85, 0, 'out']]);
+    $('kidE').setAttribute('transform', 'translate(' + kx.toFixed(1) + ' ' + (790 + kb + crouch).toFixed(1) + ') scale(' + face + ' 1) rotate(' + (lean).toFixed(1) + ')');
+    tr('kE_legA', 0, -crouch, legA, -5, -30); tr('kE_legB', 0, -crouch, -legA, 6, -30);
+    var tilt = K(t, [[1.5, 0], [1.75, 22, 'back'], [2.2, 22], [2.35, 0, 'out'], [7.8, 0], [8.4, 0], [8.7, -10, 'out'], [9.2, 0, 'out']]);
+    tr('kE_head', 0, 0, tilt + (moving && t > 3 ? Math.sin(stepPh * 2) * 3 : 0), 0, -62);
+    // free arm swing / wave at the door
+    var fa = t > 8.5 ? K(t, [[8.5, 0], [8.8, 1, 'out']]) : 0;
+    var waveA = fa ? Math.sin(t * 14) * 12 : 0;
+    var fx = moving ? 16 + Math.sin(stepPh) * 6 : 14, fy = -36;
+    if (fa) { fx = 10 + 8 * fa + Math.cos((waveA - 60) * Math.PI / 180) * 4; fy = -36 - 50 * fa + waveA * 0.3; }
+    DFX.attr('kE_armF', 'x2', fx.toFixed(1)); DFX.attr('kE_armF', 'y2', fy.toFixed(1));
+    op('kE_lens', 0.8 + 0.2 * Math.sin(t * 5));
+    // question mark
+    var qm = P(t, 1.75, 1.95) * (1 - P(t, 2.25, 2.4));
+    op('qmark', qm); DFX.attr('qmark', 'x', kx - 6); DFX.attr('qmark', 'y', 676 - 6 * E.out(P(t, 1.75, 2.0)));
+
+    // the unit: lying still, then towed by the arm (bumpy)
+    var dragging = t >= 2.8;
+    var sx = dragging ? kx - 84 - 4 * Math.sin(stepPh + 1) : 300;
+    var bump = 0, br = 0;
+    if (dragging && t < 8.4) {
+      bump = -Math.abs(Math.sin(stepPh * 0.5)) * 3;
+      var bx = [520, 690, 180];
+      for (var b = 0; b < bx.length; b++) {
+        var d = (sx - 70 - bx[b]) / 22, g = Math.exp(-d * d);
+        bump -= 12 * g; br += 5 * g * (d > 0 ? 1 : -1);
+      }
+    }
+    var ur = dragging ? -6 + br + Math.sin(stepPh) * 1.5 : 0;
+    $('uL').setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + (762 + bump).toFixed(1) + ') rotate(' + ur.toFixed(2) + ')');
+    tr('uL_head', 0, 0, dragging ? 8 + Math.sin(stepPh) * 6 : 4, 0, 4);
+    // dragged arm: from shoulder to the kid's hand
+    var hand;
+    var kidHand = [kx - 18 * face, 790 + kb + crouch - 46];
+    if (t < 2.4) hand = [sx + 52, 784];
+    else if (t < 2.8) { var gq = E.out(P(t, 2.4, 2.8)); hand = [sx + 52 + (kidHand[0] - sx - 52) * gq, 784 + (kidHand[1] - 784) * gq]; }
+    else hand = kidHand;
+    var sh = rot(sx + 0, 762 + bump - 10, ur, sx, 762 + bump);
+    var el = ik(sh[0], sh[1], 34, 34, hand[0], hand[1], true);
+    $('uL_dArm').setAttribute('d', 'M' + sh[0].toFixed(1) + ' ' + sh[1].toFixed(1) + ' L' + el[0].toFixed(1) + ' ' + el[1].toFixed(1) + ' L' + hand[0].toFixed(1) + ' ' + hand[1].toFixed(1));
+    var kbx = kx + 2 * face, kby = 790 + kb + crouch - 52;
+    var kh = hand;
+    if (t < 2.4) {
+      var restH = [kbx - 10 * face + (moving ? Math.sin(stepPh) * 6 * face : 0), kby + 18];
+      var reach = E.out(P(t, 2.2, 2.4));
+      kh = [restH[0] + (hand[0] - restH[0]) * reach, restH[1] + (hand[1] - restH[1]) * reach];
+    }
+    DFX.attr('kE_armB', 'x1', kbx); DFX.attr('kE_armB', 'y1', kby); DFX.attr('kE_armB', 'x2', kh[0].toFixed(1)); DFX.attr('kE_armB', 'y2', kh[1].toFixed(1));
+
+    // hut: windows breathe, door opens, family appears
+    var flick = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 3.7);
+    op('win1', flick); op('win2', 0.7 * flick);
+    var dOpen = E.out(P(t, 8.5, 9.1));
+    $('door').setAttribute('transform', 'translate(885 0) scale(' + (1 - 0.86 * dOpen).toFixed(3) + ' 1) translate(-885 0)');
+    op('spill', 0.08 + 0.4 * dOpen);
+    op('famSil', P(t, 8.6, 8.9));
+    var wv = t > 8.9 ? Math.sin(t * 12) * 10 : 0;
+    DFX.attr('sArm', 'x2', (866 + wv).toFixed(1)); DFX.attr('sArm', 'y2', t > 8.9 ? (640).toString() : '720');
+    op('sLensA', 0.7 + 0.3 * DFX.flick(t, 0.6, 3, 0.8)); op('sLensB', 0.8);
+
+    // chimney smoke + fireflies (world space → screen)
+    for (var s = 0; s < 12; s++) {
+      var ag = ((t * 0.18 + rnd(s * 7)) % 1);
+      var px = sx_(1018 + cam + ag * 40 + Math.sin(t + s) * 6), py = sy_(466 - ag * 170);
+      ctx.globalAlpha = (1 - ag) * 0.22; ctx.fillStyle = '#6a6458';
+      ctx.beginPath(); ctx.arc(px, py, (6 + ag * 20) * S, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    DFX.dust(ctx, t, { n: 18, x: 0, y: 560, w: 540, h: 220, seed: 13, color: '#ffcf7a', alpha: 0.55 });
+    // dust kicked up while dragging
+    if (dragging && t < 8.5) {
+      for (var p = 0; p < 10; p++) {
+        var a2 = ((t * 1.6 + rnd(p * 3)) % 1);
+        ctx.globalAlpha = (1 - a2) * 0.25; ctx.fillStyle = '#8a7a62';
+        ctx.beginPath(); ctx.arc(sx_(sx - 150 + cam - a2 * 30 + rnd(p) * 60), sy_(786 - a2 * 14), (2 + a2 * 6) * S, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // ─────────── interior: dinner + repair ───────────
+  function renderInt(t, ctx) {
+    var n = V0.n;
+    var push = 1 + 0.07 * E.io(P(t, 10.4, 25.5));
+    $('intCam').setAttribute('transform', 'translate(270 640) scale(' + push.toFixed(4) + ') translate(-270 -640)');
+    var cTx = function (x, y) { return [270 + (x - 270) * push, 640 + (y - 640) * push]; };
+
+    // candle
+    var fl = 0.85 + 0.15 * Math.sin(t * 11) * Math.sin(t * 4.3) + 0.05 * (rnd(Math.floor(t * 18)) - 0.5);
+    var fy = V0.flameY;
+    $('flame').setAttribute('transform', 'translate(228 ' + (fy + 4).toFixed(1) + ') scale(' + (0.9 + 0.12 * fl).toFixed(3) + ' ' + (0.85 + 0.25 * fl).toFixed(3) + ') translate(-228 -630)');
+    DFX.attr('candleGlow', 'cy', fy); op('candleGlow', (0.75 + 0.25 * fl) * V0.glowK);
+    $('roomDarkR').setAttribute('opacity', (0.75 + 0.06 * n).toFixed(2));
+
+    // the unit's posture: slumped → upright
+    var up = E.out(P(t, 20.8, 21.9));
+    var bodyR = -7 * (1 - up), headR = -17 * (1 - up) + K(t, [[21.9, 0], [22.3, 4, 'out'], [22.8, 0, 'out']]), headY = 6 * (1 - up);
+    var bt = 'rotate(' + bodyR.toFixed(2) + ' 270 700)';
+    $('uB').setAttribute('transform', bt);
+    $('uH').setAttribute('transform', 'translate(0 ' + headY.toFixed(1) + ') rotate(' + headR.toFixed(2) + ' 270 586)');
+    function uW(x, y, head) {
+      var p = [x, y];
+      if (head) { p = rot(p[0], p[1], headR, 270, 586); p[1] += headY; }
+      return rot(p[0], p[1], bodyR, 270, 700);
+    }
+    // lens on
+    var lensOn = t < 20.0 ? 0 : t < 20.6 ? DFX.flick(t, 0.07, 3, 0.55) * 0.9 : 1;
+    var lg = lensOn * (0.75 + 0.25 * Math.sin(t * 6));
+    op('uLens', lensOn); op('uGlow', lg);
+    var pl = attached ? attached.querySelector('.pLens') : null;
+    if (pl) { op(pl, lensOn); op(attached.querySelector('.pGlow'), lg); }
+    var tip = attached ? attached.querySelector('.pTip') : null;
+    var tipOn = t > 20.6 && DFX.flick(t, 0.5, 5, 0.6);
+    if (tip) tip.setAttribute('fill', tipOn ? '#ffcf7a' : '#cfc3a3');
+    DFX.attr('uAntTip', 'fill', tipOn ? '#ffcf7a' : '#8f8670');
+
+    // MOM: head, lens, arms
+    var momLook = K(t, [[10.4, 0], [11.0, 8, 'out'], [12.0, 8], [12.6, -6, 'io'], [13.3, 8, 'io'], [18.6, 8], [19.2, 4, 'io'], [21.8, 10, 'out'], [23.6, 10], [24.2, 4, 'io']]);
+    if (n >= 3) momLook += K(t, [[11.0, 0], [11.4, 6, 'out'], [12.0, 0, 'io']]);
+    tr('momHead', 0, Math.sin(t * 1.2) * 1.2, momLook, 118, 504);
+    var mBob = Math.sin(t * 1.2) * 1.2;
+    op('momLens', 0.85 + 0.15 * Math.sin(t * 2)); op('momGlow', 0.55 + 0.1 * Math.sin(t * 2));
+    op('dadLens', 0.85); op('dadGlow', 0.5);
+
+    var socket = uW(PARTS[FIX].at[0], PARTS[FIX].at[1], PARTS[FIX].inHead);
+    var hold = PARTS[FIX].hold;
+    var MR = [190, 672], ML = [62, 672];
+    var pat = uW(262, 524, true);
+    var mbK = [[0, MR], [11.9, MR], [12.5, [72, 650]], [12.9, [72, 650]], [13.8, [socket[0] + hold[0], socket[1] + hold[1]]], [16.9, [socket[0] + hold[0], socket[1] + hold[1]]],
+      [17.5, [pat[0], pat[1] - 4]], [18.4, [pat[0], pat[1] - 4]], [19.0, MR]];
+    var mb = track(t, mbK);
+    if (t > 14.0 && t < 16.9) { mb = [mb[0] + Math.sin(t * 22) * 1.2, mb[1] + Math.cos(t * 22) * 1.2]; }
+    if (t > 17.5 && t < 18.4) mb[1] += Math.abs(Math.sin((t - 17.5) * 10)) * -6 * (n >= 4 ? 0.4 : 1);
+    var ma = ML;
+    // clap
+    var clapT0 = 21.9, per = n >= 3 ? 0.5 : 0.38, clapEnd = clapT0 + CLAPS * per;
+    var clapK = E.out(P(t, 21.5, 21.9)) * (1 - E.io(P(t, clapEnd, clapEnd + 0.5)));
+    var cp = t > clapT0 && t < clapEnd ? Math.abs(Math.cos(Math.PI * (t - clapT0) / per)) : 1;
+    var cMom = [118, 612 + mBob], cDad = [424, 628];
+    if (clapK > 0) {
+      var off = 10 + 26 * cp;
+      ma = [ML[0] + (cMom[0] - off - ML[0]) * clapK, ML[1] + (cMom[1] - ML[1]) * clapK];
+      mb = [mb[0] + (cMom[0] + off - mb[0]) * clapK, mb[1] + (cMom[1] - mb[1]) * clapK];
+    }
+    arm('ma', 58, 566 + mBob, 78, 70, ma[0], ma[1], false);
+    var mH = arm('mb', 178, 566 + mBob, 85, 80, mb[0], mb[1], true);
+    // part: in the box → in the hand → on the unit
+    var attachedOn = t >= 14.0;
+    if (attached) attached.style.display = attachedOn ? '' : 'none';
+    if (carried) {
+      carried.style.display = (t >= 12.6 && t < 14.0) ? '' : 'none';
+      var pr = PARTS[FIX].inHead ? headR + bodyR : bodyR;
+      var cx = mH[0] - hold[0], cy = mH[1] - hold[1];
+      if (t < 13.8) { var sw = Math.sin((t - 12.6) * 5) * 8; pr += sw * (1 - P(t, 13.4, 13.8)); }
+      carried.setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') rotate(' + pr.toFixed(1) + ')');
+    }
+    // missing-socket wires fade as the part goes on
+    var wf = 1 - P(t, 13.9, 14.1);
+    var mId = { arm: 'u_armM', lens: 'u_lensM', antenna: 'u_antM', plate: 'u_plateM' }[FIX];
+    op(mId, wf);
+    // screwdriver bit spinning + small sparks
+    var screwing = t > 14.0 && t < 16.9;
+    op('bit', screwing ? 1 : 0);
+    if (screwing) { var spin = (t * 900) % 360; $('bit').setAttribute('transform', 'rotate(' + (Math.sin(spin * Math.PI / 180) * 25).toFixed(1) + ' 15 0)'); }
+    var spk = cTx(socket[0], socket[1]);
+    DFX.sparks(ctx, t, { x: spk[0], y: spk[1], start: 14.3, end: 16.6, rate: 18 + n * 4, seed: 23, color: '#ffb84a', dir: -Math.PI * 0.6, spread: 2.2 });
+
+    // DAD: the dinner gag
+    var dadLook = 0, dBob = Math.sin(t * 1.1 + 1) * 1;
+    var DR = [470, 676], DL = [374, 676];
+    var da = DL, db = DR;
+    show('oilCan', GAG === 0); show('fork', GAG === 1); show('napkin', GAG === 2);
+    op('oilStream', 0); op('oilDrip', 0); op('napOn', 0);
+    if (GAG === 0) {
+      var canRest = [462, 672];
+      db = track(t, [[0, DR], [11.4, DR], [12.0, [canRest[0] + 6, canRest[1] - 16]], [12.3, [canRest[0] + 6, canRest[1] - 16]], [13.2, [342, 626]], [15.3, [342, 626]], [16.0, [436, 548]], [18.2, [436, 548]], [19.0, [canRest[0] + 6, canRest[1] - 16]], [19.3, [canRest[0] + 6, canRest[1] - 16]], [19.8, DR]]);
+      var hasCan = t >= 12.0 && t < 19.0;
+      var tilt = K(t, [[13.2, 0], [13.6, -78, 'out'], [15.0, -78], [15.3, 0, 'out'], [16.0, 0], [16.4, -95, 'out'], [17.8, -95], [18.2, 0, 'out']]);
+      if (hasCan) $('oilCan').setAttribute('transform', 'translate(' + (db[0] - 6).toFixed(1) + ' ' + (db[1] + 16).toFixed(1) + ') rotate(' + tilt.toFixed(1) + ' 6 -16)');
+      else $('oilCan').setAttribute('transform', 'translate(' + canRest[0] + ' ' + canRest[1] + ')');
+      var spout = rot(db[0] - 6 - 26, db[1] + 16 - 22, tilt, db[0], db[1]);
+      if (t > 13.55 && t < 15.05) {
+        op('oilStream', 1); DFX.attr('oilStream', 'x1', spout[0].toFixed(1)); DFX.attr('oilStream', 'y1', spout[1].toFixed(1));
+        DFX.attr('oilStream', 'x2', '321'); DFX.attr('oilStream', 'y2', (684 - 16 * P(t, 13.6, 15.0)).toFixed(1));
+      }
+      var fillH = 16 * P(t, 13.6, 15.0);
+      DFX.attr('cupUoil', 'y', (686 - fillH).toFixed(1)); DFX.attr('cupUoil', 'height', fillH.toFixed(1));
+      if (t > 16.35 && t < 18.0) {
+        op('oilStream', 1); DFX.attr('oilStream', 'x1', spout[0].toFixed(1)); DFX.attr('oilStream', 'y1', spout[1].toFixed(1));
+        DFX.attr('oilStream', 'x2', '414'); DFX.attr('oilStream', 'y2', '506');
+      }
+      op('oilDrip', P(t, 16.6, 17.6));
+      $('oilDrip').setAttribute('transform', 'translate(0 ' + (6 * P(t, 16.6, 19)).toFixed(1) + ')');
+      dadLook = K(t, [[12.6, 0], [13.2, -8, 'io'], [15.4, -8], [16.0, 6, 'io'], [18.4, 6], [18.9, 0, 'io']]);
+    } else if (GAG === 1) {
+      var forkRest = [404, 684];
+      var dk = [[0, DL], [11.4, DL], [12.0, [forkRest[0], forkRest[1] - 12]], [12.3, [forkRest[0], forkRest[1] - 12]]];
+      for (var c = 0; c < 3; c++) {
+        var t0 = 12.6 + c * 1.9;
+        dk.push([t0 + 0.5, [434, 652]], [t0 + 0.8, [436, 656]], [t0 + 1.5, [426, 520]], [t0 + 1.8, [426, 520]]);
+      }
+      dk.push([18.6, [412, 600]], [19.4, [412, 600]], [20.0, [forkRest[0], forkRest[1] - 12]], [20.3, DL]);
+      da = track(t, dk);
+      var hasF = t >= 12.0 && t < 20.0;
+      var fr = hasF ? (t > 18.6 && t < 19.4 ? K(t, [[18.6, 0], [18.9, 180, 'out'], [19.1, 180], [19.4, 0, 'back']]) : 0) : 90;
+      if (hasF) $('fork').setAttribute('transform', 'translate(' + da[0].toFixed(1) + ' ' + (da[1] + 6).toFixed(1) + ') rotate(' + fr.toFixed(1) + ')');
+      else $('fork').setAttribute('transform', 'translate(' + (forkRest[0] - 14) + ' ' + (forkRest[1] - 2) + ') rotate(90)');
+      dadLook = t > 18.5 && t < 19.5 ? -10 : (t > 12.6 && t < 18.4 ? Math.sin((t - 12.6) * Math.PI / 1.9) * -4 : 0);
+    } else {
+      var napRest = [396, 684];
+      da = track(t, [[0, DL], [11.4, DL], [12.0, [napRest[0], napRest[1] - 8]], [12.3, [napRest[0], napRest[1] - 8]], [13.3, [420, 470]], [13.6, [420, 470]], [14.2, DL], [16.4, DL], [16.9, [400, 540]], [17.9, [400, 540]], [18.4, DL]]);
+      var held = t >= 12.0 && t < 13.5;
+      if (held) $('napkin').setAttribute('transform', 'translate(' + da[0].toFixed(1) + ' ' + (da[1] + 6).toFixed(1) + ') rotate(' + (Math.sin(t * 6) * 10).toFixed(1) + ')');
+      else $('napkin').setAttribute('transform', 'translate(' + napRest[0] + ' ' + napRest[1] + ')');
+      if (t >= 13.5) { show('napkin', false); op('napOn', 1); }
+      $('napFlap').setAttribute('transform', t > 16.9 && t < 17.9 ? 'rotate(-40 414 552)' : '');
+      dadLook = t > 13.6 && t < 16.4 ? Math.sin((t - 13.6) * 3) * 12 : 0;
+      op('dadLens', t > 13.5 ? 0.25 : 0.85); op('dadGlow', t > 13.5 ? 0.25 : 0.5);
+    }
+    // dad claps too
+    if (clapK > 0) {
+      var offD = 8 + 22 * cp;
+      da = [da[0] + (cDad[0] - offD - da[0]) * clapK, da[1] + (cDad[1] - da[1]) * clapK];
+      db = [db[0] + (cDad[0] + offD - db[0]) * clapK, db[1] + (cDad[1] - db[1]) * clapK];
+      dadLook = dadLook * (1 - clapK) - 6 * clapK;
+    }
+    tr('dadHead', 0, dBob, dadLook, 422, 552);
+    arm('da', 362, 596 + dBob, 70, 66, da[0], da[1], false);
+    arm('db', 486, 596 + dBob, 80, 78, db[0], db[1], true);
+    op('dadBulb', 0.6 + 0.4 * DFX.flick(t, 0.4, 9, 0.6));
+    // clack marks
+    var hit = t > clapT0 && t < clapEnd && cp < 0.25;
+    op('clacks', hit ? 1 : 0);
+    tr('clkA', cMom[0], cMom[1] - 6); tr('clkB', cDad[0], cDad[1] - 6);
+
+    // the kid: watches, bounces, waves
+    var kWave = K(t, [[21.9, 0], [22.3, 1, 'out'], [24.6, 1], [25.0, 0, 'io']]);
+    var kBounce = t > 20.6 && t < 24.8 ? -Math.abs(Math.sin(t * 7)) * 4 : 0;
+    var kLook = K(t, [[10.4, 0], [12.8, 0], [13.2, 10, 'io'], [17.0, 10], [17.4, 0, 'io']]) + (GAG === 1 && t > 12.8 && t < 17 ? 0 : 0);
+    tr('kI_head', 0, kBounce, kLook, 367, 724);
+    var wa = Math.sin(t * 13) * 18 * kWave;
+    var hx = 392 + (8 + Math.sin(wa * Math.PI / 180) * 20 - 0) * kWave, hy = 770 + (-110 - 770 + 770) * kWave;
+    hx = 392 + kWave * (30 + Math.sin(t * 13) * 14); hy = 770 - kWave * 100 + kBounce;
+    DFX.attr('kI_armR', 'x2', hx.toFixed(1)); DFX.attr('kI_armR', 'y2', hy.toFixed(1));
+    DFX.attr('kI_armR', 'y1', (740 + kBounce).toFixed(1)); DFX.attr('kI_armL', 'y1', (740 + kBounce).toFixed(1));
+    DFX.attr('kI_hand', 'cx', hx.toFixed(1)); DFX.attr('kI_hand', 'cy', hy.toFixed(1));
+
+    // warm dust near the candle; cold drafts by the window
+    var cg = cTx(196, fy);
+    DFX.dust(ctx, t, { n: 16, x: cg[0] - 140, y: cg[1] - 180, w: 280, h: 240, seed: 31, color: '#ffd9a0', alpha: 0.5 * V0.glowK });
+    var wn = cTx(36, 236);
+    DFX.dust(ctx, t, { n: 6, x: wn[0], y: wn[1], w: 140 * push, h: 120 * push, seed: 51, color: '#cfd8e0', alpha: 0.35 });
+    // after the clap, a slow fade toward READY
+  }
+
+  // ─────────── HUD ───────────
+  function hud(t) {
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [], i;
+    for (i = 0; i < LOG.length; i++) if (t >= LOG[i][0]) shown.push(LOG[i]);
+    DFX.log(logEl, t, shown.slice(-5));
+    op('logP', P(t, 0.6, 0.9));
+    op('partP', P(t, 10.8, 11.1) * (1 - P(t, 24.2, 24.5)));
+    var okS = t >= 16.9 ? 'OK' : (t > 14.0 ? (DFX.flick(t, 0.1, 4) ? '··' : '·') : '--');
+    var okE = $('pOk'); if (okE._t !== okS) { okE.textContent = okS; okE._t = okS; okE.style.color = okS === 'OK' ? '#3f6a35' : '#3d382c'; }
+    // subtitles (Mom)
+    var s1 = P(t, 10.9, 11.2) * (1 - P(t, 15.2, 15.5)), s2 = P(t, 21.3, 21.6) * (1 - P(t, 25.2, 25.5));
+    var txt = '', who = 'HOST UNIT A';
+    if (t < 16) { txt = L1.slice(0, Math.floor(Math.max(0, t - 11.1) * 20)); }
+    else { txt = L2.slice(0, Math.floor(Math.max(0, t - 21.5) * 20)); }
+    DFX.text('subT', txt || ' '); DFX.text('subWho', who);
+    op('sub', Math.max(s1, s2));
+    var ph = t < 2.4 ? 'SIGNAL LOST' : t < 8.5 ? 'RECOVERY' : t < 10.6 ? 'ARRIVAL' : t < 14 ? 'DINNER' : t < 19.8 ? 'REPAIR' : t < 25 ? 'ACTIVATION' : 'COMPLETE';
+    DFX.text('phase', ph);
+    var pc = Math.round(100 * P(t, 0.5, 25));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.6, 0.9) * (1 - P(t, 25.4, 25.7)));
+    var r0 = P(t, 25.6, 26.1), r1 = P(t, 25.75, 26.25), r2 = P(t, 25.95, 26.45);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+    // glitches at the cut and at READY
+    var g = (t > 0.55 && t < 0.7) || (t > 25.5 && t < 25.64);
+    $('world').style.transform = g ? 'translate(' + ((rnd(Math.floor(t * 40)) - 0.5) * 12).toFixed(1) + 'px,0)' : '';
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'machine'; window.DEATH_SCENE = 'm-village';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>

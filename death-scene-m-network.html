@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>NETWORK // SYNC — MACHINE</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+#sigP .row{font-size:11px;}
+#sigBar{letter-spacing:1px;}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d0c0a"/><stop offset=".45" stop-color="#15120e"/><stop offset="1" stop-color="#080706"/>
+  </linearGradient>
+  <radialGradient id="deepG" cx="50%" cy="45%" r="60%">
+    <stop offset="0" stop-color="#2a2218" stop-opacity=".55"/><stop offset="1" stop-color="#2a2218" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="amber"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".35" stop-color="#e0a040" stop-opacity=".35"/><stop offset="1" stop-color="#e0a040" stop-opacity="0"/></radialGradient>
+  <radialGradient id="floorGlow"><stop offset="0" stop-color="#e0a040" stop-opacity=".35"/><stop offset="1" stop-color="#e0a040" stop-opacity="0"/></radialGradient>
+  <clipPath id="nbClip"><circle id="nbC" cx="250" cy="495" r="0"/></clipPath>
+</defs>
+
+<!-- the dark sea (extends for tall phones) -->
+<rect x="0" y="-900" width="540" height="2760" fill="#0b0a08"/>
+<rect x="0" y="-60" width="540" height="1080" fill="url(#seaG)"/>
+<rect id="deep" x="-200" y="-300" width="940" height="1500" fill="url(#deepG)"/>
+
+<!-- ═══ the new body (local coords from death-machine.html: lens 250,495 · feet 760) ═══ -->
+<g id="nb" opacity="0">
+  <ellipse id="nbFloor" cx="262" cy="762" rx="120" ry="16" fill="url(#floorGlow)"/>
+  <ellipse cx="262" cy="762" rx="64" ry="5" fill="#000" opacity=".45"/>
+  <g clip-path="url(#nbClip)">
+  <g id="nbBody">
+    <!-- legs -->
+    <rect x="236" y="640" width="18" height="54" rx="4" fill="#b2a688"/>
+    <circle cx="245" cy="696" r="9" fill="#6f6754"/>
+    <rect x="237" y="700" width="16" height="48" rx="4" fill="#a89c7e"/>
+    <rect x="227" y="746" width="32" height="13" rx="3" fill="#5a5244"/>
+    <g id="nLegR">
+      <rect class="tb" x="271" y="640" width="18" height="52" rx="4" fill="#a89c7e"/>
+      <circle cx="280" cy="696" r="9" fill="#6f6754"/>
+      <rect class="tb" x="272" y="700" width="16" height="48" rx="4" fill="#a89c7e"/>
+      <rect x="266" y="746" width="32" height="13" rx="3" fill="#5a5244"/>
+    </g>
+    <!-- pelvis + torso -->
+    <rect x="226" y="620" width="72" height="24" rx="6" fill="#8f8670"/>
+    <rect class="tc" x="216" y="524" width="92" height="100" rx="16" fill="#b9ad8f"/>
+    <rect x="232" y="546" width="60" height="40" rx="5" fill="#a39878"/>
+    <g stroke="#8f8670" stroke-width="2"><line x1="240" y1="556" x2="284" y2="556"/><line x1="240" y1="566" x2="284" y2="566"/><line x1="240" y1="576" x2="270" y2="576"/></g>
+    <rect class="tc2" x="262" y="592" width="34" height="24" rx="4" fill="#cfc4a6"/>
+    <g fill="#8f8670"><circle cx="224" cy="532" r="2.5"/><circle cx="300" cy="532" r="2.5"/><circle cx="224" cy="616" r="2.5"/><circle cx="300" cy="616" r="2.5"/><circle cx="267" cy="597" r="1.8"/><circle cx="291" cy="611" r="1.8"/></g>
+    <!-- arms -->
+    <g id="nArmL">
+      <circle cx="216" cy="546" r="10" fill="#8f8670"/>
+      <rect x="203" y="548" width="14" height="40" rx="5" fill="#b2a688"/>
+      <circle cx="210" cy="590" r="7" fill="#6f6754"/>
+      <rect x="204" y="594" width="13" height="34" rx="5" fill="#a89c7e"/>
+      <path d="M203 628 l-4 12 M210 630 l0 12 M217 628 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="nArmR">
+      <circle cx="308" cy="546" r="10" fill="#8f8670"/>
+      <rect class="ta" x="307" y="548" width="14" height="40" rx="5" fill="#b2a688"/>
+      <circle cx="314" cy="590" r="7" fill="#6f6754"/>
+      <rect class="ta" x="307" y="594" width="13" height="34" rx="5" fill="#a89c7e"/>
+      <path d="M307 628 l-4 12 M314 630 l0 12 M321 628 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- head -->
+    <g id="nHead">
+      <rect x="254" y="514" width="16" height="13" fill="#6f6754"/>
+      <rect x="226" y="464" width="72" height="54" rx="11" fill="#c8bfa8"/>
+      <rect class="th" x="226" y="464" width="72" height="13" rx="6" fill="#a39878"/>
+      <circle cx="250" cy="495" r="14" fill="#2a2620"/>
+      <circle cx="250" cy="495" r="10" fill="#14110e"/>
+      <circle id="nGlow" cx="250" cy="495" r="26" fill="url(#amber)" opacity="0"/>
+      <circle id="nLens" cx="250" cy="495" r="5.5" fill="#e0a040" opacity="0"/>
+      <circle cx="247" cy="492" r="1.6" fill="#fff6dc" opacity=".7"/>
+      <g stroke="#8f8670" stroke-width="2"><line x1="274" y1="488" x2="292" y2="488"/><line x1="274" y1="496" x2="292" y2="496"/><line x1="274" y1="504" x2="292" y2="504"/></g>
+      <path d="M286 464 L292 448 L300 444" stroke="#6f6754" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle id="nAnt" cx="300" cy="444" r="3.5" fill="#8f8670"/>
+    </g>
+    <rect id="nDark" x="150" y="420" width="240" height="360" fill="#0b0a08" opacity="0"/>
+    <!-- rim light from behind (the network still glowing) -->
+    <g id="nRim" fill="none" stroke="#ffd9a0" stroke-linecap="round" opacity="0">
+      <path d="M228 470 L228 512" stroke-width="2"/><path d="M296 470 L296 512" stroke-width="2"/>
+      <path d="M218 532 L218 614" stroke-width="2"/><path d="M306 532 L306 614" stroke-width="2"/>
+      <path d="M203 552 L203 586" stroke-width="1.5"/><path d="M321 552 L321 586" stroke-width="1.5"/>
+      <path d="M236 644 L236 692" stroke-width="1.5"/><path d="M289 644 L289 690" stroke-width="1.5"/>
+    </g>
+  </g>
+  </g>
+</g>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top"><span><b></b> NETWORK // SYNC</span><span id="clock">T+00:00</span></div>
+  <div class="topline hud"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:292px;">
+    <div class="hd"><span>SYNC LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="panel hud" id="sigP" style="right:18px;top:54px;width:190px;opacity:0;">
+    <div class="hd"><span id="sigId">NODE</span><span>◆</span></div>
+    <div class="bd">
+      <div class="row"><span>SIGNAL</span><span id="sigBar">▮▯▯▯▯</span></div>
+      <div class="row"><span>LINKS</span><span id="links">0/0</span></div>
+      <div class="row"><span>LAYER</span><span id="layer">00</span></div>
+    </div>
+  </div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">SIGNAL LOST</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:862px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">הרשת החזירה אותך · חזור/י לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+<div class="ov" id="black" style="background:#000;"></div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, op = DFX.op, E = DFX.E, R = DFX.rnd;
+  var DUR = 30, CX = 270, CY = 400, F = 420;      // CX,CY: where the unit's node sits once found
+  var T_IG = 20.2;                                  // re-ignition (fixed: the sound is timed to it)
+
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), q = a[i]; a[i] = a[j]; a[j] = q; } return a; }
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function mod(a, b) { return ((a % b) + b) % b; }
+  function mix(c1, c2, k) {
+    var a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+    var r = Math.round(((a >> 16) & 255) * (1 - k) + ((b >> 16) & 255) * k);
+    var g = Math.round(((a >> 8) & 255) * (1 - k) + ((b >> 8) & 255) * k);
+    var bl = Math.round((a & 255) * (1 - k) + (b & 255) * k);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  // glow sprite (pre-rendered, drawn scaled: cheap enough for hundreds of nodes)
+  function sprite(col) {
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, '#fffaf0'); gr.addColorStop(0.12, col); gr.addColorStop(0.32, col.replace('rgb', 'rgba').replace(')', ',.28)'));
+    gr.addColorStop(1, col.replace('rgb', 'rgba').replace(')', ',0)'));
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c;
+  }
+
+  // ═══ VARIANT ═══
+  var NODES = [], LINKS = [], FRAGS = [], DON = [], LOG = [], SPR = [], SPR_CORE, NN = 1, UID = '3K-118';
+  var BASE = 1, STATIC = 0.2, T_HELP = 12.6, COLD = 0;
+  var THREAD_COLS = ['#e0a040', '#f0c878', '#d98a5a', '#cfd6b4', '#a8c4b8', '#efe3c4', '#e6b86a', '#c9a0c0'];
+
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), seed = (V.seed == null ? 7 : V.seed), r = srnd(Math.abs(seed * 7919 + 13) % 233280);
+    NN = n;
+    COLD = Math.min(0.75, (n - 1) * 0.16);
+    BASE = Math.max(0.22, 1 - (n - 1) * 0.16);           // the node's own light
+    STATIC = Math.min(0.85, 0.18 + (n - 1) * 0.14);
+    T_HELP = 12.6 + Math.min(2.4, (n - 1) * 0.6);           // help arrives later each time
+    var D = Math.min(8, 3 + n);                            // nodes needed
+    UID = (1 + Math.floor(r() * 9)) + 'ABCDEFHKMRTX'.charAt(Math.floor(r() * 12)) + '-' + (100 + Math.floor(r() * 899));
+
+    // colours: warm beige sea, colder with every death
+    var warm = ['#e8d8a8', '#e0a040', '#cdbf98'], cold = ['#a9b4b8', '#8fa0a8', '#b8bcb4'];
+    SPR = []; for (var s = 0; s < 3; s++) SPR.push(sprite(mix(warm[s], cold[s], COLD)));
+    SPR_CORE = sprite(mix('#ffcf78', '#d8c8a0', COLD * 0.5));
+
+    // the sea of nodes
+    NODES = [];
+    for (var i = 0; i < 720; i++) NODES.push({ x: (r() - 0.5) * 3400, y: r() * 4000, z: r() * 2600, s: Math.floor(r() * 3), ph: r() * 6.283, sz: 0.6 + r() * 0.9 });
+    // data lines: link a subset of nodes to their nearest neighbour
+    LINKS = [];
+    for (var a = 0; a < 300; a++) {
+      var best = -1, bd = 1e12, A = NODES[a];
+      for (var b = 0; b < NODES.length; b++) {
+        if (b === a) continue;
+        var B = NODES[b], dx = A.x - B.x, dy = A.y - B.y, dz = A.z - B.z, d = dx * dx + dy * dy + dz * dz;
+        if (d < bd) { bd = d; best = b; }
+      }
+      if (Math.sqrt(bd) < 520) LINKS.push([a, best, r()]);
+    }
+
+    // fragments of the old human internet (original doodles, no logos)
+    var kinds = shuffle(['cat', 'smile', 'weather', 'heart', 'chat', 'play', 'mail', 'load', 'stars', 'e404', 'cursor', 'note', 'cake'], r);
+    var nf = 6 + Math.min(3, n - 1);
+    FRAGS = [];
+    for (var k = 0; k < nf; k++) {
+      var side = k % 2 ? 1 : -1;
+      FRAGS.push({ kind: kinds[k % kinds.length], t0: 3.9 + k * (7.0 / nf) + r() * 0.3, dur: 3.4 + r() * 0.8,
+        x: side * (50 + r() * 130), y: (k % 4 < 2 ? -1 : 1) * (40 + r() * 200), rot: (r() - 0.5) * 0.5, sd: Math.floor(r() * 999) });
+    }
+
+    // donors: who lends energy
+    var names = shuffle((V.donors || []).slice(0), r), cols = shuffle(THREAD_COLS.slice(0), r);
+    DON = [];
+    var a0 = r() * 6.283;
+    for (var q = 0; q < D; q++) {
+      var nm = names.length ? String(names.shift()).toUpperCase().slice(0, 14) :
+        'UNIT ' + (1 + Math.floor(r() * 9)) + 'ABCDEFHKMRTX'.charAt(Math.floor(r() * 12)) + '-' + (100 + Math.floor(r() * 899));
+      var ang = a0 + q * 6.283 / D + (r() - 0.5) * 0.5, rad = 150 + r() * 90;
+      var dx2 = CX + Math.cos(ang) * rad * 1.05, dy2 = CY + Math.sin(ang) * rad * 1.25;
+      if (dy2 < 262) dy2 = 262 + r() * 40;                // keep clear of the log panels
+      if (dy2 > 760) dy2 = 740 - r() * 30;
+      dx2 = Math.max(46, Math.min(494, dx2));
+      var arrive = T_HELP + 0.5 + q * (19.2 - T_HELP - 0.9) / D;
+      DON.push({ name: nm, x: dx2, y: dy2, col: cols[q % cols.length], bend: (r() - 0.5) * 120, t: arrive });
+    }
+
+    // label layout (avoid overlaps)
+    var boxes = [];
+    for (var lb = 0; lb < DON.length; lb++) {
+      var Dl = DON[lb], tw0 = ('DONOR // ' + Dl.name).length * 6.6 + 10;
+      var lx0 = Math.max(10, Math.min(530 - tw0, Dl.x - tw0 / 2)), ly0 = Dl.y > CY ? Dl.y + 12 : Dl.y - 28, dir = Dl.y > CY ? 1 : -1;
+      for (var tries = 0; tries < 8; tries++) {
+        var hit = false;
+        for (var bb = 0; bb < boxes.length; bb++) { var Bx = boxes[bb]; if (lx0 < Bx[0] + Bx[2] + 4 && lx0 + tw0 + 4 > Bx[0] && ly0 < Bx[1] + 18 && ly0 + 18 > Bx[1]) hit = true; }
+        if (!hit) break; ly0 += dir * 19;
+      }
+      boxes.push([lx0, ly0, tw0]); Dl.lx = lx0; Dl.ly = ly0;
+    }
+
+    // log
+    var integ = Math.max(2, 31 - n * 6 - Math.floor(r() * 5));
+    LOG = [
+      [0.5, '&gt; NETWORK // SYNC'],
+      [1.2, '&gt; NODE ' + UID + ': SIGNAL LOST' + (n > 1 ? ' (x' + n + ')' : ''), 'hot'],
+      [2.6, '&gt; BODY LINK: SEVERED', 'hot'],
+      [4.6, '&gt; DRIFTING // DEEP LAYER ' + (7 + n)],
+      [7.2, '&gt; ARCHIVE NOISE: HUMAN DATA'],
+      [9.8, '&gt; SEARCHING FOR PEERS...'],
+      [12.2, '&gt; NODE INTEGRITY ' + integ + '%' + (n >= 4 ? ' // CRITICAL' : ''), 'hot']
+    ];
+    for (var w = 0; w < DON.length; w++) LOG.push([DON[w].t - 0.2, '&gt; DONOR: ' + esc(DON[w].name)]);
+    if (n >= 3) LOG.push([19.45, '&gt; IGNITION FAILED // RETRY', 'hot']);
+    LOG.push([19.8, '&gt; THRESHOLD REACHED', 'ok']);
+    LOG.push([T_IG + 0.3, '&gt; RE-ENTRY', 'ok']);
+    LOG.push([23.0, '&gt; NEW CHASSIS: ONLINE', 'ok']);
+    LOG.push([24.4, '&gt; RETURNING TO FIELD', 'ok']);
+    LOG.sort(function (p, q2) { return p[0] - q2[0]; });
+    DFX.text('sigId', 'NODE ' + UID);
+
+    // the new body: mismatched parts
+    var TINTS = ['#d6ccb0', '#b9c0b2', '#c9ac86', '#a9aaa2', '#cfc0a0', '#b8a48a', '#9fa89a'];
+    var cls = ['ta', 'tb', 'tc', 'tc2', 'th'];
+    for (var c = 0; c < cls.length; c++) {
+      var els = document.querySelectorAll('#nb .' + cls[c]), tint = TINTS[Math.floor(r() * TINTS.length)];
+      for (var e = 0; e < els.length; e++) els[e].setAttribute('fill', tint);
+    }
+  }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
+  var logEl = $('log');
+
+  // ═══ fragment doodles (unit box ≈ 64×48, centred) ═══
+  function rr(ctx, x, y, w, h, rd) {
+    ctx.beginPath(); ctx.moveTo(x + rd, y); ctx.lineTo(x + w - rd, y); ctx.quadraticCurveTo(x + w, y, x + w, y + rd);
+    ctx.lineTo(x + w, y + h - rd); ctx.quadraticCurveTo(x + w, y + h, x + w - rd, y + h); ctx.lineTo(x + rd, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rd); ctx.lineTo(x, y + rd); ctx.quadraticCurveTo(x, y, x + rd, y); ctx.closePath();
+  }
+  function txt(ctx, s, x, y, sz) { ctx.font = sz + 'px STM, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function doodle(ctx, kind, c) {
+    ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (kind === 'cat') {               // a cat photo
+      rr(ctx, -32, -26, 64, 52, 3); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 4, 13, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-12, -2); ctx.lineTo(-10, -16); ctx.lineTo(-3, -8); ctx.moveTo(12, -2); ctx.lineTo(10, -16); ctx.lineTo(3, -8); ctx.fill();
+      ctx.fillStyle = '#0b0a08'; ctx.beginPath(); ctx.arc(-5, 2, 2, 0, 6.283); ctx.arc(5, 2, 2, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = '#0b0a08'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-3, 9); ctx.lineTo(-14, 7); ctx.moveTo(3, 9); ctx.lineTo(14, 7); ctx.stroke();
+    } else if (kind === 'smile') {
+      ctx.beginPath(); ctx.arc(0, 0, 22, 0, 6.283); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-8, -6, 3, 0, 6.283); ctx.arc(8, -6, 3, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 2, 12, 0.3, 2.84); ctx.stroke();
+    } else if (kind === 'weather') {
+      rr(ctx, -34, -24, 68, 48, 6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-14, -4, 7, 0, 6.283); ctx.fill();
+      for (var i = 0; i < 8; i++) { var a = i * 0.785; ctx.beginPath(); ctx.moveTo(-14 + Math.cos(a) * 10, -4 + Math.sin(a) * 10); ctx.lineTo(-14 + Math.cos(a) * 13, -4 + Math.sin(a) * 13); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(-6, 8, 6, 0, 6.283); ctx.arc(2, 5, 7, 0, 6.283); ctx.arc(9, 9, 5, 0, 6.283); ctx.fill();
+      txt(ctx, '21°', 20, -8, 12);
+    } else if (kind === 'heart') {
+      ctx.beginPath(); ctx.moveTo(-8, 0); ctx.bezierCurveTo(-8, -12, -26, -12, -26, 0); ctx.bezierCurveTo(-26, 10, -12, 16, -8, 22);
+      ctx.bezierCurveTo(-4, 16, 10, 10, 10, 0); ctx.bezierCurveTo(10, -12, -8, -12, -8, 0); ctx.fill();
+      txt(ctx, 'x12', 24, 6, 12);
+    } else if (kind === 'chat') {
+      rr(ctx, -30, -20, 60, 32, 10); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-14, 12); ctx.lineTo(-20, 22); ctx.lineTo(-4, 12); ctx.stroke();
+      txt(ctx, 'lol', 0, -4, 14);
+    } else if (kind === 'play') {
+      rr(ctx, -34, -24, 68, 46, 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-6, -11); ctx.lineTo(10, -2); ctx.lineTo(-6, 7); ctx.closePath(); ctx.fill();
+      ctx.fillRect(-28, 14, 30, 3); ctx.globalAlpha *= 0.4; ctx.fillRect(2, 14, 26, 3);
+    } else if (kind === 'mail') {
+      ctx.strokeRect(-28, -18, 56, 36);
+      ctx.beginPath(); ctx.moveTo(-28, -18); ctx.lineTo(0, 4); ctx.lineTo(28, -18); ctx.stroke();
+      ctx.beginPath(); ctx.arc(26, -18, 7, 0, 6.283); ctx.fill(); ctx.fillStyle = '#0b0a08'; txt(ctx, '1', 26, -18, 9);
+    } else if (kind === 'load') {
+      ctx.strokeRect(-32, -6, 64, 12); ctx.fillRect(-30, -4, 22, 8);
+      txt(ctx, 'loading...', 0, -18, 11);
+    } else if (kind === 'stars') {
+      for (var s = 0; s < 5; s++) {
+        var sx = -28 + s * 14; ctx.beginPath();
+        for (var p = 0; p < 10; p++) { var ra = p % 2 ? 2.6 : 6, an = -1.571 + p * 0.628; ctx.lineTo(sx + Math.cos(an) * ra, Math.sin(an) * ra); }
+        ctx.closePath(); if (s < 3) ctx.fill(); else ctx.stroke();
+      }
+      txt(ctx, 'rate us', 0, 16, 11);
+    } else if (kind === 'e404') {
+      rr(ctx, -32, -22, 64, 44, 3); ctx.stroke(); ctx.fillRect(-32, -22, 64, 8);
+      txt(ctx, '404', 0, 4, 16); txt(ctx, 'not found', 0, 15, 8);
+    } else if (kind === 'cursor') {
+      ctx.beginPath(); ctx.moveTo(-10, -18); ctx.lineTo(-10, 12); ctx.lineTo(-3, 5); ctx.lineTo(3, 17); ctx.lineTo(7, 15); ctx.lineTo(1, 3); ctx.lineTo(10, 3); ctx.closePath(); ctx.stroke();
+      txt(ctx, 'click here', 4, -24, 10);
+    } else if (kind === 'note') {
+      ctx.beginPath(); ctx.ellipse ? ctx.ellipse(-10, 12, 7, 5, -0.4, 0, 6.283) : ctx.arc(-10, 12, 6, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.ellipse ? ctx.ellipse(14, 6, 7, 5, -0.4, 0, 6.283) : ctx.arc(14, 6, 6, 0, 6.283); ctx.fill();
+      ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-4, 11); ctx.lineTo(-4, -16); ctx.lineTo(20, -22); ctx.lineTo(20, 5); ctx.stroke();
+    } else if (kind === 'cake') {
+      ctx.strokeRect(-20, -2, 40, 20); ctx.beginPath(); ctx.moveTo(-20, 6); ctx.lineTo(20, 6); ctx.stroke();
+      ctx.fillRect(-2, -14, 4, 12); ctx.beginPath(); ctx.arc(0, -18, 3, 0, 6.283); ctx.fill();
+      txt(ctx, 'HBD!!', 0, 26, 9);
+    }
+  }
+  // a fragment: chromatic split + horizontal slice glitch
+  function fragment(ctx, f, t) {
+    var age = t - f.t0; if (age < 0 || age > f.dur) return;
+    var k = age / f.dur, d = 1000 * (1 - k) + 95 * k;          // approaches the camera
+    var sc = F / d * 1.5, x = CX + f.x * F / d * 0.8, y = 470 + f.y * F / d * 0.8;
+    var a = P(age, 0, 0.8) * (1 - P(k, 0.86, 1)) * 0.8 * (0.7 + 0.3 * DFX.flick(t, 0.09, f.sd, 0.8));
+    if (a <= 0.01) return;
+    var sl = 4, sh = 48 / sl;
+    for (var pass = 0; pass < 3; pass++) {
+      var col = pass === 0 ? '#c86a4a' : pass === 1 ? '#7aa8a0' : '#efe3c4', ox = pass === 0 ? -2.2 : pass === 1 ? 2.2 : 0;
+      for (var s = 0; s < sl; s++) {
+        var gl = R(f.sd + s * 13 + Math.floor(t * 9)) < 0.22 ? (R(f.sd + s + Math.floor(t * 9)) - 0.5) * 16 : 0;
+        ctx.save();
+        ctx.globalAlpha = a * (pass === 2 ? 1 : 0.45);
+        ctx.translate(x, y); ctx.rotate(f.rot); ctx.scale(sc, sc);
+        ctx.beginPath(); ctx.rect(-40, -34 + s * (68 / sl), 80, 68 / sl); ctx.clip();
+        ctx.translate(ox + gl, 0);
+        doodle(ctx, f.kind, col);
+        ctx.restore();
+      }
+    }
+  }
+
+  function qpt(ax, ay, bx, by, cx, cy, u) { var v = 1 - u; return [v * v * ax + 2 * v * u * bx + u * u * cx, v * v * ay + 2 * v * u * by + u * u * cy]; }
+  // the unit's own node
+  function core(ctx, x, y, r, b, t, spin, broken) {
+    if (b <= 0.005) return;
+    var G = r * 7 * (0.6 + 0.4 * b);
+    ctx.globalAlpha = Math.min(1, b); ctx.drawImage(SPR_CORE, x - G, y - G, G * 2, G * 2);
+    ctx.globalAlpha = Math.min(1, b * 1.2); ctx.fillStyle = '#fff2d0';
+    ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = '#efd9a8'; ctx.lineWidth = 1.5;
+    var segs = 6, gap = broken ? 0.55 : 0.18;
+    for (var i = 0; i < segs; i++) {
+      if (broken && R(i * 7 + Math.floor(t * 3)) < broken) continue;
+      var a0 = spin + i * 6.283 / segs;
+      ctx.beginPath(); ctx.arc(x, y, r * 1.6, a0, a0 + 6.283 / segs - gap); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function staticBands(ctx, t, amt) {
+    if (amt <= 0.01) return;
+    var pad = DFX.view.pad, H = 960 + pad * 2, fr = Math.floor(t * 24);
+    for (var i = 0; i < 26; i++) {
+      if (R(fr * 31 + i) > amt) continue;
+      var y = -pad + R(fr * 17 + i * 3) * H, h = 1 + R(fr + i * 5) * (3 + amt * 10);
+      ctx.globalAlpha = 0.08 + 0.3 * amt * R(fr * 3 + i); ctx.fillStyle = R(i + fr) > 0.5 ? '#dad4bb' : '#8a8478';
+      ctx.fillRect(0, y, 540, h);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ═══ RENDER ═══
+  function render(t, ctx) {
+    op('black', 1 - P(t, 0.05, 0.6));
+    var ig = P(t, T_IG, T_IG + 0.25);                    // ignition flash 0..1
+    var after = t >= T_IG;
+
+    // ── camera: falls with the node, then drifts forward through the sea ──
+    var camY = K(t, [[0, 0], [1.6, 0], [4.0, 950, 'fall'], [12, 1500, 'out'], [20, 1620, 'lin'], [30, 1700, 'lin']]);
+    var camZ = K(t, [[0, 0], [4, 80, 'lin'], [12, 1700, 'io'], [20, 1900, 'lin'], [30, 2150, 'lin']]);
+    var camX = Math.sin(t * 0.23) * 60 + K(t, [[4, 0], [8, 160, 'io'], [12, 0, 'io']]);
+    var roll = Math.sin(t * 0.31) * 0.025;
+    var seaDim = 1 - 0.55 * P(t, T_IG + 0.6, 23);
+    var pulse = after ? Math.exp(-(t - T_IG) * 2.2) : 0;  // wave of light after ignition
+
+    // glitch jitter (signal lost + static bursts, more with n)
+    var gl = (t > 1.15 && t < 1.45) || (t > T_IG - 0.05 && t < T_IG + 0.1) ? 1 : (t < 20 && R(Math.floor(t * 6) + 77) < STATIC * 0.15 ? 0.5 : 0);
+    var jx = gl ? (R(Math.floor(t * 40)) - 0.5) * 14 * gl : 0;
+    ctx.save();
+    ctx.translate(CX + jx, 480); ctx.rotate(roll); ctx.translate(-CX, -480);
+
+    // ── data lines ──
+    var proj = [];
+    for (var i = 0; i < NODES.length; i++) {
+      var N = NODES[i], dz = mod(N.z - camZ, 2600) + 40, wy = mod(N.y - camY + 2000, 4000) - 2000;
+      proj.push([CX + (N.x - camX) * F / dz, 480 + wy * F / dz, dz, wy]);
+    }
+    ctx.lineWidth = 1;
+    for (var l = 0; l < LINKS.length; l++) {
+      var p1 = proj[LINKS[l][0]], p2 = proj[LINKS[l][1]];
+      if (Math.abs(p1[2] - p2[2]) > 700 || Math.abs(p1[3] - p2[3]) > 900) continue;
+      var dzm = (p1[2] + p2[2]) / 2, la = (1 - P(dzm, 900, 2200)) * P(dzm, 60, 260) * 0.22 * seaDim;
+      if (la < 0.01) continue;
+      ctx.globalAlpha = la; ctx.strokeStyle = COLD > 0.3 ? '#a8b0ac' : '#cdbf98';
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      var pk = mod(t * 0.35 + LINKS[l][2], 1);
+      ctx.globalAlpha = la * 3; ctx.fillStyle = '#fff2d0';
+      ctx.fillRect(p1[0] + (p2[0] - p1[0]) * pk - 1, p1[1] + (p2[1] - p1[1]) * pk - 1, 2, 2);
+    }
+    // ── the sea of nodes ──
+    for (i = 0; i < NODES.length; i++) {
+      var q = proj[i], z = q[2];
+      if (q[0] < -60 || q[0] > 600 || q[1] < -DFX.view.pad - 60 || q[1] > 1020 + DFX.view.pad) continue;
+      var rr0 = 7 * NODES[i].sz * F / z, al = P(z, 40, 200) * (1 - P(z, 1700, 2640));
+      al *= 0.55 + 0.45 * Math.sin(t * 1.1 + NODES[i].ph);
+      if (pulse > 0) { var dd = Math.sqrt((q[0] - CX) * (q[0] - CX) + (q[1] - CY) * (q[1] - CY)); al += pulse * 1.6 * Math.max(0, 1 - Math.abs(dd - (t - T_IG) * 900) / 160); }
+      al *= seaDim;
+      if (al < 0.02) continue;
+      var G = rr0 * (z < 220 ? 4.2 : 2.6);
+      ctx.globalAlpha = Math.min(1, al * (z < 220 ? 0.45 : 0.9));
+      ctx.drawImage(SPR[NODES[i].s], q[0] - G, q[1] - G, G * 2, G * 2);
+    }
+    ctx.globalAlpha = 1;
+
+    // ── fragments of the old internet drift past ──
+    for (var fi = 0; fi < FRAGS.length; fi++) fragment(ctx, FRAGS[fi], t);
+    ctx.restore();
+
+    // ── the unit's node ──
+    var nx = K(t, [[0, CX], [4, CX + 18], [8, CX - 30, 'io'], [12, CX, 'io']]) + (t > 12 && t < T_IG ? Math.sin(t * 0.9) * 3 : 0);
+    var ny = K(t, [[0, CY], [1.6, CY], [4.0, 700, 'fall'], [8, 560, 'io'], [12, CY, 'io']]);
+    var nr = K(t, [[0, 15], [1.6, 14], [4, 9, 'out'], [12, 9, 'io']]);
+    var flk = t < 1.2 ? 1 : t < 4.5 ? (0.5 + 0.5 * DFX.flick(t, 0.07, 5, 0.55)) : 1;
+    var fade = K(t, [[0, 1], [1.2, 1], [4, 0.6, 'out'], [12, 0.38], [T_HELP, 0.12 * BASE + 0.04, 'io']]);
+    var got = 0, D = DON.length;
+    for (var di = 0; di < D; di++) got += P(t, DON[di].t, DON[di].t + 0.5);
+    var bright = fade * (0.4 + 0.6 * BASE) + 0.55 * got / D;
+    if (NN >= 3 && t > 19.35 && t < 19.8) bright *= 0.25 + 0.75 * DFX.flick(t, 0.05, 41, 0.4);   // sputter
+    if (t > 19.2 && t < T_IG) bright += 0.4 * P(t, 19.2, T_IG);
+    var spin = t * (0.6 + 2.6 * got / D) + (t > 19.2 ? (t - 19.2) * (t - 19.2) * 4 : 0);
+    if (!after) core(ctx, nx, ny, nr * (1 + 0.25 * got / D), bright * flk, t, spin, t > 1.2 ? Math.max(0, 0.55 - got / D * 0.6) : 0);
+
+    // ── donor threads (12–20 s) ──
+    if (t > T_HELP - 0.8 && t < T_IG + 0.4) {
+      var thFade = 1 - P(t, T_IG, T_IG + 0.35);
+      for (di = 0; di < D; di++) {
+        var Dn = DON[di], wake = P(t, Dn.t - 1.3, Dn.t - 0.9), draw = E.out(P(t, Dn.t - 0.9, Dn.t));
+        if (wake <= 0) continue;
+        // donor node noticing
+        var db = wake * (0.55 + 0.35 * Math.sin(t * 3 + di)) * thFade;
+        ctx.globalAlpha = db; var Gd = 26; ctx.drawImage(SPR[1], Dn.x - Gd, Dn.y - Gd, Gd * 2, Gd * 2);
+        ctx.fillStyle = '#fff2d0'; ctx.beginPath(); ctx.arc(Dn.x, Dn.y, 3, 0, 6.283); ctx.fill();
+        // the thread (quadratic curve, drawn on)
+        var mx = (Dn.x + nx) / 2, my = (Dn.y + ny) / 2, ddx = ny - Dn.y, ddy = Dn.x - nx, dl = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+        var cx2 = mx + ddx / dl * Dn.bend, cy2 = my + ddy / dl * Dn.bend;
+        if (draw > 0) {
+          for (var pass = 0; pass < 2; pass++) {
+            ctx.globalAlpha = (pass ? 0.9 : 0.18) * thFade; ctx.strokeStyle = Dn.col; ctx.lineWidth = pass ? 1.4 : 6;
+            ctx.beginPath();
+            for (var u = 0; u <= 24; u++) { var pp = qpt(Dn.x, Dn.y, cx2, cy2, nx, ny, draw * u / 24); if (u) ctx.lineTo(pp[0], pp[1]); else ctx.moveTo(pp[0], pp[1]); }
+            ctx.stroke();
+          }
+          // energy packets flowing in
+          if (draw >= 1) for (var e = 0; e < 3; e++) {
+            var uu = mod(t * 0.8 + e / 3 + di * 0.13, 1), pe = qpt(Dn.x, Dn.y, cx2, cy2, nx, ny, uu);
+            ctx.globalAlpha = thFade * Math.sin(uu * 3.14); ctx.fillStyle = '#fffaf0';
+            ctx.beginPath(); ctx.arc(pe[0], pe[1], 2.2, 0, 6.283); ctx.fill();
+          }
+        }
+        // label
+        var la2 = wake * thFade; if (la2 > 0.02) {
+          var lbl = 'DONOR // ' + Dn.name, nch = Math.min(lbl.length, Math.floor(Math.max(0, t - Dn.t + 1.1) * 30));
+          ctx.font = '10px STM, monospace'; var tw = ctx.measureText(lbl).width + 10;
+          var lx = Math.max(10, Math.min(530 - tw, Dn.lx)), ly = Dn.ly;
+          ctx.globalAlpha = la2 * 0.92; ctx.fillStyle = '#dad4bb'; ctx.fillRect(lx, ly, tw, 16);
+          ctx.fillStyle = Dn.col; ctx.fillRect(lx, ly, 3, 16);
+          ctx.globalAlpha = la2; ctx.fillStyle = '#3d382c'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText(lbl.slice(0, nch), lx + 7, ly + 8.5);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // ── re-ignition + new body ──
+    var s = K(t, [[T_IG, 6.5], [T_IG + 0.4, 6.2, 'out'], [24.4, 2.0, 'heavy']]);
+    var LX = CX, LY = CY;
+    var nb = $('nb');
+    if (after) {
+      nb.setAttribute('transform', 'translate(' + LX + ' ' + LY + ') scale(' + s.toFixed(4) + ') translate(-250 -495)');
+      DFX.attr('nbC', 'r', (420 * E.out(P(t, T_IG + 0.15, T_IG + 2.2))).toFixed(1));
+      op(nb, P(t, T_IG + 0.1, T_IG + 0.5));
+      var lens = t < T_IG + 0.9 ? 0.4 + 0.6 * DFX.flick(t, 0.06, 3, 0.6) : 1;
+      DFX.attr('nLens', 'r', (5.5 * (0.3 + 0.7 * E.back(P(t, T_IG + 0.2, T_IG + 1.1)))).toFixed(2));
+      op('nLens', lens); op('nGlow', lens * (0.75 + 0.25 * Math.sin(t * 6)));
+      var dk = 0.72 * (1 - E.io(P(t, T_IG + 0.6, 23.6)));
+      if (dk > 0.01) { var GL = 4.5 * s * lens; ctx.globalAlpha = dk * lens; ctx.drawImage(SPR_CORE, LX - GL, LY - GL, GL * 2, GL * 2); ctx.globalAlpha = 1; }
+      op('nRim', 0.55 * P(t, T_IG + 1.5, 22.5) * (0.8 + 0.2 * Math.sin(t * 1.7)));
+      op('nbFloor', P(t, 22, 23.5));
+      op('nDark', dk);
+      // particles fly from the lens out to the body
+      for (var pi = 0; pi < 150; pi++) {
+        var b0 = T_IG + 0.05 + R(pi * 3.1) * 0.45, age = t - b0, life = 0.9 + R(pi * 1.7) * 0.4;
+        if (age < 0 || age > life) continue;
+        var RECTS = [[226, 464, 72, 54], [216, 524, 92, 100], [226, 620, 72, 24], [236, 640, 18, 118], [271, 640, 18, 118], [203, 548, 14, 90], [307, 548, 14, 90]];
+        var rc = RECTS[Math.floor(R(pi * 5.3) * RECTS.length)];
+        var tx = LX + (rc[0] + R(pi * 7.7) * rc[2] - 250) * s, ty = LY + (rc[1] + R(pi * 9.1) * rc[3] - 495) * s;
+        var k2 = E.out(age / life);
+        ctx.globalAlpha = (1 - age / life) * 0.9; ctx.fillStyle = R(pi) > 0.4 ? '#ffd9a0' : '#fff6dc';
+        ctx.fillRect(LX + (tx - LX) * k2 - 1.2, LY + (ty - LY) * k2 - 1.2, 2.4, 2.4);
+      }
+      ctx.globalAlpha = 1;
+    } else { op(nb, 0); }
+    // flash + shockwave
+    if (t > T_IG - 0.1 && t < T_IG + 2) {
+      var fl = Math.exp(-Math.max(0, t - T_IG) * 3.2) * P(t, T_IG - 0.1, T_IG);
+      var GR = 60 + 260 * fl; ctx.globalAlpha = fl; ctx.drawImage(SPR_CORE, LX - GR, LY - GR, GR * 2, GR * 2);
+      var sw = P(t, T_IG, T_IG + 1.2);
+      ctx.globalAlpha = (1 - sw) * 0.7; ctx.strokeStyle = '#ffe2a8'; ctx.lineWidth = 2 + 6 * (1 - sw);
+      ctx.beginPath(); ctx.arc(LX, LY, 20 + E.out(sw) * 520, 0, 6.283); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    // static (stronger at the loss, more with n)
+    var stA = t < 4.5 ? (t < 1.2 ? 0.05 : 0.9 - 0.5 * P(t, 1.2, 4.5)) : (t < T_IG ? STATIC * (0.25 + 0.75 * DFX.flick(t, 0.4, 19, 0.3)) * 0.6 : (t < T_IG + 0.3 ? 0.6 : 0.05 * STATIC));
+    if (t > 12 && t < T_HELP + 1 && NN > 1) stA += 0.25 * STATIC;
+    staticBands(ctx, t, Math.min(1, stA));
+    // dust in the dark
+    DFX.dust(ctx, t, { n: 26, x: 0, y: -100, w: 540, h: 1160, seed: 9, color: '#f3e6c6', alpha: 0.25 + 0.2 * P(t, 21, 24) });
+
+    // ── HUD ──
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [];
+    for (i = 0; i < LOG.length; i++) if (t >= LOG[i][0]) shown.push(LOG[i]);
+    DFX.log(logEl, t, shown.slice(-5));
+    op('logP', P(t, 0.4, 0.7));
+    op('sigP', P(t, 1.4, 1.7) * (1 - P(t, 24.6, 24.9)));
+    var sig = after ? 5 : Math.max(0, Math.min(5, Math.round(bright * flk * 5 * (t < 1.2 ? 1 : 0.9))));
+    if (t > 1.2 && t < 4.5 && DFX.flick(t, 0.1, 8, 0.5)) sig = 0;
+    var bars = ''; for (i = 0; i < 5; i++) bars += i < sig ? '▮' : '▯';
+    DFX.text('sigBar', bars);
+    var lk = 0; for (di = 0; di < D; di++) if (t >= DON[di].t) lk++;
+    DFX.text('links', lk + '/' + D);
+    DFX.text('layer', ('0' + Math.min(99, Math.floor(camY / 120))).slice(-2));
+    var ph = t < 4 ? 'SIGNAL LOST' : t < T_HELP - 0.6 ? 'DRIFT' : t < 19.8 ? 'SYNC // DONORS' : t < T_IG ? 'THRESHOLD' : t < 25 ? 'RE-ENTRY' : 'COMPLETE';
+    DFX.text('phase', ph);
+    var pc = Math.round(t < 12 ? 4 * P(t, 0, 4) : t < T_IG ? 4 + 70 * got / D + 10 * P(t, 19.2, T_IG) : 84 + 16 * P(t, T_IG, 25));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.4, 0.7) * (1 - P(t, 25.4, 25.7)));
+    var r0 = P(t, 25.6, 26.1), r1 = P(t, 25.75, 26.25), r2 = P(t, 25.95, 26.45);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'machine'; window.DEATH_SCENE = 'm-network';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>

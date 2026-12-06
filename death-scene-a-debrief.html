@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>INCIDENT REPORT — ANDROID</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+.hdr{left:18px;right:18px;top:48px;}
+.hdr .l1{font-size:12px;letter-spacing:4px;color:#dad4bb;opacity:.75;height:16px;}
+.hdr .l2{font-family:'Raj',sans-serif;font-weight:700;font-size:27px;letter-spacing:3px;color:#f3ecda;line-height:1.1;height:32px;white-space:nowrap;}
+.hdr .l2 em{font-style:normal;}
+.hdr .cls{position:absolute;right:0;top:2px;font-size:10px;letter-spacing:2px;border:1px solid #dad4bb;padding:3px 7px 2px;color:#dad4bb;}
+.hdr .cls.hot{border-color:#d4503a;color:#d4503a;}
+#bootP .bd{min-height:118px;font-size:13px;}
+#dataP .k{font-size:10px;letter-spacing:3px;opacity:.7;}
+#dataP .cause{font-family:'Raj',sans-serif;font-weight:700;font-size:21px;letter-spacing:1px;color:#a5410e;line-height:1.1;height:48px;margin:1px 0 4px;}
+#dataP .cause.pend{color:#7a735e;font-family:'STM',monospace;font-weight:400;font-size:14px;letter-spacing:2px;}
+.kv{display:flex;justify-content:space-between;font-size:12px;line-height:1.72;border-top:1px dashed rgba(61,56,44,.35);}
+.kv span{opacity:.75;} .kv b{font-weight:400;}
+#asmP .bd{position:relative;height:118px;padding:8px 12px;}
+.heb{font-family:'Heb',sans-serif;font-size:17px;direction:rtl;text-align:right;line-height:1.62;color:#2a261e;letter-spacing:0;height:28px;white-space:nowrap;}
+.heb.hot{color:#a5410e;font-weight:700;}
+.stamp{position:absolute;left:16px;bottom:10px;border:3px solid #b3261e;color:#b3261e;font-family:'Raj',sans-serif;font-weight:700;font-size:30px;letter-spacing:7px;padding:3px 8px 0 14px;line-height:1.1;transform-origin:50% 50%;opacity:0;background:rgba(218,212,187,.35);}
+.stamp small{display:block;font-family:'STM',monospace;font-weight:400;font-size:9px;letter-spacing:2px;padding-bottom:3px;}
+.stamp2{left:22px;top:6px;bottom:auto;font-size:16px;letter-spacing:3px;border-width:2px;padding:2px 7px 1px;}
+#redP{left:36px;width:468px;top:300px;color:#dad4bb;}
+#redP .rt{background:rgba(218,212,187,.95);color:#3d382c;font-family:'Raj',sans-serif;font-weight:700;font-size:29px;letter-spacing:4px;text-align:center;padding:10px 0 7px;box-shadow:3px 3px 0 rgba(0,0,0,.35);}
+#redP .rs{font-size:12px;letter-spacing:3px;text-align:center;margin:12px 0 14px;}
+#redP .segs{display:flex;gap:3px;height:22px;border:1px solid rgba(218,212,187,.6);padding:3px;}
+#redP .segs i{flex:1;background:#dad4bb;opacity:.1;}
+#redP .row{font-size:12px;margin-top:8px;}
+#redP .rl{font-size:12px;line-height:1.8;margin-top:10px;min-height:66px;}
+#redP .rl .ok{color:#9fc79a;}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- original unit emblem -->
+  <symbol id="emb" viewBox="-50 -50 100 100">
+    <path d="M-14 -36 A38 38 0 1 0 14 -36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="-46" x2="0" y2="-22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -12 L14 6 L0 24 L-14 6 Z" fill="currentColor"/>
+    <path d="M-22 -2 L-34 10 L-22 22 M22 -2 L34 10 L22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <pattern id="hatchD" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" fill="#3d382c" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="6" stroke="#3d382c" stroke-width="1.4" stroke-opacity=".45"/>
+  </pattern>
+  <pattern id="hatchR" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    <rect width="5" height="5" fill="#b3261e" fill-opacity=".35"/><line x1="0" y1="0" x2="0" y2="5" stroke="#b3261e" stroke-width="2"/>
+  </pattern>
+  <clipPath id="mapClip"><rect id="mapClipR" x="0" y="0" width="504" height="0"/></clipPath>
+  <pattern id="bgGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+    <path d="M30 0 L0 0 L0 30" fill="none" stroke="#dad4bb" stroke-width=".6" stroke-opacity=".07"/>
+  </pattern>
+</defs>
+
+<!-- background (extends for tall phones) -->
+<rect x="0" y="-900" width="540" height="2760" fill="#100f0c"/>
+<rect x="0" y="-900" width="540" height="2760" fill="url(#bgGrid)"/>
+<use id="embBig" href="#emb" x="195" y="170" width="150" height="150" style="color:#dad4bb" opacity="0"/>
+
+<!-- ══ TACTICAL MAP ══ -->
+<g id="mapP" opacity="0">
+  <rect x="18" y="110" width="504" height="18" fill="#4a4535"/>
+  <text x="26" y="123" font-family="STM" font-size="10" fill="#dad4bb" letter-spacing="3" id="mapTitle">TACTICAL REPLAY</text>
+  <text x="514" y="123" font-family="STM" font-size="10" fill="#dad4bb" letter-spacing="2" text-anchor="end" id="mapRec">● REC</text>
+  <rect x="21" y="131" width="504" height="324" fill="#000" opacity=".35"/>
+  <g transform="translate(18 128)">
+    <g clip-path="url(#mapClip)">
+      <g id="terrain"></g>
+      <use href="#emb" x="142" y="52" width="220" height="220" style="color:#3d382c" opacity=".08"/>
+      <polyline id="trail" points="" fill="none" stroke="#3d382c" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <g id="wps"></g>
+      <g id="allies"></g>
+      <g id="enemies"></g>
+      <circle id="heat" cx="0" cy="0" r="10" fill="#b3261e" opacity="0"/>
+      <g id="unit">
+        <circle r="13" fill="none" stroke="#2f7f78" stroke-width="1.6"/>
+        <path id="unitC" d="M0 -9 L7 7 L0 3 L-7 7 Z" fill="#2b2720"/>
+        <text x="15" y="-9" font-family="STM" font-size="9" fill="#2b2720" letter-spacing="1">7E-04</text>
+      </g>
+      <g id="tag" opacity="0"><rect id="tagR" x="0" y="0" width="80" height="14" fill="#3d382c"/><text id="tagT" x="4" y="10.5" font-family="STM" font-size="9" fill="#dad4bb" letter-spacing="1"></text></g>
+      <rect id="redTint" x="0" y="0" width="504" height="324" fill="#b3261e" opacity="0"/>
+      <g id="xMark" stroke="#b3261e" stroke-width="4.5" stroke-linecap="round">
+        <line id="x1" x1="-13" y1="-13" x2="13" y2="13"/><line id="x2" x1="13" y1="-13" x2="-13" y2="13"/>
+      </g>
+      <g id="lost" opacity="0"><rect id="lostR" x="0" y="0" width="112" height="22" fill="#b3261e"/><text id="lostT" x="56" y="15.5" font-family="STM" font-size="12" fill="#f3ecda" letter-spacing="2" text-anchor="middle">SIGNAL LOST</text></g>
+      <rect id="wipe" x="0" y="0" width="504" height="2" fill="#f3ecda" opacity="0"/>
+    </g>
+    <rect x="0" y="0" width="504" height="324" fill="none" stroke="#dad4bb" stroke-width="1.5" opacity=".7"/>
+  </g>
+</g>
+
+<!-- ══ TIMELINE SCRUBBER ══ -->
+<g id="scrub" opacity="0" font-family="STM" fill="#dad4bb">
+  <text x="18" y="470" font-size="10" letter-spacing="2" id="scL">REPLAY ▶ x1</text>
+  <text x="522" y="470" font-size="10" letter-spacing="2" text-anchor="end" id="scT">T-00:00.0</text>
+  <line x1="18" y1="482" x2="522" y2="482" stroke="#dad4bb" stroke-width="1.5" opacity=".5"/>
+  <g id="scTicks" stroke="#dad4bb" stroke-width="1" opacity=".5"></g>
+  <rect id="scFill" x="18" y="480" width="0" height="4" fill="#dad4bb"/>
+  <g id="scEv"></g>
+  <g id="scHead"><line x1="0" y1="474" x2="0" y2="490" stroke="#f3ecda" stroke-width="2"/><path d="M-5 470 L5 470 L0 476 Z" fill="#f3ecda"/></g>
+  <text x="18" y="500" font-size="9" letter-spacing="1" opacity=".55" id="scA">-00:00</text>
+  <text x="522" y="500" font-size="9" letter-spacing="1" opacity=".55" text-anchor="end">00:00</text>
+</g>
+
+<!-- ══ DAMAGE DIAGRAM ══ -->
+<g id="dmgP" opacity="0">
+  <rect x="313" y="507" width="209" height="183" fill="#000" opacity=".35"/>
+  <rect x="310" y="504" width="212" height="183" fill="#dad4bb" opacity=".93"/>
+  <rect x="310" y="504" width="212" height="17" fill="#4a4535"/>
+  <text x="318" y="516" font-family="STM" font-size="10" fill="#dad4bb" letter-spacing="3">DAMAGE MAP</text>
+  <text x="514" y="516" font-family="STM" font-size="10" fill="#dad4bb" text-anchor="end">◆</text>
+  <g id="sil" stroke="#3d382c" stroke-width="1.5">
+    <rect id="z3" x="334" y="568" width="12" height="50" rx="5" transform="rotate(8 340 568)"/>
+    <rect id="z4" x="398" y="568" width="12" height="50" rx="5" transform="rotate(-8 404 568)"/>
+    <rect id="z5" x="355" y="622" width="14" height="56" rx="5"/>
+    <rect id="z6" x="375" y="622" width="14" height="56" rx="5"/>
+    <path id="z1" d="M349 564 L395 564 L390 618 L354 618 Z"/>
+    <rect x="367" y="557" width="10" height="7" fill="#3d382c"/>
+    <rect id="z0" x="358" y="529" width="28" height="29" rx="10"/>
+    <rect x="361" y="539" width="22" height="5" rx="2" fill="#2f7f78" stroke="none"/>
+    <circle id="z2" cx="372" cy="585" r="7"/>
+  </g>
+  <g id="zFlash" fill="none" stroke="#f3ecda" stroke-width="3" opacity="0"><circle id="zFlashC" cx="372" cy="585" r="10"/></g>
+  <g id="zList" font-family="STM" font-size="10" fill="#3d382c" letter-spacing="1"></g>
+</g>
+
+<!-- ══ DEATH RECORD STRIP ══ -->
+<g id="recP" opacity="0" font-family="STM">
+  <text x="18" y="712" font-size="10" fill="#dad4bb" letter-spacing="3">DEATH RECORD</text>
+  <text x="18" y="726" font-size="9" fill="#dad4bb" opacity=".6" letter-spacing="2">UNIT 7E-04</text>
+  <g id="marks"></g>
+  <text id="recN" x="522" y="712" font-size="10" fill="#d4503a" letter-spacing="2" text-anchor="end"></text>
+  <text id="donT" x="150" y="740" font-size="9" fill="#dad4bb" opacity=".55" letter-spacing="1"></text>
+</g>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top" id="topP"><span><b></b> OPERATOR TERMINAL // BUNKER 2</span><span id="clock">T+00:00</span></div>
+  <div class="topline hud" id="topL"></div>
+  <div class="hud hdr anch" id="hdrP" style="top:48px;opacity:0;">
+    <div class="l1" id="hdr1"></div>
+    <div class="l2"><span id="hdr2"></span><em id="hdrN"></em></div>
+    <div class="cls" id="cls">ROUTINE</div>
+  </div>
+  <div class="panel hud anch" id="bootP" style="left:40px;top:360px;width:460px;opacity:0;">
+    <div class="hd"><span>OPERATOR TERMINAL</span><span>◆</span></div>
+    <div class="bd" id="bootLog"></div>
+  </div>
+  <div class="panel hud anch" id="dataP" style="left:18px;top:504px;width:282px;opacity:0;">
+    <div class="hd"><span>INCIDENT DATA</span><span>◆</span></div>
+    <div class="bd">
+      <div class="k">CAUSE OF DEATH</div>
+      <div class="cause pend" id="cause">ANALYZING</div>
+      <div class="kv"><span>TIME</span><b id="dTime"></b></div>
+      <div class="kv"><span>LOCATION</span><b id="dLoc"></b></div>
+      <div class="kv"><span>GRID</span><b id="dGrid"></b></div>
+      <div class="kv"><span>HOSTILES</span><b id="dHost"></b></div>
+    </div>
+  </div>
+  <div class="panel hud anch" id="asmP" style="left:18px;top:750px;width:504px;opacity:0;">
+    <div class="hd"><span>OPERATOR ASSESSMENT</span><span id="asmR">REF 7E-04/1</span></div>
+    <div class="bd">
+      <div class="heb" id="h0"></div><div class="heb" id="h1"></div><div class="heb" id="h2"></div>
+      <div class="stamp" id="stamp">FILED<small id="stampD">BUNKER 2 · ARCHIVE</small></div>
+      <div class="stamp stamp2" id="stamp2">FLAGGED</div>
+    </div>
+  </div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">LINKING</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ov" id="dimO" style="background:#0b0a08;opacity:0;"></div>
+  <div class="hud anch" id="redP" style="opacity:0;">
+    <div class="rt" id="redT">REDEPLOYMENT AUTHORIZED</div>
+    <div class="rs" id="redS">UNIT 7E-04 // BODY #2 // BAY 03</div>
+    <div class="segs" id="segs"></div>
+    <div class="row"><span id="redL">TRANSFERRING BLACK BOX</span><span id="redPc">0%</span></div>
+    <div class="rl" id="redLog"></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:560px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">גוף חדש פעיל · חזור/י לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E;
+  var DUR = 30, T0 = 5.0, TD = 13.6;          // replay window: T0 → moment of death
+  var MW = 504, MH = 324, MX = 18, MY = 128;   // map area (design px)
+
+  var CAUSES = [
+    { op: 'וואי הם ממש הקיפו אותו שם...', id: 'OUTNUMBERED', mode: 'ring', en: 6, z: [1, 3, 5, 0], he: 'היחידה נכנסה לעימות מול כוח עדיף.' },
+    { op: 'וואי הבניין ממש קרס עליו...', id: 'STRUCTURAL FAILURE', mode: 'collapse', en: 2, z: [0, 1, 5, 6], he: 'המבנה קרס על היחידה. סריקה לא בוצעה.' },
+    { op: 'וואי הוא ממש נשאר שם לבד...', id: 'LOST CONTACT WITH SQUAD', mode: 'squad', en: 3, z: [1, 4, 2, 6], he: 'היחידה התנתקה מהחוליה. אין לחזור על כך.' },
+    { op: 'וואי הם ממש חיכו לו בשיחים...', id: 'AMBUSH FROM COVER', mode: 'cover', en: 3, z: [5, 1, 3, 0], he: 'מארב מתוך הצמחייה. הסריקה הייתה חלקית.' },
+    { op: 'וואי הם ממש הגיעו אליו מהצדדים...', id: 'FLANKED', mode: 'flank', en: 4, z: [3, 4, 1, 6], he: 'האגפים נותרו חשופים. האויב ניצל זאת.' },
+    { op: 'וואי הם ממש צלפו בו מרחוק...', id: 'LONG-RANGE FIRE', mode: 'far', en: 2, z: [0, 1, 2, 4], he: 'אש מטווח רחוק. היחידה נשארה בשטח פתוח.' },
+    { op: 'וואי הליבה שלו ממש התחממה שם...', id: 'CORE OVERHEAT', mode: 'heat', en: 3, z: [2, 1, 4, 3], he: 'הליבה חרגה מהמותר. העימות נמשך יותר מדי.' },
+    { op: 'וואי הוא ממש לא הצליח לברוח משם...', id: 'LEG ACTUATOR FAILURE', mode: 'slow', en: 3, z: [5, 6, 1, 3], he: 'פגיעה בניידות. היחידה לא נסוגה בזמן.' },
+    { op: 'וואי הקשר איתו ממש נקטע שם...', id: 'SIGNAL INTERFERENCE', mode: 'jam', en: 3, z: [0, 2, 1, 5], he: 'הקשר נקטע. היחידה פעלה ללא תמיכה.' },
+    { op: 'וואי הוא ממש נתקע שם יותר מדי זמן...', id: 'HELD POSITION TOO LONG', mode: 'hold', en: 4, z: [1, 3, 6, 0], he: 'היחידה נשארה בעמדה מעבר לזמן הנדרש.' }
+  ];
+  var LOCS = ['OLD STATION', 'OVERGROWN PLAZA', 'COLLAPSED OVERPASS', 'NORTH TREELINE', 'FLOODED ARCADE', 'WATER TOWER', 'TRAM DEPOT', 'CHAPEL RUINS', 'SUNKEN MARKET', 'RADIO MAST'];
+  var ZN = ['HEAD', 'TORSO', 'CORE', 'ARM-L', 'ARM-R', 'LEG-L', 'LEG-R'];
+  var LATE = ['אל תבזבז/י עוד גוף.', 'כל גוף נוסף נרשם. כל אחד.', 'הקופסה השחורה אינה אינסופית.'];
+  var HOURS = [19, 20, 21, 22, 23, 0, 1, 2, 16, 17];
+
+  var V = {}, C, PATH, LENS, LTOT, EN, HITS, ZD, AL, D, UK, HL, BOOT, REDLOG, TOTH, ENG, NN, SR;
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad2(v) { return (v < 10 ? '0' : '') + v; }
+  function f1(v) { return v.toFixed(1); }
+
+  // ═══ VARIANT ═══
+  function setVariant(Vin) {
+    V = Vin || {};
+    var n = Math.max(1, V.n || 1), r = srnd(Math.abs(V.seed || 7) % 233280 + 11), i, j, k, s;
+    for (i = 0; i < 5; i++) r();
+    NN = n;
+    C = CAUSES[Math.floor(r() * CAUSES.length)];
+    // death point + path (local map coords)
+    D = [90 + r() * 324, 76 + r() * 180];
+    var edge = Math.floor(r() * 4), S;
+    if (edge === 0) S = [12 + r() * 480, 10]; else if (edge === 1) S = [494, 12 + r() * 300];
+    else if (edge === 2) S = [12 + r() * 480, 314]; else S = [10, 12 + r() * 300];
+    PATH = [S];
+    for (k = 1; k <= 2; k++) {
+      var f = k / 3;
+      PATH.push([cl(S[0] + (D[0] - S[0]) * f + (r() - 0.5) * 140, 30, 474), cl(S[1] + (D[1] - S[1]) * f + (r() - 0.5) * 120, 24, 300)]);
+    }
+    PATH.push(D);
+    LENS = [0]; LTOT = 0;
+    for (i = 1; i < PATH.length; i++) { LTOT += Math.sqrt(Math.pow(PATH[i][0] - PATH[i - 1][0], 2) + Math.pow(PATH[i][1] - PATH[i - 1][1], 2)); LENS.push(LTOT); }
+    var hd = Math.atan2(D[1] - PATH[2][1], D[0] - PATH[2][0]);
+
+    // ── terrain ──
+    s = '<rect width="504" height="324" fill="#d8d1b4"/>';
+    for (i = 0; i < 40; i++) s += '<circle cx="' + f1(r() * 504) + '" cy="' + f1(r() * 324) + '" r="' + f1(8 + r() * 26) + '" fill="#3d382c" opacity="' + (0.025 + r() * 0.03).toFixed(3) + '"/>';
+    // river
+    if (r() < 0.55) {
+      var ry0 = 40 + r() * 240, ry1 = 40 + r() * 240;
+      var rv = 'M-10 ' + f1(ry0) + ' C160 ' + f1(ry0 + (r() - 0.5) * 200) + ' 340 ' + f1(ry1 + (r() - 0.5) * 200) + ' 514 ' + f1(ry1);
+      s += '<path d="' + rv + '" stroke="#a8ae9f" stroke-width="15" fill="none"/><path d="' + rv + '" stroke="#c4c6b4" stroke-width="5" fill="none" stroke-dasharray="14 10" opacity=".7"/>';
+    }
+    // road
+    var rd;
+    if (r() < 0.5) { var a0 = 30 + r() * 260, a1 = 30 + r() * 260; rd = 'M-10 ' + f1(a0) + ' Q' + f1(150 + r() * 200) + ' ' + f1(20 + r() * 280) + ' 514 ' + f1(a1); }
+    else { var b0 = 40 + r() * 420, b1 = 40 + r() * 420; rd = 'M' + f1(b0) + ' -10 Q' + f1(40 + r() * 420) + ' ' + f1(100 + r() * 120) + ' ' + f1(b1) + ' 334'; }
+    s += '<path d="' + rd + '" stroke="#c6bd9c" stroke-width="18" fill="none"/><path d="' + rd + '" stroke="#8f8566" stroke-width="1.2" stroke-dasharray="9 7" fill="none"/>';
+    // grid
+    for (i = 1; i < 8; i++) s += '<line x1="' + i * 63 + '" y1="0" x2="' + i * 63 + '" y2="324" stroke="#3d382c" stroke-opacity=".16"/>';
+    for (i = 1; i < 6; i++) s += '<line x1="0" y1="' + i * 54 + '" x2="504" y2="' + i * 54 + '" stroke="#3d382c" stroke-opacity=".16"/>';
+    for (i = 0; i < 8; i++) s += '<text x="' + (i * 63 + 31) + '" y="11" font-family="STM" font-size="9" fill="#3d382c" opacity=".5" text-anchor="middle">' + 'ABCDEFGH'.charAt(i) + '</text>';
+    for (i = 0; i < 6; i++) s += '<text x="4" y="' + (i * 54 + 31) + '" font-family="STM" font-size="9" fill="#3d382c" opacity=".5">' + (i + 1) + '</text>';
+    // ruins
+    var ruins = [], nr = 6 + Math.floor(r() * 3);
+    for (i = 0; i < nr; i++) ruins.push([30 + r() * 444, 24 + r() * 276, 28 + r() * 44, 22 + r() * 30, (r() - 0.5) * 30]);
+    if (C.mode === 'collapse') ruins.push([D[0], D[1], 60, 46, (r() - 0.5) * 16]);
+    for (i = 0; i < ruins.length; i++) {
+      var R = ruins[i], isC = C.mode === 'collapse' && i === ruins.length - 1;
+      s += '<g transform="translate(' + f1(R[0]) + ' ' + f1(R[1]) + ') rotate(' + f1(R[4]) + ')"' + (isC ? ' id="cRuin"' : '') + '><rect x="' + f1(-R[2] / 2) + '" y="' + f1(-R[3] / 2) + '" width="' + f1(R[2]) + '" height="' + f1(R[3]) + '" fill="url(#hatchD)" stroke="#3d382c" stroke-width="1.6" stroke-dasharray="' + Math.floor(20 + r() * 40) + ' 5 ' + Math.floor(8 + r() * 20) + ' 4"/>';
+      if (r() < 0.5) s += '<line x1="' + f1(-R[2] / 2) + '" y1="0" x2="' + f1(R[2] / 4) + '" y2="0" stroke="#3d382c" stroke-width="1.2" opacity=".7"/>';
+      s += '</g>';
+    }
+    // tree clusters
+    var CL = [], ncl = 3 + Math.floor(r() * 2), coverC = null;
+    for (i = 0; i < ncl; i++) CL.push([30 + r() * 444, 30 + r() * 264, 18 + r() * 22]);
+    if (C.mode === 'cover') { var ca = hd + (r() < 0.5 ? 1 : -1) * (0.9 + r() * 0.6); coverC = [cl(D[0] + Math.cos(ca) * 52, 26, 478), cl(D[1] + Math.sin(ca) * 52, 26, 298), 28]; CL.push(coverC); }
+    for (i = 0; i < CL.length; i++) {
+      var c0 = CL[i];
+      s += '<circle cx="' + f1(c0[0]) + '" cy="' + f1(c0[1]) + '" r="' + f1(c0[2] + 6) + '" fill="#4d5a3a" opacity=".12"/>';
+      var nt = 6 + Math.floor(r() * 7);
+      for (j = 0; j < nt; j++) {
+        var ta = r() * 6.283, tdist = Math.sqrt(r()) * c0[2], tx = c0[0] + Math.cos(ta) * tdist, ty = c0[1] + Math.sin(ta) * tdist;
+        s += '<circle cx="' + f1(tx) + '" cy="' + f1(ty) + '" r="' + f1(4 + r() * 2.5) + '" fill="#d8d1b4" fill-opacity=".6" stroke="#4d5a3a" stroke-width="1.4"/><circle cx="' + f1(tx) + '" cy="' + f1(ty) + '" r="1.3" fill="#4d5a3a"/>';
+      }
+    }
+    // compass + scale
+    s += '<g transform="translate(482 292)" font-family="STM" font-size="9" fill="#3d382c"><path d="M0 -14 L5 2 L0 -2 L-5 2 Z" fill="#3d382c"/><text x="0" y="14" text-anchor="middle">N</text></g>';
+    s += '<g font-family="STM" font-size="8" fill="#3d382c"><line x1="16" y1="312" x2="79" y2="312" stroke="#3d382c" stroke-width="2"/><line x1="16" y1="308" x2="16" y2="316" stroke="#3d382c"/><line x1="79" y1="308" x2="79" y2="316" stroke="#3d382c"/><text x="84" y="315">50 m</text></g>';
+    $('terrain').innerHTML = s;
+    // waypoints
+    s = '';
+    for (i = 1; i < PATH.length - 1; i++) s += '<rect id="wp' + i + '" x="' + f1(PATH[i][0] - 3) + '" y="' + f1(PATH[i][1] - 3) + '" width="6" height="6" fill="none" stroke="#3d382c" stroke-width="1.2" transform="rotate(45 ' + f1(PATH[i][0]) + ' ' + f1(PATH[i][1]) + ')" opacity="0"/>';
+    $('wps').innerHTML = s;
+
+    // ── unit progress along the path ──
+    if (C.mode === 'hold') UK = [[T0, 0], [8.6, 1, 'io']];
+    else if (C.mode === 'slow') UK = [[T0, 0], [10.6, 0.82, 'io'], [TD, 1, 'out']];
+    else UK = [[T0, 0], [9.2, 0.56, 'io'], [TD, 1, 'out']];
+
+    // ── hostiles ──
+    var ne = C.en + (C.mode === 'far' ? 0 : Math.min(2, Math.floor((n - 1) / 2)));
+    EN = [];
+    var a0r = r() * 6.283;
+    for (i = 0; i < ne; i++) {
+      var e = {}, ang;
+      if (C.mode === 'flank') ang = hd + (i % 2 ? 1.57 : -1.57) + (r() - 0.5) * 0.5;
+      else ang = a0r + i / ne * 6.283 + (r() - 0.5) * 0.6;
+      var rad = 150 + r() * 80;
+      e.sx = cl(D[0] + Math.cos(ang) * rad, 14, 490); e.sy = cl(D[1] + Math.sin(ang) * rad, 14, 310);
+      var er = C.mode === 'collapse' ? 72 : 28 + r() * 8;
+      e.ex = cl(D[0] + Math.cos(ang) * er, 10, 494); e.ey = cl(D[1] + Math.sin(ang) * er, 10, 314);
+      e.a = 6.0 + i * (3.8 / ne) + r() * 0.4;
+      if (C.mode === 'cover') { e.sx = coverC[0] + (r() - 0.5) * 20; e.sy = coverC[1] + (r() - 0.5) * 20; var ca2 = Math.atan2(e.sy - D[1], e.sx - D[0]) + (i - 1) * 0.7; e.ex = D[0] + Math.cos(ca2) * 30; e.ey = D[1] + Math.sin(ca2) * 30; e.a = 10.3 + i * 0.3; }
+      if (C.mode === 'far' && i === 0) { var fa = hd + 3.14 + (r() - 0.5) * 1.2; e.sx = cl(D[0] + Math.cos(fa) * 230, 16, 488); e.sy = cl(D[1] + Math.sin(fa) * 230, 16, 308); e.ex = e.sx; e.ey = e.sy; e.a = 7.4; e.far = 1; }
+      e.lbl = 'M-' + pad2(Math.floor(10 + r() * 89));
+      EN.push(e);
+    }
+    s = '';
+    for (i = 0; i < EN.length; i++) s += '<g id="en' + i + '" opacity="0"><rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" fill="#2b2720"/><circle r="3.2" fill="#e0a040"/><text id="enl' + i + '" x="9" y="-8" font-family="STM" font-size="8" fill="#7a3a12">' + EN[i].lbl + '</text></g>';
+    $('enemies').innerHTML = s;
+
+    // ── allies (squad cause only) ──
+    AL = C.mode === 'squad' ? [{ off: 0.05, side: 1 }, { off: 0.09, side: -1 }] : [];
+    s = '';
+    for (i = 0; i < AL.length; i++) { AL[i].dir = hd + 3.14 + (i ? -0.9 : 0.9); s += '<g id="al' + i + '"><path d="M0 -8 L6 6 L0 3 L-6 6 Z" fill="none" stroke="#2f7f78" stroke-width="1.6"/><text id="all' + i + '" x="9" y="-6" font-family="STM" font-size="8" fill="#2f7f78">7E-' + pad2(5 + i * 3) + '</text></g>'; }
+    $('allies').innerHTML = s;
+
+    // ── hits + damage ──
+    var nH = Math.min(6, 1 + n);
+    HITS = [];
+    var hs = C.mode === 'cover' ? 11.0 : 10.3;
+    for (i = 0; i < nH; i++) HITS.push(i === nH - 1 ? TD - 0.08 : hs + (TD - 0.25 - hs) * (i / Math.max(1, nH - 1)) + (r() - 0.5) * 0.15);
+    var order = C.z.slice(0), rest = [];
+    for (i = 0; i < 7; i++) if (order.indexOf(i) < 0) rest.push(i);
+    for (i = rest.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); k = rest[i]; rest[i] = rest[j]; rest[j] = k; }
+    order = order.concat(rest);
+    ZD = [];
+    for (i = 0; i < 7; i++) ZD.push({ t: 99, v: 100 });
+    for (i = 0; i < nH; i++) ZD[order[i]] = { t: HITS[i], v: Math.max(0, Math.floor(48 - n * 5 - r() * 30)) };
+    s = '';
+    for (i = 0; i < 7; i++) s += '<text x="424" y="' + (542 + i * 20) + '">' + ZN[i] + '</text><text id="zv' + i + '" x="514" y="' + (542 + i * 20) + '" text-anchor="end">OK</text><line x1="424" y1="' + (547 + i * 20) + '" x2="514" y2="' + (547 + i * 20) + '" stroke="#3d382c" stroke-opacity=".2"/>';
+    $('zList').innerHTML = s;
+
+    // ── scrubber events ──
+    ENG = 18 + Math.floor(r() * 50);
+    s = '';
+    for (i = 0; i <= 20; i++) s += '<line x1="' + (18 + i * 25.2).toFixed(1) + '" y1="' + (i % 5 ? 479 : 476) + '" x2="' + (18 + i * 25.2).toFixed(1) + '" y2="482"/>';
+    $('scTicks').innerHTML = s;
+    s = '';
+    for (i = 0; i < EN.length; i++) s += '<rect id="sce' + i + '" x="' + (18 + 504 * P(EN[i].a, T0, TD) - 2).toFixed(1) + '" y="486" width="4" height="5" fill="#e0a040" opacity="0"/>';
+    for (i = 0; i < HITS.length; i++) s += '<rect id="sch' + i + '" x="' + (18 + 504 * P(HITS[i], T0, TD) - 1.5).toFixed(1) + '" y="485" width="3" height="9" fill="#d4503a" opacity="0"/>';
+    $('scEv').innerHTML = s;
+    DFX.text('scA', '-00:' + pad2(ENG));
+
+    // ── death record ──
+    s = '';
+    var cap = 28, shown = Math.min(n, cap), w = 8, gap = 5;
+    for (i = 0; i < shown; i++) s += '<rect id="mk' + i + '" x="' + (150 + i * (w + gap)) + '" y="700" width="' + w + '" height="16" fill="' + (i === shown - 1 ? '#d4503a' : '#7a2a1a') + '" opacity="0"/>';
+    $('marks').innerHTML = s;
+    DFX.text('recN', '×' + n);
+    var dn = (V.donors || []).slice(0, 4), dt = '';
+    if (dn.length) { dt = 'SECTOR LOSSES: ' + dn.join(' · '); if (dt.length > 52) dt = dt.slice(0, 51) + '…'; }
+    DFX.text('donT', dt.toUpperCase());
+
+    // ── text data ──
+    var hh = HOURS[Math.floor(r() * HOURS.length)];
+    V.time = pad2(hh) + ':' + pad2(Math.floor(r() * 60)) + ':' + pad2(Math.floor(r() * 60));
+    V.loc = LOCS[Math.floor(r() * LOCS.length)];
+    V.grid = 'ABCDEFGH'.charAt(Math.floor(D[0] / 63)) + '-' + (Math.floor(D[1] / 54) + 1);
+    TOTH = EN.length;
+    DFX.text('mapTitle', 'TACTICAL REPLAY // ' + V.grid);
+    DFX.text('hdr1', '');
+    var cls = $('cls');
+    cls.textContent = n >= 4 ? 'FLAGGED' : n >= 2 ? 'REVIEW' : 'ROUTINE';
+    cls.className = 'cls' + (n >= 4 ? ' hot' : '');
+    $('hdrN').style.color = n >= 3 ? '#d4503a' : '#f3ecda';
+    DFX.text('asmR', 'REF 7E-04/' + n);
+    $('stamp2').style.display = n >= 4 ? '' : 'none';
+
+    // ── operator lines (cold, gender-neutral) ──
+    var L = [C.op, 'לא הייתי מחליפה איתו מקום...', 'איזה מזל שאני רק אופרייטור.'];
+    HL = []; var ht = 16.4;
+    for (i = 0; i < 3; i++) { HL.push([ht, L[i], '']); ht += L[i].length / 26 + 0.45; }
+    $('r2').textContent = n >= 4 ? 'גוף חדש פעיל · היחידה במעקב' : 'גוף חדש פעיל · חזור/י לשדה הקרב';
+
+    BOOT = [
+      [0.35, '&gt; OPERATOR TERMINAL // BUNKER LINK'],
+      [1.0, '&gt; AUTHENTICATION ......... OK', 'ok'],
+      [1.65, '&gt; BLACK BOX 7E-04 ........ FOUND'],
+      [2.3, '&gt; INCIDENT: BODY #' + n + ' LOST', 'hot'],
+      [2.95, '&gt; LOADING REPLAY DATA...']
+    ];
+    var bay = pad2(1 + Math.floor(r() * 12));
+    DFX.text('redS', 'UNIT 7E-04 // BODY #' + (n + 1) + ' // BAY ' + bay);
+    REDLOG = [
+      [23.0, '&gt; BLACK BOX TRANSFER ....... <span class="ok">OK</span>'],
+      [23.7, '&gt; BODY #' + (n + 1) + ' INTEGRITY ...... <span class="ok">100%</span>'],
+      [24.4, '&gt; COMBAT SYSTEMS ........ <span class="ok">ONLINE</span>']
+    ];
+    // segments
+    if (!$('segs').firstChild) { s = ''; for (i = 0; i < 20; i++) s += '<i></i>'; $('segs').innerHTML = s; }
+    SR = r;
+  }
+  window.__setVariant = function (Vv) { setVariant(Vv); if (window.__player && window.__player.seek) window.__player.seek(0); };
+
+  function pathAt(u) {
+    var L = cl(u, 0, 1) * LTOT;
+    for (var i = 1; i < PATH.length; i++) {
+      if (L <= LENS[i] || i === PATH.length - 1) {
+        var a = PATH[i - 1], b = PATH[i], f = (L - LENS[i - 1]) / Math.max(0.001, LENS[i] - LENS[i - 1]);
+        f = cl(f, 0, 1);
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI, i];
+      }
+    }
+    return [D[0], D[1], 0, PATH.length - 1];
+  }
+  function enPos(e, t) {
+    var k = E.io(P(t, e.a, TD - 0.1));
+    if (e.far) k = 0;
+    var wob = (1 - k) * Math.sin(t * 2.3 + e.a * 3) * 4;
+    return [e.sx + (e.ex - e.sx) * k + wob, e.sy + (e.ey - e.sy) * k - wob * 0.6];
+  }
+  function scramble(s, f, t) {
+    var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#/0123456789', o = '';
+    for (var i = 0; i < s.length; i++) {
+      if (s.charAt(i) === ' ' || f * s.length > i) o += s.charAt(i);
+      else o += A.charAt(Math.floor(DFX.rnd(Math.floor(t * 30) * 13 + i) * A.length));
+    }
+    return o;
+  }
+  function typed(s, t0, t, cps) { if (t < t0) return ''; return s.slice(0, Math.floor((t - t0) * (cps || 40))); }
+
+  function noise(ctx, t, amt, x, y, w, h) {
+    if (amt <= 0) return;
+    var f = Math.floor(t * 24), i;
+    for (i = 0; i < 18; i++) {
+      var yy = y + DFX.rnd(f * 31 + i) * h, hh = 1 + DFX.rnd(f * 17 + i) * 5;
+      ctx.globalAlpha = amt * (0.1 + 0.3 * DFX.rnd(f * 7 + i));
+      ctx.fillStyle = DFX.rnd(f + i * 3) > 0.8 ? '#d4503a' : '#dad4bb';
+      ctx.fillRect(x, yy, w, hh);
+    }
+    for (i = 0; i < 160; i++) {
+      ctx.globalAlpha = amt * 0.6 * DFX.rnd(f * 13 + i);
+      ctx.fillStyle = '#2b2720';
+      ctx.fillRect(x + DFX.rnd(f * 5 + i * 2) * w, y + DFX.rnd(f * 3 + i * 7) * h, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var bootEl = $('bootLog'), redEl = $('redLog');
+
+  function render(t, ctx) {
+    var tm = Math.min(t, TD), i, e, p, n = NN;
+    var pd = DFX.view.pad;
+
+    // ── 1. boot ──
+    op('embBig', K(t, [[0.1, 0], [1.0, 0.5, 'out'], [3.3, 0.5], [4.0, 0, 'io']]));
+    op('bootP', P(t, 0.2, 0.35) * (1 - P(t, 3.6, 3.95)) * (t < 0.7 ? DFX.flick(t, 0.06, 2, 0.6) : 1));
+    $('bootP').style.transform = 'translateY(' + (-30 * E.io(P(t, 3.6, 3.95))).toFixed(1) + 'px)';
+    DFX.log(bootEl, t, BOOT);
+    op('hdrP', P(t, 2.7, 2.85));
+    DFX.text('hdr1', typed('INCIDENT REPORT', 2.8, t, 30));
+    DFX.text('hdr2', typed('UNIT 7E-04 // ', 3.1, t, 30));
+    DFX.text('hdrN', typed('BODY #' + n, 3.55, t, 30));
+    op('cls', P(t, 3.8, 3.9) * (t < 4.2 ? DFX.flick(t, 0.06, 8, 0.6) : 1));
+    if (t < 0.5) noise(ctx, t, 0.5 * (1 - P(t, 0.1, 0.5)), 0, -pd, 540, 960 + 2 * pd);
+
+    // ── 2. map reveal ──
+    var mr = E.out(P(t, 4.0, 4.7));
+    op('mapP', P(t, 3.95, 4.05));
+    DFX.attr('mapClipR', 'height', (MH * mr).toFixed(1));
+    DFX.attr('wipe', 'y', (MH * mr - 1).toFixed(1)); op('wipe', mr > 0 && mr < 1 ? 0.9 : 0);
+    op('mapRec', t < TD ? DFX.flick(t, 0.5, 1, 0.65) : 0);
+    if (t >= TD) DFX.text('mapRec', 'END'); else DFX.text('mapRec', '● REC');
+    op('mapRec', t >= TD ? 1 : DFX.flick(t, 0.5, 1, 0.7));
+
+    // ── 3. replay ──
+    var u = K(tm, UK), up = pathAt(u), ux = up[0], uy = up[1];
+    // trail
+    var pts = [];
+    if (t >= T0) { for (i = 0; i < up[3]; i++) pts.push(f1(PATH[i][0]) + ',' + f1(PATH[i][1])); pts.push(f1(ux) + ',' + f1(uy)); }
+    DFX.attr('trail', 'points', pts.join(' '));
+    for (i = 1; i < PATH.length - 1; i++) op('wp' + i, up[3] > i ? 0.8 : 0);
+    // shake on hit, jitter when jammed
+    var jit = 0, jx = 0, jy = 0, hitF = 0;
+    for (i = 0; i < HITS.length; i++) { var dh = t - HITS[i]; if (dh >= 0 && dh < 0.35 && t < TD + 0.1) hitF = Math.max(hitF, 1 - dh / 0.35); }
+    if (C.mode === 'jam' && t > 9 && t < TD) jit = 3 * DFX.flick(t, 0.07, 4, 0.4);
+    jx = (DFX.rnd(Math.floor(t * 30)) - 0.5) * (hitF * 5 + jit * 2); jy = (DFX.rnd(Math.floor(t * 30) + 7) - 0.5) * (hitF * 5 + jit * 2);
+    tr('unit', ux + jx, uy + jy);
+    $('unitC').setAttribute('transform', 'rotate(' + up[2].toFixed(1) + ')');
+    DFX.attr('unitC', 'fill', hitF > 0.5 ? '#b3261e' : t >= TD ? '#7a735e' : '#2b2720');
+    op('unit', t < T0 ? 0 : t < T0 + 0.3 ? DFX.flick(t, 0.05, 3, 0.6) : 1);
+    // heat halo
+    if (C.mode === 'heat') { DFX.attr('heat', 'cx', f1(ux)); DFX.attr('heat', 'cy', f1(uy)); DFX.attr('heat', 'r', f1(12 + 12 * P(tm, 8, TD) + 3 * Math.sin(t * 9))); op('heat', 0.35 * P(t, 8, TD) * (t < TD + 0.4 ? 1 : 0.4)); }
+    else op('heat', 0);
+    // allies
+    for (i = 0; i < AL.length; i++) {
+      var a = AL[i], ap = pathAt(Math.max(0, Math.min(u, K(tm, [[T0, 0], [8.2, 0.42, 'io']])) - a.off));
+      var hdg = ap[2] * Math.PI / 180, ox = Math.cos(hdg) * 14 * a.side, oy = Math.sin(hdg) * 14 * a.side;
+      var sp = E.io(P(tm, 8.2, 10.4)) * 90;
+      tr('al' + i, ap[0] + ox + Math.cos(a.dir) * sp, ap[1] + oy + Math.sin(a.dir) * sp);
+      op('al' + i, (t < T0 ? 0 : 1) * (1 - P(t, 10.0, 10.6)) * (t > 9.6 ? DFX.flick(t, 0.08, 6 + i, 0.6) : 1));
+    }
+    // enemies
+    var seen = 0, cdl = [];
+    for (i = 0; i < EN.length; i++) {
+      e = EN[i]; p = enPos(e, tm);
+      var vis = t < e.a ? 0 : t < e.a + 0.3 ? DFX.flick(t, 0.05, i * 5, 0.6) : 1;
+      if (t >= e.a) seen++;
+      tr('en' + i, p[0], p[1]); op('en' + i, vis);
+      var dd = Math.sqrt(Math.pow(p[0] - ux, 2) + Math.pow(p[1] - uy, 2));
+      op('enl' + i, dd > 60 || e.far ? 1 : 0);
+      if (vis && (dd < 120 || e.far) && t < TD + 0.05) cdl.push([p[0], p[1], e.far ? 0.5 : 1 - dd / 120]);
+      op('sce' + i, t >= e.a ? 1 : 0);
+    }
+    // tags
+    var tag = '', tagA = 0;
+    if (C.mode === 'squad' && t > 9.8 && t < 12.6) { tag = 'SQUAD LINK LOST'; tagA = DFX.flick(t, 0.25, 2, 0.75); }
+    if (C.mode === 'hold' && t > 9.0 && t < 13.2) { tag = 'HOLDING'; tagA = 1; }
+    if (C.mode === 'slow' && t > 10.8 && t < 13.2) { tag = 'MOBILITY -60%'; tagA = 1; }
+    if (C.mode === 'heat' && t > 10.5 && t < 13.2) { tag = 'CORE ' + Math.round(88 + 30 * P(t, 10.5, 13.2)) + '°C'; tagA = 1; }
+    if (C.mode === 'jam' && t > 9.2 && t < 13.2) { tag = 'NO SIGNAL'; tagA = DFX.flick(t, 0.12, 9, 0.6); }
+    if (C.mode === 'cover' && t > 10.3 && t < 11.6) { tag = 'CONTACT — CLOSE'; tagA = DFX.flick(t, 0.15, 3, 0.7); }
+    if (C.mode === 'far' && t > 7.4 && t < 9.4) { tag = 'UNSEEN SHOOTER'; tagA = DFX.flick(t, 0.2, 5, 0.7); }
+    if (C.mode === 'collapse' && t > 12.6 && t < 13.5) { tag = 'STRUCTURE UNSTABLE'; tagA = DFX.flick(t, 0.12, 2, 0.7); }
+    if (tag) {
+      DFX.text('tagT', tag);
+      var tw = tag.length * 6.4 + 8, tx = ux > 380 ? ux - tw - 14 : ux + 14, ty = uy < 40 ? uy + 14 : uy + 6;
+      tr('tag', tx, ty); DFX.attr('tagR', 'width', f1(tw));
+    }
+    op('tag', tagA);
+    // collapsing ruin
+    if (C.mode === 'collapse') {
+      var cr = $('cRuin');
+      if (cr) { var cA = P(t, 13.25, 13.45); cr.style.opacity = t > 13.25 ? (DFX.flick(t, 0.05, 3, 0.5) * 0.5 + 0.5) : 1; cr.firstChild.setAttribute('stroke', cA > 0 ? '#b3261e' : '#3d382c'); cr.firstChild.setAttribute('fill', cA > 0 ? 'url(#hatchR)' : 'url(#hatchD)'); }
+    }
+
+    // ── canvas fx over the map ──
+    ctx.save();
+    ctx.beginPath(); ctx.rect(MX, MY, MW, MH); ctx.clip();
+    ctx.translate(MX, MY);
+    // contact lines
+    ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2; ctx.strokeStyle = '#a5410e';
+    for (i = 0; i < cdl.length; i++) { ctx.globalAlpha = cl(cdl[i][2], 0, 1) * 0.8; ctx.beginPath(); ctx.moveTo(cdl[i][0], cdl[i][1]); ctx.lineTo(ux, uy); ctx.stroke(); }
+    ctx.setLineDash([]);
+    // contact pings
+    for (i = 0; i < EN.length; i++) {
+      e = EN[i]; var pk = P(t, e.a, e.a + 0.7);
+      if (pk > 0 && pk < 1) { p = enPos(e, tm); ctx.globalAlpha = 1 - pk; ctx.strokeStyle = '#a5410e'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p[0], p[1], 6 + 22 * E.out(pk), 0, 6.2832); ctx.stroke(); }
+    }
+    // hits: tracer + ring
+    for (i = 0; i < HITS.length; i++) {
+      var h = HITS[i], hk = t - h;
+      if (hk > -0.12 && hk < 0.06 && !(C.mode === 'collapse' && i === HITS.length - 1)) {
+        var best = null, bd = 1e9;
+        for (var q = 0; q < EN.length; q++) { if (t < EN[q].a) continue; var pq = enPos(EN[q], tm), dq = Math.pow(pq[0] - ux, 2) + Math.pow(pq[1] - uy, 2); if (EN[q].far) dq = -1; if (dq < bd) { bd = dq; best = pq; } }
+        if (best) { ctx.globalAlpha = 0.9; ctx.strokeStyle = '#b3261e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(best[0], best[1]); ctx.lineTo(ux, uy); ctx.stroke(); }
+      }
+      if (hk >= 0 && hk < 0.5) { ctx.globalAlpha = 1 - hk / 0.5; ctx.strokeStyle = '#b3261e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ux, uy, 8 + 26 * E.out(hk / 0.5), 0, 6.2832); ctx.stroke(); }
+    }
+    // collapse debris
+    if (C.mode === 'collapse' && t > 13.25 && t < 14.2) {
+      var dk = P(t, 13.25, 14.2);
+      ctx.strokeStyle = '#3d382c'; ctx.lineWidth = 2; ctx.globalAlpha = 1 - dk;
+      for (i = 0; i < 14; i++) { var da = DFX.rnd(i * 3.3) * 6.283, d0 = 10 + 50 * E.out(dk) * (0.5 + DFX.rnd(i)); ctx.beginPath(); ctx.moveTo(D[0] + Math.cos(da) * d0, D[1] + Math.sin(da) * d0); ctx.lineTo(D[0] + Math.cos(da) * (d0 + 6), D[1] + Math.sin(da) * (d0 + 6)); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+    // interference / signal lost static
+    if (C.mode === 'jam' && t > 9 && t < TD) noise(ctx, t, 0.25 * DFX.flick(t, 0.1, 2, 0.5), MX, MY, MW, MH);
+    noise(ctx, t, K(t, [[TD - 0.02, 0], [TD, 0.9, 'lin'], [TD + 0.45, 0, 'out']]), MX, MY, MW, MH);
+
+    // freeze
+    var fz = P(t, TD, TD + 0.05);
+    op('redTint', fz * (0.1 + 0.04 * Math.sin(t * 3)));
+    tr('xMark', D[0], D[1]);
+    DFX.draw('x1', E.out(P(t, TD + 0.15, TD + 0.35))); DFX.draw('x2', E.out(P(t, TD + 0.3, TD + 0.5)));
+    op('xMark', t >= TD + 0.15 ? 1 : 0);
+    var lx = D[0] > 252 ? D[0] - 134 : D[0] + 22, ly = D[1] < 60 ? D[1] + 14 : D[1] - 36;
+    tr('lost', lx, ly);
+    op('lost', t < TD + 0.4 ? 0 : t < TD + 0.8 ? DFX.flick(t, 0.06, 7, 0.6) : 1);
+
+    // ── scrubber ──
+    op('scrub', P(t, 4.4, 4.7));
+    var su = P(t, T0, TD), hx = 18 + 504 * su;
+    tr('scHead', hx, 0); DFX.attr('scFill', 'width', f1(504 * su));
+    var rem = ENG * (1 - su), rs = Math.floor(rem);
+    DFX.text('scT', t >= TD ? 'SIGNAL LOST' : 'T-00:' + pad2(rs) + '.' + Math.floor((rem - rs) * 10));
+    $('scT').setAttribute('fill', t >= TD ? '#d4503a' : '#dad4bb');
+    DFX.text('scL', t >= TD ? 'REPLAY ■ END' : t >= T0 ? 'REPLAY ▶ x' + Math.max(1, Math.round(ENG / 8.6)) : 'REPLAY ■');
+    for (i = 0; i < HITS.length; i++) op('sch' + i, t >= HITS[i] ? 1 : 0);
+
+    // ── data panel ──
+    op('dataP', P(t, 5.2, 5.35) * (t < 5.6 ? DFX.flick(t, 0.06, 11, 0.6) : 1));
+    DFX.text('dTime', typed(V.time, 5.7, t, 30));
+    DFX.text('dLoc', typed(V.loc, 6.1, t, 30));
+    DFX.text('dGrid', typed(V.grid, 6.6, t, 30));
+    DFX.text('dHost', t < 6.0 ? '' : seen + (C.mode === 'far' && seen ? ' (1 UNSEEN)' : ''));
+    var cz = $('cause');
+    if (t < 14.2) { DFX.text('cause', 'ANALYZING' + ['', '.', '..', '...'][Math.floor(t * 3) % 4]); if (cz.className !== 'cause pend') cz.className = 'cause pend'; }
+    else { DFX.text('cause', scramble(C.id, P(t, 14.25, 15.0), t)); if (cz.className !== 'cause') cz.className = 'cause'; }
+
+    // ── damage diagram ──
+    op('dmgP', P(t, 5.6, 5.75) * (t < 6.0 ? DFX.flick(t, 0.06, 13, 0.6) : 1));
+    var flashZ = -1, flashK = 0;
+    for (i = 0; i < 7; i++) {
+      var z = ZD[i], hit = t >= z.t, zk = t - z.t;
+      var el = $('z' + i);
+      var fl = hit && zk < 0.4 ? DFX.flick(t, 0.06, i, 0.5) : 0;
+      el.setAttribute('fill', hit ? (fl ? '#f3ecda' : 'url(#hatchR)') : 'rgba(61,56,44,.12)');
+      el.setAttribute('stroke', hit ? '#b3261e' : '#3d382c');
+      var zv = $('zv' + i), txt = hit ? (z.v === 0 ? 'LOST' : z.v + '%') : 'OK';
+      if (t >= TD + 0.1 && !hit) txt = 'NO DATA';
+      if (zv._t !== txt) { zv.textContent = txt; zv._t = txt; zv.setAttribute('fill', hit ? '#b3261e' : '#3d382c'); }
+      if (hit && zk < 0.5) { flashZ = i; flashK = zk / 0.5; }
+    }
+    if (flashZ >= 0) {
+      var ZC = [[372, 543], [372, 590], [372, 585], [338, 592], [406, 592], [362, 650], [382, 650]];
+      DFX.attr('zFlashC', 'cx', ZC[flashZ][0]); DFX.attr('zFlashC', 'cy', ZC[flashZ][1]); DFX.attr('zFlashC', 'r', f1(8 + 26 * E.out(flashK)));
+      op('zFlash', 1 - flashK);
+    } else op('zFlash', 0);
+
+    // ── death record ──
+    op('recP', P(t, 14.8, 15.0));
+    var shown = Math.min(n, 28), step = Math.min(0.09, 0.9 / shown);
+    for (i = 0; i < shown; i++) {
+      var mt = 15.0 + i * step;
+      op('mk' + i, t < mt ? 0 : (i === shown - 1 ? (t < mt + 0.5 ? DFX.flick(t, 0.07, i, 0.6) : 0.55 + 0.45 * DFX.flick(t, 0.5, 3, 0.7)) : 1));
+    }
+
+    // ── assessment ──
+    op('asmP', P(t, 16.0, 16.15) * (t < 16.3 ? DFX.flick(t, 0.05, 17, 0.6) : 1));
+    for (i = 0; i < 3; i++) {
+      var hl = HL[i], ht = t < hl[0] ? '' : hl[1].slice(0, Math.floor((t - hl[0]) * 26));
+      var he = $('h' + i);
+      var caret = t >= hl[0] && ht.length < hl[1].length ? '▌' : '';
+      DFX.text('h' + i, ht + caret);
+      var hc = 'heb' + (hl[2] ? ' ' + hl[2] : '');
+      if (he.className !== hc) he.className = hc;
+    }
+    var sk = P(t, 21.0, 21.16);
+    op('stamp', sk); $('stamp').style.transform = 'rotate(-9deg) scale(' + (1 + 1.2 * (1 - E.out(sk))).toFixed(3) + ')';
+    var sk2 = P(t, 21.4, 21.56);
+    op('stamp2', sk2); $('stamp2').style.transform = 'rotate(5deg) scale(' + (1 + 1.2 * (1 - E.out(sk2))).toFixed(3) + ')';
+    var stampShake = (t > 21.0 && t < 21.25) ? (DFX.rnd(Math.floor(t * 40)) - 0.5) * 6 : 0;
+    $('asmP').style.transform = stampShake ? 'translate(' + stampShake.toFixed(1) + 'px,0)' : '';
+
+    // ── bottom status ──
+    var phs = t < 4.0 ? 'LINKING' : t < TD ? 'REPLAY' : t < 16.0 ? 'ANALYSIS' : t < 21.0 ? 'ASSESSMENT' : 'FILED';
+    DFX.text('phase', phs);
+    var pc = Math.round(100 * P(t, 0.4, 21.2));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.4, 0.7) * (1 - P(t, 21.8, 22.1)));
+
+    // ── redeploy ──
+    op('dimO', K(t, [[21.9, 0], [22.4, 0.8, 'out']]));
+    op('redP', P(t, 22.15, 22.3) * (t < 22.5 ? DFX.flick(t, 0.05, 21, 0.6) : 1));
+    $('redP').style.transform = 'translateY(' + (-12 * E.io(P(t, 25.0, 25.5))).toFixed(1) + 'px)';
+    op('redT', t < 22.3 ? 0 : t < 22.7 ? DFX.flick(t, 0.07, 22, 0.6) : 1);
+    var bf = E.io(P(t, 22.6, 24.8)), segs = $('segs').childNodes, lit = Math.floor(bf * 20 + 0.0001);
+    for (i = 0; i < segs.length; i++) { var so = i < lit ? 1 : (i === lit && bf < 1 ? 0.4 : 0.1); if (segs[i]._o !== so) { segs[i].style.opacity = so; segs[i]._o = so; } }
+    DFX.text('redPc', Math.round(bf * 100) + '%');
+    DFX.text('redL', bf < 1 ? 'TRANSFERRING BLACK BOX' : 'BODY ONLINE');
+    var rl = [];
+    for (i = 0; i < REDLOG.length; i++) if (t >= REDLOG[i][0]) rl.push(REDLOG[i]);
+    var rh = '';
+    for (i = 0; i < rl.length; i++) rh += '<div>' + rl[i][1] + '</div>';
+    if (redEl._h !== rh) { redEl.innerHTML = rh; redEl._h = rh; }
+
+    // ── ready ──
+    var r0 = P(t, 25.2, 25.7), r1 = P(t, 25.35, 25.85), r2 = P(t, 25.55, 26.05);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+
+    // ── glitch hits ──
+    var g = (t > 3.9 && t < 4.02) || (t > TD && t < TD + 0.18) || (t > 22.0 && t < 22.1);
+    $('world').style.transform = g ? 'translate(' + ((DFX.rnd(Math.floor(t * 40)) - 0.5) * 14).toFixed(1) + 'px,0)' : '';
+
+    // clock
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + pad2(sec) + ':' + pad2(cs));
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'android'; window.DEATH_SCENE = 'a-debrief';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>
