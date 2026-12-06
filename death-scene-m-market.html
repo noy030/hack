@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>UNIT RECOVERY — JUNK MARKET</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+#say{position:absolute;right:18px;top:128px;max-width:300px;opacity:0;}
+#say .bd{padding:5px 10px;line-height:1.5;font-size:14px;white-space:nowrap;direction:rtl;font-family:'Heb',sans-serif;letter-spacing:0;}
+#say:after{content:'';position:absolute;right:62px;bottom:-9px;border:9px solid transparent;border-bottom:0;border-top-color:rgba(218,212,187,.93);}
+#rcpt .bd{line-height:1.6;white-space:pre;direction:rtl;text-align:right;font-family:'Heb','STM',monospace;letter-spacing:.5px;}
+#rcpt .hd{direction:rtl;font-family:'Heb',sans-serif;}
+#phase{font-family:'Heb',sans-serif;letter-spacing:1px;}
+#rcpt .tot{border-top:1px dashed #6a6152;margin-top:3px;}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyG" gradientUnits="userSpaceOnUse" x1="0" y1="-900" x2="0" y2="640">
+    <stop offset="0" stop-color="#08080a"/><stop offset=".55" stop-color="#121014"/><stop offset=".86" stop-color="#1e1915"/><stop offset="1" stop-color="#2d241b"/>
+  </linearGradient>
+  <linearGradient id="ctrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b241c"/><stop offset="1" stop-color="#15120e"/></linearGradient>
+  <linearGradient id="groundG" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="0" y2="700"><stop offset="0" stop-color="#241d16"/><stop offset="1" stop-color="#17130f"/></linearGradient>
+  <radialGradient id="amber"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".35" stop-color="#e0a040" stop-opacity=".35"/><stop offset="1" stop-color="#e0a040" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset=".4" stop-color="#e09a40" stop-opacity=".18"/><stop offset="1" stop-color="#e09a40" stop-opacity="0"/></radialGradient>
+  <radialGradient id="snapG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bg0"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bg1"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bg2"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bg3"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+
+  <!-- background customers (feet at 0,0) -->
+  <symbol id="wkT0" overflow="visible">
+    <rect x="-14" y="-62" width="9" height="62" rx="3" fill="#2a241d"/><rect x="5" y="-62" width="9" height="62" rx="3" fill="#2a241d"/>
+    <rect x="-24" y="-130" width="48" height="72" rx="9" fill="#332d25"/>
+    <rect x="-6" y="-142" width="12" height="14" fill="#2a241d"/>
+    <rect x="-22" y="-182" width="44" height="42" rx="8" fill="#3a332a"/>
+    <circle cx="-8" cy="-162" r="6" fill="#0f0d0a"/><circle cx="-8" cy="-162" r="3" fill="#e0a040"/>
+    <rect x="-34" y="-124" width="9" height="56" rx="4" fill="#2a241d"/><rect x="25" y="-124" width="9" height="56" rx="4" fill="#2a241d"/>
+  </symbol>
+  <symbol id="wkT1" overflow="visible">
+    <circle cx="-22" cy="-12" r="12" fill="#1d1915"/><circle cx="22" cy="-12" r="12" fill="#1d1915"/>
+    <rect x="-40" y="-86" width="80" height="66" rx="12" fill="#30291f"/>
+    <rect x="-28" y="-70" width="40" height="18" rx="3" fill="#251f19"/>
+    <rect x="-16" y="-118" width="34" height="32" rx="7" fill="#3a332a"/>
+    <circle cx="2" cy="-103" r="5" fill="#0f0d0a"/><circle cx="2" cy="-103" r="2.6" fill="#e0a040"/>
+    <path d="M40 -76 q30 -8 36 22 q-6 22 -30 18 Z" fill="#4a3d2c"/>
+  </symbol>
+  <symbol id="wkT2" overflow="visible">
+    <rect x="-9" y="-40" width="7" height="40" rx="3" fill="#2a241d"/><rect x="3" y="-40" width="7" height="40" rx="3" fill="#2a241d"/>
+    <rect x="-18" y="-92" width="36" height="54" rx="8" fill="#352e25"/>
+    <rect x="-17" y="-124" width="34" height="32" rx="7" fill="#3f372d"/>
+    <circle cx="5" cy="-108" r="5" fill="#0f0d0a"/><circle cx="5" cy="-108" r="2.6" fill="#e0a040"/>
+    <line x1="22" y1="-80" x2="22" y2="-168" stroke="#2a241d" stroke-width="3"/>
+    <path d="M-20 -160 Q22 -200 64 -160 Q22 -172 -20 -160 Z" fill="#4a3a2a"/>
+    <rect x="18" y="-88" width="8" height="34" rx="3" fill="#2a241d"/>
+  </symbol>
+</defs>
+
+<!-- ═══════ SKY + FAR MARKET ═══════ -->
+<rect x="0" y="-900" width="540" height="1540" fill="url(#skyG)"/>
+<g id="stars"></g>
+<path d="M0 560 L0 470 L30 466 L40 420 L56 420 L60 380 L88 380 L92 430 L130 436 L150 470 L200 486 L240 470 L268 488 L320 476 L352 440 L366 446 L372 400 L398 400 L402 452 L430 470 L470 456 L500 476 L540 462 L540 560 Z" fill="#100e0c"/>
+<g fill="#16130f"><rect x="62" y="392" width="3" height="40"/><rect x="376" y="410" width="3" height="40"/></g>
+<path d="M0 600 L0 540 Q60 500 120 530 Q170 556 220 526 Q280 494 340 528 Q400 560 460 520 Q500 500 540 518 L540 600 Z" fill="#151210"/>
+<!-- far stalls -->
+<g id="far">
+  <g opacity=".9">
+    <rect x="20" y="548" width="110" height="60" fill="#1b1713"/>
+    <path d="M12 552 L138 552 L130 530 L20 530 Z" fill="#5a3f26"/>
+    <rect x="20" y="552" width="110" height="18" fill="url(#warm)"/>
+    <rect x="240" y="556" width="96" height="52" fill="#1b1713"/>
+    <path d="M232 560 L344 560 L336 540 L240 540 Z" fill="#4a3a28"/>
+    <rect x="240" y="560" width="96" height="16" fill="url(#warm)"/>
+    <rect x="410" y="550" width="120" height="58" fill="#1b1713"/>
+    <path d="M402 554 L538 554 L530 532 L410 532 Z" fill="#5a4026"/>
+  </g>
+  <ellipse id="farGlow1" cx="75" cy="566" rx="80" ry="26" fill="url(#warm)"/>
+  <ellipse id="farGlow2" cx="288" cy="572" rx="70" ry="22" fill="url(#warm)"/>
+  <ellipse id="farGlow3" cx="470" cy="568" rx="80" ry="24" fill="url(#warm)"/>
+</g>
+<rect x="0" y="600" width="540" height="100" fill="url(#groundG)"/>
+<g id="farLights"></g>
+<g id="crowd"></g>
+<!-- poles + strung lights -->
+<rect x="18" y="150" width="7" height="540" fill="#1d1915"/>
+<g id="lights"></g>
+
+<!-- ═══════ THE MERCHANT (behind the counter) ═══════ -->
+<g id="merch">
+  <rect x="404" y="350" width="150" height="350" rx="16" fill="#3a342b"/>
+  <rect x="404" y="350" width="150" height="26" rx="12" fill="#2e2923"/>
+  <path d="M420 430 L540 430 L540 700 L414 700 Z" fill="#4d3d2b"/>
+  <rect x="432" y="480" width="50" height="36" rx="3" fill="#433526"/>
+  <line x1="420" y1="430" x2="540" y2="430" stroke="#5e4b35" stroke-width="3"/>
+  <g fill="#5a5244"><circle cx="414" cy="364" r="3"/><circle cx="540" cy="364" r="3"/></g>
+  <g fill="#2a251f"><rect x="410" y="398" width="16" height="16" rx="4"/><rect x="410" y="462" width="16" height="16" rx="4"/><rect x="410" y="532" width="16" height="16" rx="4"/></g>
+  <g id="mHead">
+    <rect x="446" y="292" width="40" height="62" fill="#2a251f"/>
+    <rect x="404" y="206" width="124" height="94" rx="13" fill="#4a4335"/>
+    <rect x="404" y="206" width="124" height="20" rx="10" fill="#3c362c"/>
+    <!-- the monocle-lens -->
+    <circle cx="446" cy="256" r="26" fill="#1d1a15"/>
+    <circle cx="446" cy="256" r="19" fill="#0f0d0a"/>
+    <circle id="mGlow" cx="446" cy="256" r="54" fill="url(#amber)" opacity=".7"/>
+    <circle id="mIris" cx="446" cy="256" r="11" fill="#e0a040"/>
+    <circle cx="446" cy="256" r="4" fill="#fff2c8" opacity=".9"/>
+    <circle id="mRing" cx="446" cy="256" r="31" fill="none" stroke="#b08a4a" stroke-width="4"/>
+    <circle cx="438" cy="247" r="3" fill="#fff6dc" opacity=".55"/>
+    <g stroke="#2e2923" stroke-width="3"><line x1="488" y1="248" x2="516" y2="248"/><line x1="488" y1="258" x2="516" y2="258"/><line x1="488" y1="268" x2="508" y2="268"/></g>
+    <rect x="482" y="282" width="34" height="8" rx="2" fill="#2e2923"/>
+    <g id="hat0"><rect x="420" y="196" width="92" height="12" rx="3" fill="#1d1a15"/><rect x="434" y="140" width="64" height="58" rx="4" fill="#1d1a15"/><rect x="434" y="180" width="64" height="8" fill="#6a4a2a"/></g>
+    <g id="hat1"><path d="M418 206 Q426 160 466 158 Q506 160 512 206 Z" fill="#2b241c"/><rect x="398" y="200" width="134" height="10" rx="5" fill="#231d17"/></g>
+    <g id="hat2"><rect x="414" y="190" width="104" height="18" rx="8" fill="#1d1a15"/><path d="M414 204 L380 212 L414 210 Z" fill="#1d1a15"/></g>
+  </g>
+  <path id="chain" d="M432 284 Q426 320 418 352" stroke="#b08a4a" stroke-width="2" fill="none" stroke-dasharray="3 2"/>
+</g>
+
+<!-- ═══════ SCRAP MAGNET (drops the unit) ═══════ -->
+<g id="mag">
+  <line x1="190" y1="-1200" x2="190" y2="-30" stroke="#4a4438" stroke-width="5" stroke-dasharray="7 4"/>
+  <path d="M176 -34 L204 -34 L214 -14 L166 -14 Z" fill="#3a342b"/>
+  <rect x="70" y="-16" width="240" height="34" rx="8" fill="#332d25"/>
+  <rect x="70" y="12" width="240" height="6" fill="#221d18"/>
+  <g stroke="#4a4438" stroke-width="3"><line x1="96" y1="-10" x2="96" y2="10"/><line x1="284" y1="-10" x2="284" y2="10"/></g>
+  <rect x="176" y="-8" width="28" height="12" rx="2" fill="#1a1713"/>
+  <rect id="magLed" x="180" y="-5" width="20" height="6" fill="#e0a040"/>
+</g>
+
+<!-- ═══════ PRICE BOARD (hangs from overhead) ═══════ -->
+<g id="board">
+  <line x1="238" y1="-1200" x2="238" y2="384" stroke="#4a4438" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <line x1="350" y1="-1200" x2="350" y2="384" stroke="#4a4438" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <rect x="214" y="382" width="160" height="58" rx="4" fill="#1d1a15"/>
+  <g id="bdCard">
+    <rect x="220" y="387" width="148" height="48" rx="2" fill="#dad4bb"/>
+    <line x1="220" y1="411" x2="368" y2="411" stroke="#b5ad92" stroke-width="1"/>
+    <text id="bd1" x="294" y="408" text-anchor="middle" font-family="Raj" font-weight="700" font-size="21" letter-spacing="0" fill="#3d382c" direction="rtl" style="font-family:Heb">פתוח</text>
+    <text id="bd2" x="294" y="428" text-anchor="middle" font-family="STM" font-size="11" letter-spacing="1" fill="#5a5244" direction="rtl" style="font-family:Heb">שוק לילה</text>
+  </g>
+  <g id="bStamp" opacity="0"><g transform="rotate(-6 294 411)">
+    <rect x="226" y="389" width="136" height="44" fill="none" stroke="#a5410e" stroke-width="2.5"/>
+    <rect x="230" y="393" width="128" height="36" fill="none" stroke="#a5410e" stroke-width="1"/>
+    <text x="294" y="415" text-anchor="middle" font-family="Raj" font-weight="700" font-size="24" letter-spacing="1" fill="#a5410e" style="font-family:Heb">נמכר</text>
+    <text x="294" y="426" text-anchor="middle" font-family="STM" font-size="8" letter-spacing="1" fill="#a5410e" direction="rtl" style="font-family:Heb">חזרה ל-NETWORK</text>
+  </g></g>
+</g>
+
+<!-- ═══════ SCALE + SCRAP ═══════ -->
+<g id="scale">
+  <rect x="258" y="644" width="8" height="10" fill="#4a4438"/>
+  <rect x="214" y="636" width="96" height="8" rx="2" fill="#6f6754"/>
+  <rect x="226" y="652" width="72" height="34" rx="4" fill="#3a342b"/>
+  <circle cx="262" cy="669" r="13" fill="#dad4bb"/>
+  <path d="M252 669 A10 10 0 0 1 272 669" stroke="#8f8670" stroke-width="1" fill="none"/>
+  <line id="needle" x1="262" y1="669" x2="262" y2="659" stroke="#a5410e" stroke-width="2"/>
+  <circle cx="262" cy="669" r="2" fill="#3d382c"/>
+</g>
+<g id="junk">
+  <g id="j0"><path d="M-14 0 L-12 -8 L10 -14 L16 -8 L6 -4 L4 0 Z" fill="#5a4a38"/><circle cx="10" cy="-11" r="3" fill="#2a241d"/></g>
+  <g id="j1"><circle cx="0" cy="-10" r="10" fill="#4a4438"/><circle cx="0" cy="-10" r="4" fill="#1d1a15"/><g stroke="#4a4438" stroke-width="4"><line x1="0" y1="-24" x2="0" y2="4"/><line x1="-14" y1="-10" x2="14" y2="-10"/></g></g>
+  <g id="j2"><path d="M-12 0 L-10 -18 L4 -20 L12 -6 L8 0 Z" fill="#6a5a44"/><path d="M-6 -16 l4 8 l-3 6" stroke="#2a241d" stroke-width="1.5" fill="none"/></g>
+  <g id="j3"><rect x="-16" y="-6" width="32" height="6" rx="3" fill="#5a5244"/><path d="M-4 -6 q6 -10 14 -8" stroke="#8a5a3a" stroke-width="1.6" fill="none"/></g>
+</g>
+<!-- cash tin -->
+<g id="tin"><rect x="440" y="658" width="58" height="26" rx="3" fill="#5a4a36"/><rect x="440" y="658" width="58" height="5" fill="#6f5a40"/><text x="469" y="676" text-anchor="middle" font-family="STM" font-size="8" fill="#2a241d" letter-spacing="0" style="font-family:Heb">ברגים</text></g>
+
+<!-- ═══════ COUNTER ═══════ -->
+<rect x="0" y="842" width="540" height="1020" fill="#100d0a"/>
+<rect x="-10" y="694" width="560" height="152" fill="url(#ctrG)"/>
+<g stroke="#1a1612" stroke-width="2"><line x1="0" y1="740" x2="540" y2="740"/><line x1="0" y1="790" x2="540" y2="790"/><line x1="200" y1="696" x2="200" y2="842"/><line x1="420" y1="696" x2="420" y2="842"/></g>
+<g fill="#3a3026"><circle cx="14" cy="706" r="2"/><circle cx="526" cy="706" r="2"/><circle cx="14" cy="830" r="2"/><circle cx="526" cy="830" r="2"/><circle cx="206" cy="706" r="2"/><circle cx="414" cy="706" r="2"/></g>
+<g id="sign">
+  <rect x="226" y="752" width="180" height="56" rx="3" fill="#cdbf9c" opacity=".85" transform="rotate(-2 316 780)"/>
+  <text x="316" y="776" text-anchor="middle" font-family="Raj" font-weight="700" font-size="17" letter-spacing="1" fill="#3d2f20" transform="rotate(-2 316 780)" style="font-family:Heb">חלקי חילוף</text>
+  <text x="316" y="796" text-anchor="middle" font-family="STM" font-size="10" letter-spacing="0" fill="#5a4630" transform="rotate(-2 316 780)" direction="rtl" style="font-family:Heb">מחירים הוגנים · מאז 5000 שנה</text>
+</g>
+<rect x="-10" y="680" width="560" height="16" fill="#4a3d2e"/>
+<line x1="-10" y1="681" x2="550" y2="681" stroke="#6a5842" stroke-width="2"/>
+<line x1="-10" y1="696" x2="550" y2="696" stroke="#1a1612" stroke-width="2"/>
+<ellipse id="ushadow" cx="150" cy="682" rx="56" ry="4" fill="#000" opacity="0"/>
+
+<!-- ═══════ THE UNIT (local: origin = seat point, scaled) ═══════ -->
+<g id="unit">
+  <g id="legL"><g id="legL_ok">
+    <circle cx="0" cy="0" r="8" fill="#6f6754"/><rect x="-8" y="2" width="16" height="46" rx="4" fill="#a89c7e"/><rect x="-12" y="46" width="24" height="14" rx="3" fill="#5a5244"/></g>
+    <g id="legL_miss"><circle cx="0" cy="-1" r="7" fill="#1a1713" stroke="#6f6754" stroke-width="2"/><path d="M-2 5 q-4 10 2 18 M3 5 q6 8 1 14" stroke="#8a5a3a" stroke-width="1.6" fill="none"/></g>
+  </g>
+  <g id="legR"><g id="legR_ok">
+    <circle cx="0" cy="0" r="8" fill="#6f6754"/><rect x="-8" y="2" width="16" height="46" rx="4" fill="#a89c7e"/><rect x="-12" y="46" width="24" height="14" rx="3" fill="#5a5244"/></g>
+    <g id="legR_miss"><circle cx="0" cy="-1" r="7" fill="#1a1713" stroke="#6f6754" stroke-width="2"/><path d="M-2 5 q-4 10 2 18 M3 5 q6 8 1 14" stroke="#8a5a3a" stroke-width="1.6" fill="none"/></g>
+  </g>
+  <rect x="-30" y="-8" width="22" height="20" rx="6" fill="#b2a688"/><rect x="8" y="-8" width="22" height="20" rx="6" fill="#a89c7e"/>
+  <rect x="-36" y="-26" width="72" height="24" rx="6" fill="#8f8670"/>
+  <rect x="-46" y="-124" width="92" height="104" rx="16" fill="#b9ad8f"/>
+  <rect x="-30" y="-104" width="60" height="38" rx="5" fill="#a39878"/>
+  <g stroke="#8f8670" stroke-width="2"><line x1="-22" y1="-94" x2="22" y2="-94"/><line x1="-22" y1="-84" x2="22" y2="-84"/><line x1="-22" y1="-74" x2="8" y2="-74"/></g>
+  <g fill="#8f8670"><circle cx="-38" cy="-116" r="2.5"/><circle cx="38" cy="-116" r="2.5"/><circle cx="-38" cy="-30" r="2.5"/><circle cx="38" cy="-30" r="2.5"/></g>
+  <g id="plate_ok"><rect x="-1" y="-52" width="30" height="20" rx="4" fill="#a39878"/><g fill="#8f8670"><circle cx="3" cy="-48" r="1.6"/><circle cx="25" cy="-48" r="1.6"/><circle cx="3" cy="-36" r="1.6"/><circle cx="25" cy="-36" r="1.6"/></g></g>
+  <g id="plate_miss"><ellipse cx="14" cy="-42" rx="12" ry="8" fill="#1a1713"/><path d="M4 -46 l-8 -6 M24 -38 l7 5 M14 -50 l2 -8" stroke="#1a1713" stroke-width="1.5"/></g>
+  <g id="cStamp" opacity="0"><g transform="rotate(8 0 -70)">
+    <rect x="-38" y="-82" width="76" height="24" fill="none" stroke="#a5410e" stroke-width="1.8"/>
+    <text x="0" y="-72" text-anchor="middle" font-family="Raj" font-weight="700" font-size="8.5" letter-spacing="1" fill="#a5410e" style="font-family:Heb">לקוח</text>
+    <text x="0" y="-62" text-anchor="middle" font-family="Raj" font-weight="700" font-size="8.5" letter-spacing="1" fill="#a5410e" style="font-family:Heb">קבוע</text>
+  </g></g>
+  <g id="scars" stroke="#3a2e22" stroke-width="1.6" fill="none" opacity="0"><path d="M-36 -110 l10 8 l-4 6 M34 -70 l-10 4 l-4 10 M-16 -40 l8 -6"/><circle cx="-24" cy="-50" r="4" fill="#3a2e22" stroke="none"/></g>
+  <!-- arms (origin = shoulder, hanging down) -->
+  <g id="armL"><g id="armL_ok">
+    <circle cx="0" cy="0" r="9" fill="#8f8670"/><rect x="-7" y="2" width="14" height="40" rx="5" fill="#b2a688"/><circle cx="0" cy="45" r="7" fill="#6f6754"/><rect x="-6.5" y="49" width="13" height="34" rx="5" fill="#a89c7e"/><path d="M-7 83 l-4 12 M0 85 l0 12 M7 83 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="armL_miss"><circle cx="0" cy="0" r="8" fill="#1a1713" stroke="#8f8670" stroke-width="3"/><path d="M-2 6 q-8 16 2 30 M2 7 q6 12 0 22 M-4 4 q-12 8 -8 20" stroke="#8a5a3a" stroke-width="1.6" fill="none"/></g>
+  </g>
+  <g id="armR"><g id="armR_ok">
+    <circle cx="0" cy="0" r="9" fill="#8f8670"/><rect x="-7" y="2" width="14" height="40" rx="5" fill="#b2a688"/><circle cx="0" cy="45" r="7" fill="#6f6754"/><rect x="-6.5" y="49" width="13" height="34" rx="5" fill="#a89c7e"/><path d="M-7 83 l-4 12 M0 85 l0 12 M7 83 l4 12" stroke="#5a5244" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="armR_miss"><circle cx="0" cy="0" r="8" fill="#1a1713" stroke="#8f8670" stroke-width="3"/><path d="M2 6 q8 16 -2 30 M-2 7 q-6 12 0 22 M4 4 q12 8 8 20" stroke="#8a5a3a" stroke-width="1.6" fill="none"/></g>
+  </g>
+  <!-- head (pivot 0,-124) -->
+  <g id="uHead">
+    <rect x="-8" y="-136" width="16" height="14" fill="#6f6754"/>
+    <rect x="-36" y="-186" width="72" height="54" rx="11" fill="#c8bfa8"/>
+    <rect x="-36" y="-186" width="72" height="13" rx="6" fill="#a39878"/>
+    <circle cx="-12" cy="-158" r="14" fill="#2a2620"/>
+    <circle cx="-12" cy="-158" r="10" fill="#14110e"/>
+    <g id="lens_ok">
+      <circle id="uGlow" cx="-12" cy="-158" r="26" fill="url(#amber)" opacity="0"/>
+      <circle id="uLens" cx="-12" cy="-158" r="5.5" fill="#e0a040" opacity="0"/>
+      <circle cx="-15" cy="-161" r="1.6" fill="#fff6dc" opacity=".7"/>
+    </g>
+    <path id="lens_miss" d="M-18 -163 l-6 -8 M-6 -154 l7 5 M-12 -148 q-3 8 2 14" stroke="#8a5a3a" stroke-width="1.5" fill="none"/>
+    <g stroke="#8f8670" stroke-width="2"><line x1="12" y1="-165" x2="30" y2="-165"/><line x1="12" y1="-157" x2="30" y2="-157"/><line x1="12" y1="-149" x2="30" y2="-149"/></g>
+    <path d="M24 -186 L30 -202 L38 -206" stroke="#6f6754" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="38" cy="-206" r="3.5" fill="#8f8670"/>
+  </g>
+</g>
+
+<!-- replacement parts (origin = attach joint) -->
+<g id="parts">
+  <g id="p_armL"><circle cx="0" cy="0" r="9" fill="#9c917a"/><rect class="pc" x="-7" y="2" width="14" height="40" rx="5" fill="#d6ccb0"/><line x1="-3" y1="7" x2="-3" y2="37" stroke="#fffaf0" stroke-width="1.5" opacity=".6"/><circle cx="0" cy="45" r="7" fill="#8f8670"/><rect class="pc" x="-6.5" y="49" width="13" height="34" rx="5" fill="#cfc4a6"/><path d="M-7 83 l-4 12 M0 85 l0 12 M7 83 l4 12" stroke="#6f6754" stroke-width="3" stroke-linecap="round"/></g>
+  <g id="p_armR"><circle cx="0" cy="0" r="9" fill="#9c917a"/><rect class="pc" x="-7" y="2" width="14" height="40" rx="5" fill="#d6ccb0"/><line x1="3" y1="7" x2="3" y2="37" stroke="#fffaf0" stroke-width="1.5" opacity=".6"/><circle cx="0" cy="45" r="7" fill="#8f8670"/><rect class="pc" x="-6.5" y="49" width="13" height="34" rx="5" fill="#cfc4a6"/><path d="M-7 83 l-4 12 M0 85 l0 12 M7 83 l4 12" stroke="#6f6754" stroke-width="3" stroke-linecap="round"/></g>
+  <g id="p_legL"><circle cx="0" cy="0" r="8" fill="#8f8670"/><rect class="pc" x="-8" y="2" width="16" height="46" rx="4" fill="#d6ccb0"/><line x1="3" y1="7" x2="3" y2="43" stroke="#fffaf0" stroke-width="1.5" opacity=".6"/><rect x="-12" y="46" width="24" height="14" rx="3" fill="#7a705c"/></g>
+  <g id="p_legR"><circle cx="0" cy="0" r="8" fill="#8f8670"/><rect class="pc" x="-8" y="2" width="16" height="46" rx="4" fill="#d6ccb0"/><line x1="-3" y1="7" x2="-3" y2="43" stroke="#fffaf0" stroke-width="1.5" opacity=".6"/><rect x="-12" y="46" width="24" height="14" rx="3" fill="#7a705c"/></g>
+  <g id="p_lens"><circle class="pc" cx="0" cy="0" r="13" fill="#d6ccb0"/><circle cx="0" cy="0" r="9" fill="#14110e"/><circle id="pGlow" cx="0" cy="0" r="26" fill="url(#amber)" opacity="0"/><circle id="pLens" cx="0" cy="0" r="5.5" fill="#e0a040" opacity="0"/><circle cx="-3" cy="-3" r="1.6" fill="#fff6dc" opacity=".8"/></g>
+  <g id="p_plate"><rect class="pc" x="-15" y="-10" width="30" height="20" rx="4" fill="#d6ccb0"/><g fill="#9c917a"><circle cx="-11" cy="-6" r="1.6"/><circle cx="11" cy="-6" r="1.6"/><circle cx="-11" cy="6" r="1.6"/><circle cx="11" cy="6" r="1.6"/></g><line x1="-10" y1="-1" x2="10" y2="-1" stroke="#fffaf0" stroke-width="1.2" opacity=".7"/></g>
+</g>
+<circle id="snapGlow" cx="0" cy="0" r="30" fill="url(#snapG)" opacity="0"/>
+
+<!-- crates (in front of anything still inside them) -->
+<g id="crates">
+  <g fill="#4a4438"><rect x="318" y="612" width="10" height="22" rx="3" transform="rotate(-14 323 620)"/><circle cx="350" cy="622" r="9"/><rect x="384" y="600" width="12" height="26" rx="3" transform="rotate(10 390 612)"/><circle cx="420" cy="612" r="10" fill="#3a342b"/><rect x="402" y="606" width="26" height="10" rx="3"/></g>
+  <rect x="312" y="628" width="62" height="56" fill="#5a4630"/>
+  <g stroke="#3d2f20" stroke-width="2"><line x1="312" y1="646" x2="374" y2="646"/><line x1="312" y1="664" x2="374" y2="664"/></g>
+  <text x="343" y="660" text-anchor="middle" font-family="STM" font-size="10" fill="#cdbf9c" letter-spacing="2" opacity=".8" style="font-family:Heb">ידיים</text>
+  <rect x="374" y="616" width="64" height="68" fill="#4d3c29"/>
+  <g stroke="#33281b" stroke-width="2"><line x1="374" y1="638" x2="438" y2="638"/><line x1="374" y1="660" x2="438" y2="660"/></g>
+  <text x="406" y="654" text-anchor="middle" font-family="STM" font-size="10" fill="#cdbf9c" letter-spacing="2" opacity=".8" style="font-family:Heb">שונות</text>
+</g>
+
+<!-- salvage tags -->
+<g id="tags"></g>
+<!-- merchant arms (drawn by script) -->
+<g id="arms"></g>
+
+<!-- passing customer (foreground) -->
+<g id="fgw"><use href="#wkT0" x="0" y="0" style="color:#000"/></g>
+<!-- ground in front of the counter: spilled scrap, a chalk board, bolts -->
+<g id="ground">
+  <ellipse cx="270" cy="852" rx="300" ry="14" fill="#000" opacity=".35"/>
+  <g transform="rotate(-8 92 900)">
+    <rect x="44" y="842" width="96" height="74" rx="3" fill="#1c1a16" stroke="#4a3d2e" stroke-width="5"/>
+    <text x="92" y="866" text-anchor="middle" font-family="STM" font-size="10" letter-spacing="2" fill="#cfc6ae" opacity=".75" style="font-family:Heb">היום</text>
+    <text x="92" y="884" text-anchor="middle" font-family="STM" font-size="9" letter-spacing="1" fill="#cfc6ae" opacity=".6" direction="rtl" style="font-family:Heb">ידיים: 1+1</text>
+    <text x="92" y="900" text-anchor="middle" font-family="STM" font-size="9" letter-spacing="1" fill="#cfc6ae" opacity=".6" style="font-family:Heb">בלי מיקוח</text>
+    <line x1="60" y1="906" x2="124" y2="906" stroke="#cfc6ae" stroke-width="1" opacity=".4"/>
+  </g>
+  <g fill="#2a241d">
+    <path d="M330 960 L352 900 Q380 870 420 884 L452 870 Q500 868 520 900 L540 896 L540 960 Z"/>
+    <rect x="372" y="874" width="44" height="12" rx="4" transform="rotate(-22 394 880)" fill="#3a332a"/>
+    <circle cx="470" cy="884" r="14" fill="#352e25"/><circle cx="470" cy="884" r="6" fill="#1a1713"/>
+    <rect x="490" y="852" width="10" height="44" rx="3" transform="rotate(18 495 874)" fill="#3a332a"/>
+  </g>
+  <path d="M352 900 Q380 870 420 884 L452 870 Q500 868 520 900" stroke="#6a5236" stroke-width="1.5" fill="none" opacity=".5"/>
+  <g fill="#6f6754" opacity=".7"><circle cx="196" cy="872" r="2.5"/><circle cx="212" cy="880" r="2"/><circle cx="240" cy="868" r="2.2"/><circle cx="268" cy="886" r="2.4"/><circle cx="300" cy="874" r="2"/></g>
+  <rect x="0" y="960" width="540" height="900" fill="#0b0907"/>
+</g>
+<g fill="#070605"><path d="M0 920 Q40 900 100 912 L130 960 L0 960 Z"/><path d="M430 960 L470 924 Q510 906 540 912 L540 960 Z"/></g>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top"><span><b></b> UNIT EXCHANGE // MARKET-04</span><span id="clock">T+00:00</span></div>
+  <div class="topline hud"></div>
+  <div class="panel hud" id="rcpt" style="left:18px;top:54px;width:252px;opacity:0;">
+    <div class="hd"><span id="rno">קבלה 0417</span><span>◆</span></div>
+    <div class="bd" id="rlog"></div>
+  </div>
+  <div class="panel hud anch" id="say"><div class="bd" id="sayT"></div></div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">מסירה</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:862px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">היחידה נקנתה בחזרה · חזור/י לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+<div class="ov" id="black" style="background:#000;"></div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E;
+  var DUR = 30, NS = 'http://www.w3.org/2000/svg';
+  var S = 1.15, UX = 150, UY = 684;              // unit scale + seat point on the counter
+  var SL_R = -10, SL_H = 22, SL_AL = 10, SL_AR = -4;   // slumped pose (2 s → 22 s)
+
+  function mk(tag, at, parent) {
+    var el = document.createElementNS(NS, tag);
+    for (var k in at) el.setAttribute(k, at[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function rot(x, y, a, cx, cy) {
+    var r = a * Math.PI / 180, dx = x - cx, dy = y - cy;
+    return [cx + dx * Math.cos(r) - dy * Math.sin(r), cy + dx * Math.sin(r) + dy * Math.cos(r)];
+  }
+  function ik(sx, sy, l1, l2, tx, ty) {
+    var dx = tx - sx, dy = ty - sy, d = Math.max(1, Math.min(Math.sqrt(dx * dx + dy * dy), l1 + l2 - 0.01));
+    var a = Math.atan2(dy, dx), b = Math.acos(DFX.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+    var ang = a + b;
+    return [sx + Math.cos(ang) * l1, sy + Math.sin(ang) * l1];
+  }
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), q = a[i]; a[i] = a[j]; a[j] = q; } return a; }
+  function pick(a, r) { return a[Math.floor(r() * a.length) % a.length]; }
+  function dots(n) { var s = ''; for (var i = 0; i < n; i++) s += '.'; return s; }
+  function row(a, b) { var d = 24 - a.length - b.length; return a + ' ' + dots(Math.max(2, d)) + ' ' + b; }
+
+  // ── static stars ──
+  (function () {
+    var g = $('stars');
+    for (var i = 0; i < 70; i++) mk('circle', { cx: (DFX.rnd(i * 3.1) * 540).toFixed(1), cy: (-880 + DFX.rnd(i * 7.7) * 1320).toFixed(1), r: (0.5 + DFX.rnd(i * 1.9) * 1.1).toFixed(2), fill: '#e8dcc0', opacity: (0.15 + DFX.rnd(i * 5.3) * 0.45).toFixed(2) }, g);
+  })();
+
+  // ── merchant arms ──
+  var ARMS = {
+    a1: { s: [416, 404], l: [205, 205], w: [11, 8] },
+    a2: { s: [416, 470], l: [205, 205], w: [11, 8] },
+    a3: { s: [416, 540], l: [140, 130], w: [10, 7] },
+    a4: { s: [536, 432], l: [240, 240], w: [10, 7] },
+    a5: { s: [536, 520], l: [70, 64], w: [9, 6] }
+  };
+  (function () {
+    var g = $('arms');
+    for (var k in ARMS) {
+      var A = ARMS[k];
+      mk('line', { id: k + 'U', stroke: '#4a4438', 'stroke-width': A.w[0], 'stroke-linecap': 'round' }, g);
+      mk('line', { id: k + 'F', stroke: '#5a5244', 'stroke-width': A.w[1], 'stroke-linecap': 'round' }, g);
+      mk('circle', { id: k + 'E', r: 6.5, fill: '#2a251f', stroke: '#4a4438', 'stroke-width': 3 }, g);
+      mk('circle', { cx: A.s[0], cy: A.s[1], r: 9, fill: '#2a251f', stroke: '#4a4438', 'stroke-width': 3 }, g);
+      var c = mk('g', { id: k + 'C' }, g);
+      mk('path', { id: k + 'P', stroke: '#7a705c', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: 'M0 0' }, c);
+    }
+    // the stamp (held by a4) + the lantern (held by a5)
+    var st = mk('g', { id: 'stampTool' }, $('a4C'));
+    mk('rect', { x: 4, y: -5, width: 22, height: 10, rx: 3, fill: '#5a4632' }, st);
+    mk('rect', { x: 24, y: -14, width: 12, height: 28, rx: 2, fill: '#3a2e22' }, st);
+    mk('rect', { x: 35, y: -13, width: 4, height: 26, fill: '#a5410e' }, st);
+    var ln = mk('g', { id: 'lantern' }, $('arms'));
+    mk('circle', { cx: 0, cy: 34, r: 60, fill: 'url(#warm)', id: 'lanGlow' }, ln);
+    mk('path', { d: 'M0 0 L0 12', stroke: '#4a4438', 'stroke-width': 2 }, ln);
+    mk('rect', { x: -11, y: 12, width: 22, height: 6, rx: 2, fill: '#2a251f' }, ln);
+    mk('rect', { x: -9, y: 18, width: 18, height: 26, fill: '#ffcf7a', opacity: 0.85, id: 'lanCore' }, ln);
+    mk('path', { d: 'M-9 18 L-9 44 M9 18 L9 44 M0 18 L0 44', stroke: '#2a251f', 'stroke-width': 2 }, ln);
+    mk('rect', { x: -11, y: 44, width: 22, height: 6, rx: 2, fill: '#2a251f' }, ln);
+  })();
+  function arm(k, tx, ty, grip) {
+    var A = ARMS[k], sx = A.s[0], sy = A.s[1] + mBob;
+    // telescoping segments: always ~60% of the reach each, so the arm stays neatly bent
+    var dd = Math.sqrt((tx - sx) * (tx - sx) + (ty - sy) * (ty - sy)), ls = Math.max(36, Math.min(A.l[0], dd * 0.6));
+    var e = ik(sx, sy, ls, ls, tx, ty);
+    DFX.attr(k + 'U', 'x1', sx); DFX.attr(k + 'U', 'y1', sy); DFX.attr(k + 'U', 'x2', e[0].toFixed(1)); DFX.attr(k + 'U', 'y2', e[1].toFixed(1));
+    DFX.attr(k + 'F', 'x1', e[0].toFixed(1)); DFX.attr(k + 'F', 'y1', e[1].toFixed(1)); DFX.attr(k + 'F', 'x2', tx.toFixed(1)); DFX.attr(k + 'F', 'y2', ty.toFixed(1));
+    DFX.attr(k + 'E', 'cx', e[0].toFixed(1)); DFX.attr(k + 'E', 'cy', e[1].toFixed(1));
+    var ang = Math.atan2(ty - e[1], tx - e[0]) * 180 / Math.PI;
+    $(k + 'C').setAttribute('transform', 'translate(' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+    var o = grip ? 5 : 10;
+    DFX.attr(k + 'P', 'd', 'M-2 0 L9 -' + o + ' L17 -' + (o * 0.5).toFixed(1) + ' M-2 0 L9 ' + o + ' L17 ' + (o * 0.5).toFixed(1));
+    return ang;
+  }
+  function track(keys, t) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (var i = 1; i < keys.length; i++) if (t < keys[i][0]) {
+      var a = keys[i - 1], b = keys[i], q = (E[b[2] || 'io'])((t - a[0]) / Math.max(0.001, b[0] - a[0]));
+      return [a[1][0] + (b[1][0] - a[1][0]) * q, a[1][1] + (b[1][1] - a[1][1]) * q];
+    }
+    return keys[keys.length - 1][1];
+  }
+
+  // unit-local → world (pose = {x,y,r,h})
+  function U2W(lx, ly, pose, useHead) {
+    var p = [lx, ly];
+    if (useHead) p = rot(lx, ly, pose.h, 0, -124);
+    var q = rot(p[0] * S, p[1] * S, pose.r, 0, 0);
+    return [q[0] + pose.x, q[1] + pose.y];
+  }
+
+  // ═══ VARIANT ═══
+  var PARTS = {
+    armL:  { label: 'יד שמאל', local: [-50, -106], base: 12, crate: [343, 660], arm: 1 },
+    armR:  { label: 'יד ימין', local: [50, -106],  base: 12, crate: [343, 660], arm: 1 },
+    legL:  { label: 'רגל שמאל', local: [-18, 12],   base: 10, crate: [406, 650], arm: 1 },
+    legR:  { label: 'רגל ימין', local: [18, 12],    base: 10, crate: [406, 650], arm: 1 },
+    lens:  { label: 'עדשה',   local: [-12, -158], base: 19, crate: [406, 650], arm: 0 },
+    plate: { label: 'שלדה',   local: [14, -42],   base: 7,  crate: [406, 650], arm: 0 }
+  };
+  var PALS = [['#ffcf7a', '#ffe2a8', '#f0a850', '#ffd890'], ['#fff0d0', '#ffcf7a', '#d98a6a', '#f6dcb0'], ['#ffcf7a', '#9fc7bd', '#d98a6a', '#fff0d0'], ['#f0a850', '#d98a6a', '#ffe2a8', '#c9a06a']];
+  var SL = [], RC = [], SAY = [], BD = [], WK = [], BULBS = [], N = 1, FGT = 12, KG = 0, JUNKN = 3, SEEDV = 7;
+
+  function buildLights(r, n) {
+    var g = $('lights'); while (g.firstChild) g.removeChild(g.firstChild);
+    var fg = $('farLights'); while (fg.firstChild) fg.removeChild(fg.firstChild);
+    BULBS = [];
+    var wires = [
+      { a: [21, 160], b: [560, 120 + r() * 50], sag: 70 + r() * 40, nb: 13, rr: 3.6, par: g },
+      { a: [21, 250], b: [560, 300 + r() * 30], sag: 40 + r() * 30, nb: 12, rr: 4.2, par: g },
+      { a: [-20, 512], b: [560, 506], sag: 18 + r() * 10, nb: 18, rr: 2, par: fg }
+    ];
+    var pal = PALS[Math.floor(r() * PALS.length) % PALS.length];
+    for (var c = 0; c < 4; c++) {
+      var stops = $('bg' + c).getElementsByTagName('stop');
+      stops[0].setAttribute('stop-color', pal[c]); stops[1].setAttribute('stop-color', pal[c]);
+    }
+    for (var w = 0; w < wires.length; w++) {
+      var W = wires[w], d = 'M', pts = [];
+      for (var i = 0; i <= 24; i++) {
+        var f = i / 24, x = W.a[0] + (W.b[0] - W.a[0]) * f, y = W.a[1] + (W.b[1] - W.a[1]) * f + W.sag * 4 * f * (1 - f);
+        d += (i ? ' L' : '') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      mk('path', { d: d, stroke: '#2a251f', 'stroke-width': w === 2 ? 1 : 1.6, fill: 'none' }, W.par);
+      for (var b = 0; b < W.nb; b++) {
+        var fb = (b + 0.5 + (r() - 0.5) * 0.3) / W.nb, bx = W.a[0] + (W.b[0] - W.a[0]) * fb, by = W.a[1] + (W.b[1] - W.a[1]) * fb + W.sag * 4 * fb * (1 - fb) + W.rr + 2;
+        var ci = Math.floor(r() * 4) % 4, dead = r() < 0.06 + 0.07 * (n - 1);
+        var gl = mk('circle', { cx: bx.toFixed(1), cy: by.toFixed(1), r: (W.rr * 4.5).toFixed(1), fill: 'url(#bg' + ci + ')' }, W.par);
+        var bl = mk('circle', { cx: bx.toFixed(1), cy: by.toFixed(1), r: W.rr, fill: pal[ci] }, W.par);
+        BULBS.push({ g: gl, b: bl, dead: dead, seed: Math.floor(r() * 1000), far: w === 2 });
+      }
+    }
+  }
+  function buildCrowd(r) {
+    var g = $('crowd'); while (g.firstChild) g.removeChild(g.firstChild);
+    WK = [];
+    var cnt = 3 + Math.floor(r() * 3);
+    for (var i = 0; i < cnt; i++) {
+      var dir = r() < 0.5 ? 1 : -1, sp = 28 + r() * 26, t0 = -4 + i * (26 / cnt) + r() * 3;
+      var el = mk('g', {}, g);
+      mk('use', { href: '#wkT' + (Math.floor(r() * 3) % 3) }, el);
+      WK.push({ el: el, dir: dir, sp: sp, t0: t0, sc: 0.46 + r() * 0.14, y: 640 + r() * 10, stop: r() < 0.5 ? 2 + r() * 2 : 0, sx: 80 + r() * 380 });
+    }
+  }
+
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), seed = V.seed == null ? 7 : V.seed, r = srnd(Math.abs(seed * 7 + 13) % 233280);
+    N = n; SEEDV = seed;
+    buildLights(r, n); buildCrowd(r);
+    FGT = 9.6 + r() * 5;
+    var hat = Math.floor(r() * 3) % 3;
+    for (var h = 0; h < 3; h++) $('hat' + h).style.display = h === hat ? '' : 'none';
+
+    // which parts are missing (escalates with n)
+    var k = Math.min(5, n + 1);
+    var keys = shuffle(['armL', 'armR', 'legL', 'legR', 'lens', 'plate'], r).slice(0, k);
+    var donors = shuffle((V.donors || []).slice(0), r);
+    var mult = 1 + 0.35 * (n - 1);
+    var t0 = 8.4, span = 11.0, D = span / k;
+    SL = [];
+    for (var i = 0; i < k; i++) {
+      var key = keys[i], def = PARTS[key];
+      var dn = donors.length ? String(donors.shift()).toUpperCase().slice(0, 14) : 'יחידה ' + ('000' + Math.floor(r() * 9999)).slice(-4);
+      var s0 = t0 + i * D, a = Math.min(0.8, 0.3 * D), g0 = s0 + a, c = Math.min(1.1, 0.34 * D), sn = g0 + 0.35 + c;
+      SL.push({ key: key, def: def, donor: dn, price: Math.round((def.base + Math.floor(r() * 5)) * mult), tint: ['#d6ccb0', '#b9c0b2', '#c9ac86', '#a9aaa2', '#cfc0a0', '#b8a48a'][Math.floor(r() * 6) % 6],
+        arm: i % 2 ? 'a2' : 'a1', s0: s0, g: g0, sn: sn, end: sn + 0.9 });
+    }
+    for (var pk in PARTS) {
+      var used = keys.indexOf(pk) >= 0;
+      $(pk + '_ok').style.display = used ? 'none' : '';
+      $(pk + '_miss').style.display = used ? '' : 'none';
+      $('p_' + pk).style.display = used ? '' : 'none';
+    }
+    // tags
+    var tg = $('tags'); while (tg.firstChild) tg.removeChild(tg.firstChild);
+    for (var q = 0; q < SL.length; q++) {
+      var pcs = $('p_' + SL[q].key).querySelectorAll('.pc');
+      for (var pc = 0; pc < pcs.length; pc++) pcs[pc].setAttribute('fill', SL[q].tint);
+      var tgg = mk('g', { id: 'tg' + q, opacity: 0 }, tg);
+      mk('line', { id: 'tgs' + q, stroke: '#cdbf9c', 'stroke-width': 1, opacity: 0.8 }, tg);
+      mk('rect', { x: 0, y: 0, width: 128, height: 32, rx: 2, fill: '#dad4bb' }, tgg);
+      mk('circle', { cx: 7, cy: 7, r: 2.2, fill: '#4a4535' }, tgg);
+      var t1 = mk('text', { x: 120, y: 12, 'font-family': 'Heb', 'font-size': 9, direction: 'rtl', 'text-anchor': 'start', fill: '#6a6152' }, tgg); t1.textContent = 'נלקח מ:';
+      var t2 = mk('text', { x: 120, y: 26, 'font-family': 'Heb, STM', 'font-size': 11.5, direction: 'rtl', 'text-anchor': 'start', fill: '#3d382c' }, tgg); t2.textContent = SL[q].donor;
+      SL[q].tagEl = tgg; SL[q].tagStr = $('tgs' + q);
+      tg.appendChild(tgg);
+    }
+
+    // appraisal
+    JUNKN = n >= 3 ? 4 : 3;
+    $('j3').style.display = JUNKN > 3 ? '' : 'none';
+    KG = (1.4 + r() * 1.6 + 0.4 * JUNKN).toFixed(1);
+    var scrapV = Math.max(2, 9 - n + Math.floor(r() * 4));
+    var unitNo = (100 + Math.floor(r() * 899)) + '-' + 'ABCDEFGHJK'.charAt(Math.floor(r() * 10) % 10);
+    var offer0 = Math.round((30 + r() * 10) * mult), offer1 = offer0 + 4 + Math.floor(r() * 5);
+    BD = [[0, 'פתוח', 'שוק לילה'], [2.3, 'קבלה', 'יחידה ' + unitNo], [4.4, 'גרוטאה', KG + ' ק״ג'], [5.5, 'הצעה', offer0 + ' ברגים'], [6.4, n >= 3 ? 'לא.' : 'הממ', n >= 3 ? 'אין הנחה' : '...'], [7.2, 'סופי', offer1 + ' ברגים']];
+    var total = 0;
+    for (var b = 0; b < SL.length; b++) { BD.push([SL[b].g, SL[b].def.label, SL[b].price + ' ברגים']); total += SL[b].price; }
+    BD.push([19.5, '', '']);
+    $('rno').textContent = 'קבלה ' + ('000' + Math.floor(r() * 9999)).slice(-4);
+
+    RC = [[3.6, 'פריט: יחידה ' + unitNo], [4.5, row('גרוטאה', KG + ' ק״ג')]];
+    if (n > 1) RC.push([5.2, row('ביקור', '#' + n), 'hot']);
+    RC.push([7.3, row('זיכוי', '-' + scrapV + ' ב׳'), 'ok']);
+    for (var p2 = 0; p2 < SL.length; p2++) RC.push([SL[p2].sn, row(SL[p2].def.label, SL[p2].price + ' ב׳')]);
+    var fee = 0;
+    if (n >= 3) { fee = 3 * (n - 2); RC.push([19.3, row('דמי נאמנות', '+' + fee + ' ב׳'), 'hot']); }
+    RC.push([19.7, row('סה״כ', (total - scrapV + fee) + ' ב׳'), 'hot tot']);
+    RC.push([22.3, '◂ רצף אתחול']);
+    RC.push([23.7, '◂ חיבור ל-NETWORK: תקין', 'ok']);
+
+    var L = n === 1 ? {
+      a: ['הממ. מה יש לנו כאן?', 'אוהו. צריך שיפוץ.', 'טרי משדה הקרב.'],
+      b: ['חלוד. מאוד חלוד.', 'ראיתי גרועים מזה.', 'נשארו כמה חלקים טובים.'],
+      c: ['טוב. הצעה אחרונה.', 'אין החזרות.'],
+      d: ['תענוג לעשות איתך עסקים.', 'עסקה הוגנת. בערך.'],
+      e: ['תבוא/י שוב.', 'תספר/י לחברים.']
+    } : n === 2 ? {
+      a: ['כבר חזרת?', 'שוב את/ה?'],
+      b: ['אותן מכות כמו בפעם שעברה.', 'פחות חלודה. יותר חורים.'],
+      c: ['המחירים עלו.', 'בלי הנחה.'],
+      d: ['נמכר. שוב.', 'תענוג. אני חושב.'],
+      e: ['תשתדל/י לא למות.', 'תיזהר/י שם בחוץ.']
+    } : {
+      a: ['את/ה. שוב.', 'ביקור מספר ' + n + '. באמת?', 'אני מכיר את הפרצוף הזה.'],
+      b: ['אני מכרתי לך את היד הזאת.', 'זה מתחיל לעלות ביוקר.', 'את/ה בכלל מתחמק/ת?'],
+      c: ['בשבילך אין הנחה.', 'חלים דמי נאמנות.'],
+      d: ['לקוח/ה קבוע/ה. חותמת.', 'נמכר. כרגיל.'],
+      e: ['נתראה מחר.', 'בבקשה תפסיק/י למות.']
+    };
+    SAY = [[3.0, 5.0, pick(L.a, r)], [5.4, 7.2, pick(L.b, r)], [7.5, 9.6, pick(L.c, r)], [20.2, 22.2, pick(L.d, r)], [24.0, 30, pick(L.e, r)]];
+    $('scars').setAttribute('opacity', n >= 3 ? '1' : '0');
+    $('r2').textContent = n >= 3 ? 'לקוח/ה קבוע/ה · חזור/י לשדה הקרב' : 'היחידה נקנתה בחזרה · חזור/י לשדה הקרב';
+  }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
+  var rlog = $('rlog'), mBob = 0;
+
+  // ═══ RENDER ═══
+  function render(t, ctx) {
+    op('black', 1 - P(t, 0.1, 0.8));
+    mBob = Math.sin(t * 1.3) * 1.2;
+
+    // ── magnet: lowers the unit, lets go, leaves ──
+    var magY = t < 1.9 ? K(t, [[0, -280], [1.05, 262, 'out']]) : K(t, [[1.9, 262], [3.2, -320, 'io']]);
+    var magOn = t < 1.25;
+    tr('mag', 0, magY);
+    op('magLed', magOn ? 1 : 0.15);
+
+    // ── unit pose ──
+    var pose = { x: UX, y: UY, r: 0, h: 0 };
+    if (t < 1.25) {
+      pose.y = magY + 18 + 186 * S; pose.x = UX + Math.sin(t * 2.6) * 3;
+      pose.r = Math.sin(t * 3.1) * 3;
+    } else if (t < 1.6) {
+      var f = P(t, 1.25, 1.6); pose.y = 262 + 18 + 186 * S + (UY - (262 + 18 + 186 * S)) * E.fall(f);
+      pose.r = Math.sin(1.25 * 3.1) * 3 * (1 - f);
+    } else {
+      pose.y = K(t, [[1.6, UY], [1.7, UY - 6, 'out'], [1.82, UY, 'fall'], [23.25, UY], [23.4, UY - 7, 'out'], [23.55, UY, 'fall']]);
+      pose.r = K(t, [[1.6, 0], [1.78, SL_R - 4, 'out'], [2.2, SL_R, 'io'], [22.6, SL_R], [23.2, 2, 'out'], [23.6, 0, 'io']]) + (t > 2.2 && t < 22.6 ? Math.sin(t * 0.9) * 0.4 : 0);
+    }
+    pose.h = K(t, [[1.62, 0], [2.0, SL_H, 'back'], [22.7, SL_H], [23.3, -6, 'out'], [23.8, 0, 'io'], [25.2, 0], [25.6, -9, 'out'], [26.8, -9], [27.2, 0, 'io']]);
+    var aL = K(t, [[1.6, 0], [1.95, SL_AL, 'back'], [22.9, SL_AL], [23.4, 0, 'out']]) + (t < 1.6 ? Math.sin(t * 2.6 + 1) * 4 : 0);
+    var aR = K(t, [[1.6, 0], [1.95, SL_AR, 'back'], [22.9, SL_AR], [23.4, 0, 'out'], [24.3, 0], [24.8, -150, 'out'], [26.6, -150], [27.2, -8, 'io']]) + (t < 1.6 ? -Math.sin(t * 2.6 + 2) * 4 : 0);
+    if (t > 24.8 && t < 26.6) aR += Math.sin((t - 24.8) * 10) * 14;
+    var leg = t > 25 ? Math.sin((t - 25) * 5) * 9 * Math.min(1, (t - 25) * 2) : (t < 1.6 ? Math.sin(t * 3) * 6 : 0);
+    var uStr = 'translate(' + pose.x.toFixed(2) + ' ' + pose.y.toFixed(2) + ') rotate(' + pose.r.toFixed(3) + ') scale(' + S + ')';
+    $('unit').setAttribute('transform', uStr);
+    $('uHead').setAttribute('transform', 'rotate(' + pose.h.toFixed(2) + ' 0 -124)');
+    $('armL').setAttribute('transform', 'translate(-50 -106) rotate(' + aL.toFixed(2) + ')');
+    $('armR').setAttribute('transform', 'translate(50 -106) rotate(' + aR.toFixed(2) + ')');
+    $('legL').setAttribute('transform', 'translate(-18 12) rotate(' + leg.toFixed(2) + ')');
+    $('legR').setAttribute('transform', 'translate(18 12) rotate(' + (-leg * 0.8).toFixed(2) + ')');
+    op('ushadow', t > 1.5 ? 0.45 : 0);
+
+    // ── camera shake (landing, stamps) ──
+    var sh = 0;
+    if (t > 1.6 && t < 2.1) sh = (1 - P(t, 1.6, 2.1)) * 8;
+    if (t > 20.0 && t < 20.35) sh = (1 - P(t, 20.0, 20.35)) * 5;
+    if (N >= 3 && t > 21.0 && t < 21.3) sh = (1 - P(t, 21.0, 21.3)) * 4;
+    var g = (t > 0.5 && t < 0.62) || (t > 22.9 && t < 23.0);
+    var jx = sh ? (DFX.rnd(Math.floor(t * 50)) - 0.5) * sh * 2 : 0, jy = sh ? (DFX.rnd(Math.floor(t * 50) + 7) - 0.5) * sh * 2 : 0;
+    if (g) jx += (DFX.rnd(Math.floor(t * 40)) - 0.5) * 10;
+    $('world').style.transform = (jx || jy) ? 'translate(' + jx.toFixed(1) + 'px,' + jy.toFixed(1) + 'px)' : '';
+    if (t > 1.2 && t < 2.0) DFX.sparks(ctx, t, { x: 190, y: magY + 18, start: 1.25, end: 1.32, rate: 200, seed: 5, color: '#e0a040', dir: Math.PI / 2, spread: 3 });
+    if (t > 1.6 && t < 2.4) DFX.sparks(ctx, t, { x: UX, y: UY - 4, start: 1.6, end: 1.68, rate: 260, seed: 3, color: '#8f8670', dir: -Math.PI / 2, spread: 3.2 });
+
+    // ── scrap on the scale: falls with the unit, weighed, swept into the bin ──
+    var JX = [230, 252, 276, 298], sweepX = K(t, [[7.55, 206], [8.15, 340, 'io']]);
+    var jtot = 0;
+    for (var j = 0; j < 4; j++) {
+      var jf = P(t, 1.25, 1.62 + j * 0.03), jy0 = 262 + 18 + 14, jy = jy0 + (636 - jy0) * E.fall(jf);
+      if (t > 1.62 + j * 0.03) jy = 636 - Math.max(0, Math.sin(P(t, 1.62 + j * 0.03, 1.82 + j * 0.03) * Math.PI)) * (6 - j);
+      var jx2 = JX[j], jr = (j % 2 ? 1 : -1) * (jf * 40 + 10);
+      if (t < 1.25) jy = magY + 18 + 14 - (j % 2) * 2;
+      // pushed by the sweeping arm, then drops behind the crates
+      var push = t > 7.55 ? Math.max(0, sweepX - (jx2 - 8)) : 0, fall2 = 0;
+      jx2 += push;
+      if (jx2 > 312) fall2 = Math.min(140, (jx2 - 312) * 3);
+      $('j' + j).setAttribute('transform', 'translate(' + jx2.toFixed(1) + ' ' + (jy + fall2).toFixed(1) + ') rotate(' + (jr + push * 0.6).toFixed(1) + ')');
+      if (j < JUNKN && t > 1.62 && jx2 < 312) jtot += 1;
+    }
+    var reading = jtot / JUNKN;
+    var na = -70 + 130 * reading * (1 - Math.exp(-5 * Math.max(0, t - 1.64)) * Math.cos(16 * Math.max(0, t - 1.64)));
+    if (t > 8.2) na = -70 + Math.max(0, 30 * Math.exp(-4 * (t - 8.2)) * Math.cos(14 * (t - 8.2)));
+    if (t < 1.64) na = -70;
+    $('needle').setAttribute('transform', 'rotate(' + na.toFixed(1) + ' 262 669)');
+
+    // ── merchant: leans in, monocle zooms, nods at the stamp ──
+    var lean = K(t, [[2.6, 0], [3.4, -5, 'heavy'], [7.6, -5], [8.2, 0, 'heavy'], [19.6, 0], [19.8, 3, 'out'], [20.1, -3, 'out'], [20.5, 0, 'io'], [23.4, 0], [23.9, -4, 'heavy'], [25, 0, 'io']]);
+    tr('mHead', -lean * 1.5, mBob, lean, 466, 300);
+    tr('merch', 0, mBob * 0.4);
+    var zoom = K(t, [[3.8, 11], [4.3, 15, 'back'], [7.4, 15], [7.8, 11, 'out']]);
+    DFX.attr('mIris', 'r', zoom.toFixed(1));
+    op('mGlow', 0.55 + 0.15 * Math.sin(t * 2.1) + (zoom - 11) * 0.05);
+    var ringW = K(t, [[3.8, 4], [4.3, 5.5, 'back'], [7.4, 5.5], [7.8, 4, 'out']]);
+    DFX.attr('mRing', 'stroke-width', ringW.toFixed(1));
+
+    // ── parts: picked from crates by alternating arms, snapped onto the unit ──
+    var a1Keys = [[0, [372, 486]]], a2Keys = [[0, [380, 556]]];
+    // a1 adjusts the monocle during the appraisal
+    a1Keys.push([3.6, [372, 486]], [4.0, [478, 270]], [4.5, [478, 270]], [4.9, [372, 486]]);
+    var held = { a1: false, a2: false };
+    for (var s = 0; s < SL.length; s++) {
+      var sl = SL[s], tgtPose = { x: UX, y: UY, r: SL_R, h: SL_H };
+      var sock = U2W(sl.def.local[0], sl.def.local[1], tgtPose, sl.key === 'lens');
+      sl.sock = sock;
+      var cr = sl.def.crate, lift = [cr[0], 536];
+      var ks = sl.arm === 'a1' ? a1Keys : a2Keys, rest = ks[0][1];
+      ks.push([sl.s0, rest], [sl.g, [cr[0], 626]], [sl.g + 0.35, lift], [sl.sn - 0.2, [sock[0] + 6, sock[1] - 10]], [sl.sn, sock, 'out'], [sl.sn + 0.3, sock], [sl.end, rest]);
+      if (t >= sl.g && t < sl.sn + 0.3) held[sl.arm] = true;
+    }
+    var tip1 = track(a1Keys, t), tip2 = track(a2Keys, t);
+    if (t < 8.4) { tip1 = [tip1[0] + Math.sin(t * 1.1) * 4, tip1[1] + mBob]; tip2 = [tip2[0] + Math.sin(t * 0.9 + 1) * 4, tip2[1] + mBob]; }
+    var ang1 = arm('a1', tip1[0], tip1[1], held.a1);
+    var ang2 = arm('a2', tip2[0], tip2[1], held.a2);
+    var snapA = 0, snapP = null;
+    for (var s2 = 0; s2 < SL.length; s2++) {
+      var p = SL[s2], el = $('p_' + p.key), tip = p.arm === 'a1' ? tip1 : tip2;
+      var targW = SL_R + (p.key === 'armL' ? SL_AL : p.key === 'armR' ? SL_AR : p.key === 'lens' ? SL_H : 0);
+      var vis = t >= p.g - 0.05;
+      el.style.display = vis ? '' : 'none';
+      if (!vis) { op(p.tagEl, 0); op(p.tagStr, 0); continue; }
+      var pw;
+      if (t < p.sn) {
+        var sw = Math.sin((t - p.g) * 7) * 6 * (1 - P(t, p.sn - 0.6, p.sn - 0.1));
+        var rw = targW * P(t, p.sn - 0.6, p.sn - 0.05) + sw;
+        el.setAttribute('transform', 'translate(' + tip[0].toFixed(1) + ' ' + tip[1].toFixed(1) + ') rotate(' + rw.toFixed(2) + ') scale(' + S + ')');
+        pw = tip;
+      } else {
+        var L3 = p.def.local, inner;
+        if (p.key === 'lens') inner = ' rotate(' + pose.h.toFixed(2) + ' 0 -124) translate(' + L3[0] + ' ' + L3[1] + ')';
+        else if (p.key === 'armL') inner = ' translate(' + L3[0] + ' ' + L3[1] + ') rotate(' + aL.toFixed(2) + ')';
+        else if (p.key === 'armR') inner = ' translate(' + L3[0] + ' ' + L3[1] + ') rotate(' + aR.toFixed(2) + ')';
+        else if (p.key === 'legL') inner = ' translate(' + L3[0] + ' ' + L3[1] + ') rotate(' + leg.toFixed(2) + ')';
+        else if (p.key === 'legR') inner = ' translate(' + L3[0] + ' ' + L3[1] + ') rotate(' + (-leg * 0.8).toFixed(2) + ')';
+        else inner = ' translate(' + L3[0] + ' ' + L3[1] + ')';
+        el.setAttribute('transform', uStr + inner);
+        pw = U2W(L3[0], L3[1], pose, p.key === 'lens');
+        var sa = 1 - P(t, p.sn, p.sn + 0.35);
+        if (sa > snapA) { snapA = sa; snapP = pw; }
+      }
+      // hide the part inside the crate while it's being lifted
+      op(el, P(t, p.g + 0.12, p.g + 0.3));
+      var mw = $(p.key + '_miss'); op(mw, 1 - P(t, p.sn - 0.1, p.sn + 0.1));
+      // salvage tag
+      var ta = P(t, p.g + 0.15, p.g + 0.4) * (1 - P(t, p.sn + 1.0, p.sn + 1.4));
+      var tx = DFX.clamp(pw[0] + (pw[0] < 200 ? 30 : -150), 22, 392), ty = DFX.clamp(pw[1] + (p.key.indexOf('leg') === 0 ? 4 : 24), 300, 610);
+      if (p.key === 'lens') { tx = pw[0] + 34; ty = pw[1] - 92; }
+      var swing = Math.sin((t - p.g) * 3) * 3;
+      p.tagEl.setAttribute('transform', 'translate(' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ') rotate(' + swing.toFixed(2) + ')');
+      op(p.tagEl, ta);
+      p.tagStr.setAttribute('x1', pw[0].toFixed(1)); p.tagStr.setAttribute('y1', pw[1].toFixed(1));
+      p.tagStr.setAttribute('x2', (tx + 7).toFixed(1)); p.tagStr.setAttribute('y2', (ty + 7).toFixed(1));
+      op(p.tagStr, ta * 0.8);
+      DFX.sparks(ctx, t, { x: (p.sn <= t ? pw[0] : p.sock[0]), y: (p.sn <= t ? pw[1] : p.sock[1]), start: p.sn, end: p.sn + 0.08, rate: 220, seed: 11 + s2 * 19, color: '#ffb84a', dir: -Math.PI / 2, spread: 3.4 });
+    }
+    op('snapGlow', snapA * 0.9);
+    if (snapP) { DFX.attr('snapGlow', 'cx', snapP[0].toFixed(1)); DFX.attr('snapGlow', 'cy', snapP[1].toFixed(1)); }
+
+    // ── a3: counts bolts into the tin, then sweeps the scale ──
+    var a3k = [[0, [396, 610]], [4.5, [396, 610]], [4.9, [470, 612]], [7.1, [470, 612]], [7.55, [206, 626]], [8.15, [340, 626]], [8.7, [396, 610]]];
+    var tip3 = track(a3k, t);
+    if (t > 4.9 && t < 7.1) tip3 = [470 + Math.sin(t * 9) * 3, 612 + Math.abs(Math.sin(t * 17.5)) * -5];
+    tip3 = [tip3[0], tip3[1] + mBob];
+    arm('a3', tip3[0], tip3[1], t > 4.9 && t < 7.1);
+    // bolts dropping into the tin
+    if (t > 4.9 && t < 7.6) {
+      for (var bi = 0; bi < 12; bi++) {
+        var bt0 = 5.0 + bi * 0.17, ba = t - bt0;
+        if (ba < 0 || ba > 0.26) continue;
+        var by = 616 + 0.5 * 1400 * ba * ba;
+        if (by > 664) continue;
+        var bx = 470 + (DFX.rnd(bi + SEEDV) - 0.5) * 10;
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(ba * 14 + bi);
+        ctx.fillStyle = '#b8ab8a'; ctx.beginPath();
+        for (var hx = 0; hx < 6; hx++) { var an = hx * Math.PI / 3; ctx.lineTo(Math.cos(an) * 4, Math.sin(an) * 4); }
+        ctx.closePath(); ctx.fill(); ctx.fillStyle = '#3d382c'; ctx.beginPath(); ctx.arc(0, 0, 1.5, 0, 6.283); ctx.fill(); ctx.restore();
+      }
+    }
+
+    // ── a4: the stamp ──
+    var stT = N >= 3 ? 21.0 : 99;
+    var a4k = [[0, [500, 566]], [19.3, [500, 566]], [19.8, [300, 330]], [20.0, [296, 404], 'fall'], [20.35, [300, 360], 'out']];
+    if (N >= 3) { var chest = U2W(0, -70, { x: UX, y: UY, r: SL_R, h: SL_H }, false); a4k.push([20.7, [chest[0] + 40, chest[1] - 50]], [21.0, [chest[0] + 6, chest[1]], 'fall'], [21.35, [chest[0] + 50, chest[1] - 40], 'out']); }
+    a4k.push([N >= 3 ? 22.0 : 21.0, [500, 566]]);
+    var tip4 = track(a4k, t); tip4 = [tip4[0], tip4[1] + mBob];
+    arm('a4', tip4[0], tip4[1], true);
+    // a5: the lantern
+    var tip5 = [510 + Math.sin(t * 0.7) * 3, 594 + mBob + Math.sin(t * 1.1) * 2];
+    var a5ang = arm('a5', tip5[0], tip5[1], true);
+    var lsw = Math.sin(t * 1.6) * 5;
+    tr('lantern', tip5[0], tip5[1], lsw, 0, 0);
+    var surge = t > 22.9 ? Math.exp(-(t - 22.9) * 1.5) : 0;
+    op('lanGlow', 0.75 + 0.15 * Math.sin(t * 7.3) * Math.sin(t * 3.1) + surge * 0.3);
+
+    // ── board: flips to each new price, swings when stamped ──
+    var bi2 = 0; for (var q = 0; q < BD.length; q++) if (t >= BD[q][0]) bi2 = q;
+    var ff = bi2 > 0 ? P(t, BD[bi2][0], BD[bi2][0] + 0.3) : 1, cur = BD[bi2], prev = BD[Math.max(0, bi2 - 1)];
+    var showB = ff < 0.5 ? prev : cur, sy = Math.max(0.03, Math.abs(Math.cos(ff * Math.PI)));
+    DFX.text('bd1', showB[1]); DFX.text('bd2', showB[2]);
+    $('bdCard').setAttribute('transform', 'translate(0 411) scale(1 ' + sy.toFixed(3) + ') translate(0 -411)');
+    var bsw = 0;
+    if (t > 20.0) bsw += 4 * Math.exp(-(t - 20.0) * 1.6) * Math.sin((t - 20.0) * 7);
+    if (t < 3.0) bsw += 1.5 * Math.sin(t * 2.2) * (1 - P(t, 1.5, 3));
+    tr('board', 0, 0, bsw, 294, 0);
+
+    // ── stamps (HUD ink) ──
+    var sa1 = P(t, 20.0, 20.08);
+    op('bStamp', sa1 * 0.92);
+    $('bStamp').setAttribute('transform', 'translate(294 411) scale(' + (1 + 0.25 * (1 - sa1)).toFixed(3) + ') translate(-294 -411)');
+    op('cStamp', N >= 3 ? P(t, stT, stT + 0.08) * 0.85 : 0);
+
+    // ── lights: flicker, dead bulbs, a surge when the unit boots ──
+    for (var lb = 0; lb < BULBS.length; lb++) {
+      var B = BULBS[lb], lv;
+      if (B.dead) lv = (t > 22.9 && t < 23.5) ? DFX.flick(t, 0.06, B.seed, 0.5) * 0.8 : 0.05;
+      else lv = 0.72 + 0.18 * Math.sin(t * (1 + (B.seed % 7) * 0.3) + B.seed) - (DFX.flick(t, 0.09, B.seed, 0.04) ? 0.5 : 0);
+      lv = Math.min(1, lv + surge * 0.5);
+      op(B.g, lv * (B.far ? 0.6 : 0.85)); op(B.b, 0.35 + lv * 0.65);
+    }
+    op('farGlow1', 0.7 + 0.2 * Math.sin(t * 1.3)); op('farGlow2', 0.6 + 0.25 * Math.sin(t * 1.7 + 2)); op('farGlow3', 0.65 + 0.2 * Math.sin(t * 1.1 + 4));
+
+    // ── customers come and go in the aisle behind ──
+    for (var w = 0; w < WK.length; w++) {
+      var Wk = WK[w], dt = t - Wk.t0, x0 = Wk.dir > 0 ? -60 : 600, xx = x0 + Wk.dir * Wk.sp * dt;
+      if (Wk.stop) {
+        var arrive = Math.abs(Wk.sx - x0) / Wk.sp;
+        if (dt > arrive) xx = dt < arrive + Wk.stop ? Wk.sx : Wk.sx + Wk.dir * Wk.sp * (dt - arrive - Wk.stop);
+      }
+      var walking = !(Wk.stop && dt > Math.abs(Wk.sx - x0) / Wk.sp && dt < Math.abs(Wk.sx - x0) / Wk.sp + Wk.stop);
+      var bob = walking ? -Math.abs(Math.sin(t * 6 + w)) * 2.5 : 0;
+      Wk.el.setAttribute('transform', 'translate(' + xx.toFixed(1) + ' ' + (Wk.y + bob).toFixed(1) + ') scale(' + (Wk.dir * Wk.sc).toFixed(3) + ' ' + Wk.sc.toFixed(3) + ')');
+      Wk.el.style.display = (xx > -90 && xx < 630) ? '' : 'none';
+    }
+    // foreground passer-by
+    var fx = K(t, [[FGT, -160], [FGT + 1.8, 720, 'lin']]);
+    var fon = t > FGT && t < FGT + 1.8;
+    $('fgw').style.display = fon ? '' : 'none';
+    if (fon) $('fgw').setAttribute('transform', 'translate(' + fx.toFixed(1) + ' ' + (1180 - Math.abs(Math.sin(t * 7)) * 8).toFixed(1) + ') scale(2.5)');
+
+    // ── unit boots ──
+    var lensOn = t < 22.2 ? 0 : t < 22.9 ? DFX.flick(t, 0.07, 3, 0.55) * 0.9 : 1;
+    var pulse = 0.75 + 0.25 * Math.sin(t * 6);
+    op('uLens', lensOn); op('uGlow', lensOn * pulse); op('pLens', lensOn); op('pGlow', lensOn * pulse);
+
+    // smoke from a badly damaged unit
+    if (N >= 2 && t > 1.8 && t < 22.6) {
+      var core = U2W(0, -70, pose, false);
+      for (var sm = 0; sm < 4 + N * 3; sm++) {
+        var ag = ((t * 0.45 + DFX.rnd(sm * 13)) % 1), sx2 = core[0] + (DFX.rnd(sm) - 0.5) * 50 + ag * 16, sy2 = core[1] - ag * 130;
+        ctx.globalAlpha = (1 - ag) * 0.16 * Math.min(1, N / 3) * (1 - P(t, 21.6, 22.6)); ctx.fillStyle = '#6a6458';
+        ctx.beginPath(); ctx.arc(sx2, sy2, 6 + ag * 18, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    // fireflies drifting in from the forest + dust in the lantern light
+    DFX.dust(ctx, t, { n: 16, x: 0, y: 300, w: 540, h: 360, seed: 23, color: '#ffd27a', alpha: 0.55 });
+    DFX.dust(ctx, t, { n: 18, x: 380, y: 520, w: 160, h: 160, seed: 61, color: '#f3e6c6', alpha: 0.4 });
+
+    // ── HUD ──
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [];
+    for (var i = 0; i < RC.length; i++) if (t >= RC[i][0]) shown.push(RC[i]);
+    DFX.log(rlog, t, shown.slice(-7));
+    var rp = P(t, 3.4, 3.8);
+    op('rcpt', rp); $('rcpt').style.transform = 'translateY(' + (-10 * (1 - E.out(rp))).toFixed(1) + 'px)';
+    // merchant speech
+    var sayOn = 0, sayL = null;
+    for (var si = 0; si < SAY.length; si++) if (t >= SAY[si][0] && t < SAY[si][1]) { sayL = SAY[si]; sayOn = P(t, SAY[si][0], SAY[si][0] + 0.15) * (1 - P(t, SAY[si][1] - 0.2, SAY[si][1])); }
+    op('say', sayOn);
+    if (sayL) DFX.log($('sayT'), t, [[sayL[0] + 0.1, sayL[2]]]);
+    var ph = t < 3.4 ? 'מסירה' : t < 8.4 ? 'הערכה' : t < 19.6 ? 'הרכבה' : t < 22.2 ? 'מכירה' : t < 25 ? 'אתחול' : 'הושלם';
+    DFX.text('phase', ph);
+    var pcn = Math.round(100 * P(t, 0.5, 25));
+    DFX.text('pct', pcn + '%'); $('barI').style.width = pcn + '%';
+    op('botP', P(t, 0.6, 0.9) * (1 - P(t, 25.4, 25.7)));
+    var r0 = P(t, 25.6, 26.1), r1 = P(t, 25.75, 26.25), r2 = P(t, 25.95, 26.45);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'machine'; window.DEATH_SCENE = 'm-market';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>

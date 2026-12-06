@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>UNIT RECOVERY — BLACK BOX ARCHIVE</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+.sub{position:absolute;left:70px;right:70px;top:792px;text-align:center;background:rgba(10,9,8,.74);padding:8px 10px 10px;}
+.sub .who{font-size:10px;letter-spacing:4px;color:#9fd6cf;margin-bottom:6px;}
+.sub .say{font-family:'Heb',sans-serif;font-size:20px;color:#f3ecda;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.6);min-height:26px;}
+.arc .bd{padding:5px 10px 7px;line-height:1.2;}
+.arc .lb{font-size:10px;letter-spacing:2px;}
+.arc .num{font-family:'Raj',sans-serif;font-weight:700;font-size:30px;letter-spacing:2px;color:#3d382c;}
+.arc .dl{font-size:10px;letter-spacing:1px;color:#a5410e;height:12px;}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage" style="background:#0c0b0a;">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- original unit emblem -->
+  <symbol id="emb" viewBox="-50 -50 100 100">
+    <path d="M-14 -36 A38 38 0 1 0 14 -36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="-46" x2="0" y2="-22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -12 L14 6 L0 24 L-14 6 Z" fill="currentColor"/>
+    <path d="M-22 -2 L-34 10 L-22 22 M22 -2 L34 10 L22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <radialGradient id="lampG">
+    <stop offset="0" stop-color="#fffaf0" stop-opacity=".8"/><stop offset=".35" stop-color="#fbf4e2" stop-opacity=".25"/><stop offset="1" stop-color="#fbf4e2" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tqG">
+    <stop offset="0" stop-color="#c8efe8" stop-opacity=".9"/><stop offset=".4" stop-color="#9fd6cf" stop-opacity=".3"/><stop offset="1" stop-color="#9fd6cf" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="redG">
+    <stop offset="0" stop-color="#ffb09a" stop-opacity=".9"/><stop offset=".4" stop-color="#d4503a" stop-opacity=".35"/><stop offset="1" stop-color="#d4503a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="podG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9fd6cf" stop-opacity=".05"/><stop offset=".55" stop-color="#c8efe8" stop-opacity=".55"/><stop offset="1" stop-color="#f3ecda" stop-opacity=".85"/>
+  </linearGradient>
+  <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9fd6cf" stop-opacity="0"/><stop offset="1" stop-color="#9fd6cf" stop-opacity=".22"/>
+  </linearGradient>
+  <clipPath id="boxClip"><rect x="195" y="660" width="150" height="120"/></clipPath>
+</defs>
+
+<!-- ══ A. the archive aisle (true 3D, rebuilt each frame) ══ -->
+<g id="arch">
+  <rect id="archBg" x="-20" y="-1000" width="580" height="2960" fill="#0c0b0a"/>
+  <g id="aisle"></g>
+  <g id="lights"></g>
+  <g id="armG"></g>
+  <g id="tagG" font-family="STM, monospace" font-size="11" letter-spacing="1"></g>
+</g>
+
+<!-- ══ B. the reader room (frontal view, camera slightly above the console) ══ -->
+<g id="rd" opacity="0">
+ <g id="rdIn">
+  <rect id="rdBg" x="-20" y="-1000" width="580" height="2960" fill="#11100d"/>
+  <g id="rdWall" stroke="#1d1b17" stroke-width="2">
+    <line x1="60" y1="-1000" x2="60" y2="1960"/><line x1="480" y1="-1000" x2="480" y2="1960"/>
+    <line x1="-20" y1="120" x2="560" y2="120"/><line x1="-20" y1="-200" x2="560" y2="-200"/><line x1="-20" y1="-560" x2="560" y2="-560"/>
+  </g>
+  <!-- conduits from the reader up into the bay -->
+  <g id="pipes" stroke="#1f1d19" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M152 980 L152 600 Q152 560 120 548 L120 520"/>
+    <path d="M388 980 L388 600 Q388 560 420 548 L420 520"/>
+  </g>
+  <!-- the body bay behind glass -->
+  <rect x="110" y="170" width="320" height="360" fill="#0b0a09"/>
+  <rect id="podL" x="190" y="186" width="160" height="330" fill="url(#podG)" opacity="0"/>
+  <path d="M130 516 L410 516 L430 530 L110 530 Z" fill="#1a1814"/>
+  <ellipse cx="270" cy="508" rx="70" ry="9" fill="#2a2721"/>
+  <ellipse id="podRing" cx="270" cy="508" rx="62" ry="6" fill="none" stroke="#9fd6cf" stroke-width="2" opacity="0"/>
+  <!-- distant body: helmet + dark visor, backlit -->
+  <g id="body">
+    <path d="M232 330 Q232 316 246 314 L294 314 Q308 316 308 330 L300 352 L292 392 L290 420 L250 420 L248 392 L240 352 Z" fill="#090908"/>
+    <path d="M232 326 Q222 330 222 346 L220 386 L224 420 Q230 428 236 420 L236 386 L242 350 Z M308 326 Q318 330 318 346 L320 386 L316 420 Q310 428 304 420 L304 386 L298 350 Z" fill="#090908"/>
+    <path d="M250 416 L268 416 L267 462 L266 498 L270 506 L245 506 L249 498 L250 462 Z M290 416 L272 416 L273 462 L274 498 L270 506 L295 506 L291 498 L290 462 Z" fill="#090908"/>
+    <rect x="263" y="302" width="14" height="14" fill="#090908"/>
+    <path d="M252 284 Q252 258 270 258 Q288 258 288 284 L287 296 Q284 306 270 307 Q256 306 253 296 Z" fill="#090908"/>
+    <path d="M254 279 L286 279 L285 290 Q270 294 255 290 Z" fill="#141917"/>
+    <rect id="visor" x="257" y="283" width="26" height="3" rx="1.5" fill="#9fd6cf" opacity="0"/>
+    <circle id="visorG" cx="270" cy="285" r="22" fill="url(#tqG)" opacity="0"/>
+    <path id="rim" d="M253 290 L252 284 Q252 258 270 258 Q288 258 288 284 L287 290 M222 360 L222 346 Q222 330 232 326 Q232 316 246 314 L294 314 Q308 316 308 326 Q318 330 318 346 L318 360" fill="none" stroke="#c8efe8" stroke-width="1.4" opacity="0"/>
+  </g>
+  <use href="#emb" x="390" y="186" width="26" height="26" style="color:#3a372f"/>
+  <rect x="110" y="170" width="320" height="360" fill="none" stroke="#2e2b25" stroke-width="8"/>
+  <path d="M140 200 L190 180 M140 240 L250 190 M340 520 L420 470" stroke="#f3ecda" stroke-width="1.5" opacity=".07"/>
+  <!-- reader console -->
+  <path d="M150 780 L390 780 L410 800 L130 800 Z" fill="#3a352c" id="conTop"/>
+  <rect x="130" y="800" width="280" height="1160" fill="#24211b" id="conFront"/>
+  <rect x="130" y="800" width="280" height="3" fill="#4a4535"/>
+  <g stroke="#1a1814" stroke-width="2"><line x1="150" y1="830" x2="390" y2="830"/><line x1="150" y1="880" x2="390" y2="880"/><line x1="150" y1="930" x2="390" y2="930"/></g>
+  <g id="conLeds"><rect x="160" y="842" width="14" height="5" fill="#9fd6cf" opacity=".2"/><rect x="180" y="842" width="14" height="5" fill="#9fd6cf" opacity=".2"/><rect x="200" y="842" width="14" height="5" fill="#9fd6cf" opacity=".2"/><rect x="220" y="842" width="14" height="5" fill="#9fd6cf" opacity=".2"/><rect x="240" y="842" width="14" height="5" fill="#9fd6cf" opacity=".2"/></g>
+  <text x="380" y="860" fill="#6d6656" font-family="STM" font-size="11" text-anchor="end" letter-spacing="2">READER 03</text>
+  <rect id="slotGlow" x="180" y="778" width="180" height="4" fill="#9fd6cf" opacity="0"/>
+  <!-- the black box -->
+  <g id="bbox">
+    <path id="bTop" d="M195 660 L345 660 L335 644 L205 644 Z" fill="#3a352c"/>
+    <rect id="bFront" x="195" y="660" width="150" height="120" fill="#2a2620"/>
+    <rect x="199" y="664" width="142" height="112" fill="none" stroke="#151310" stroke-width="2"/>
+    <rect id="bPlate" x="208" y="672" width="96" height="44" fill="#cfc8b5"/>
+    <text x="214" y="692" fill="#2a2620" font-family="Raj" font-weight="700" font-size="20" letter-spacing="2">7E-04</text>
+    <g id="bTicks" stroke="#2a2620" stroke-width="2"></g>
+    <text id="bBodies" x="214" y="733" fill="#cfc8b5" font-family="STM" font-size="10" letter-spacing="1">BODIES: 1</text>
+    <g stroke="#151310" stroke-width="2"><line x1="210" y1="748" x2="330" y2="748"/><line x1="210" y1="756" x2="330" y2="756"/><line x1="210" y1="764" x2="330" y2="764"/></g>
+    <circle id="bLedG" cx="324" cy="690" r="22" fill="url(#redG)"/>
+    <circle id="bLed" cx="324" cy="690" r="5" fill="#d4503a"/>
+    <g id="bCracks" clip-path="url(#boxClip)" fill="none" stroke="#0b0a09" stroke-width="2" stroke-linejoin="round"></g>
+    <g id="bScuff" clip-path="url(#boxClip)"></g>
+  </g>
+  <!-- the arm that lowers it in -->
+  <g id="rclaw" fill="#1c1a16">
+    <rect x="262" y="-1000" width="16" height="1600"/>
+    <rect x="236" y="596" width="68" height="16"/>
+    <path d="M236 612 L230 652 L240 652 L246 612 Z M304 612 L310 652 L300 652 L294 612 Z"/>
+    <circle cx="270" cy="604" r="3" fill="#9fd6cf"/>
+  </g>
+ </g>
+</g>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top" id="topP"><span><b></b> BLACK BOX ARCHIVE // <span id="aisleN">AISLE 14-C</span></span><span id="clock">T+00:00</span></div>
+  <div class="topline hud" id="topL"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:282px;">
+    <div class="hd"><span>RETRIEVAL LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="panel hud arc" id="arcP" style="right:18px;top:54px;width:196px;">
+    <div class="hd"><span>ARCHIVE</span><span id="arcS">◇</span></div>
+    <div class="bd"><div class="lb">ARCHIVED UNITS:</div><div class="num" id="arcN">0</div><div class="dl" id="arcD"></div></div>
+  </div>
+  <div class="sub anch" id="subP" style="opacity:0;"><div class="who">ARCHIVIST</div><div class="say" id="say"></div></div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">SIGNAL LOST</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:812px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">הזיכרון נטען לגוף חדש · חזור/י לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+<div class="ov" id="black" style="background:#000;"></div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E, R = DFX.rnd;
+  var DUR = 30, D2R = Math.PI / 180;
+
+  // ═══ archive geometry (metres). aisle along +z, shelves face the aisle at x = ±XB ═══
+  var XB = 1.95, XP = 1.86, ROWS = 14, RH = 0.46, BH = 0.38, CW = 0.5, BW = 0.42, BAYN = 8, BAYL = 4.14, CEIL = 7.4, RAILY = 6.9;
+  function rowY(r) { return 0.2 + r * RH; }
+  function colZ(c) { return Math.floor(c / BAYN) * BAYL + (c % BAYN) * CW + 0.12; }
+  function zCol(z) { var b = Math.floor(z / BAYL), k = Math.floor((z - b * BAYL - 0.12) / CW); return b * BAYN + Math.max(0, Math.min(BAYN - 1, k)); }
+
+  // ═══ variant state ═══
+  var V0 = {}, SEED = 7, N = 1, COLD = 0, S = 1, SROW = 5, SCOL = 50, ZS = 25, YS = 2.5;
+  var AK = [], HK = [], TAGS = [], DEATHS = [], LITP = 0.12, LAMPOFF = 0, LAMPDEAD = {}, ARC0 = 4800, LOG = [], SAY = [], INTEG = 100, CR = [];
+  var COL = {};
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function mixA(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  function rgb(a) { return 'rgb(' + Math.round(a[0]) + ',' + Math.round(a[1]) + ',' + Math.round(a[2]) + ')'; }
+  function tone(w, c) { return mixA(hex(w), hex(c), COLD); }
+  function fmt(v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  var LINES = [
+    null,
+    ['כל הקופסאות כאן שותקות. שלך עדיין מהבהבת.', 'הנתונים עוברים. גוף חדש מחכה לך.'],
+    ['שוב את/ה. אני כבר זוכר/ת את המדף הזה.', 'הקופסה מתחממת. גוף שני מוכן.'],
+    ['פעם שלישית. הקופסה כבר סדוקה.', 'רוב הזיכרון עבר. רוב.']
+  ];
+  var LINES_LATE = [
+    ['עוד נורות כבו לידך הלילה.', 'שלך עדיין עונה. זה מה שחשוב.'],
+    ['אני יודע/ת את הדרך למדף שלך בעל פה.', 'תחזור/י. לא בא לי ללכת לכאן שוב.'],
+    ['בארכיון הזה כולם מחכים למישהו.', 'אל תיתן/י לנורה שלך לכבות.']
+  ];
+  var NAMES = ['3B-11', '9A-02', '4F-17', '6C-08', '2D-21', '8E-05'];
+
+  function setVariant(V) {
+    V = V || {}; V0 = V;
+    N = Math.max(1, V.n || 1); SEED = (V.seed == null ? 7 : V.seed);
+    var r = srnd((Math.abs(SEED) * 7919 + 13) % 233280), i;
+    for (i = 0; i < 3; i++) r();
+    COLD = Math.min(1, (N - 1) / 5);
+    // palette: sepia → steel as the deaths pile up
+    COL.fog = tone('#0c0b0a', '#090c0f'); COL.box = tone('#3b352b', '#2c343b'); COL.boxHi = tone('#4a4436', '#3a434b');
+    COL.shelf = tone('#1e1b16', '#171b1f'); COL.post = tone('#2e2a22', '#252b31'); COL.lbl = tone('#6f6755', '#56626c');
+    COL.floor = tone('#26221b', '#1c2126'); COL.ceil = tone('#17150f', '#111417'); COL.lamp = tone('#f3e6c8', '#d3e6ee');
+    COL.arm = tone('#2b2720', '#252a2f'); COL.armHi = tone('#4f493b', '#46505a'); COL.armLo = tone('#1a1813', '#15181b');
+    $('archBg').setAttribute('fill', rgb(COL.fog)); $('stage').style.background = rgb(COL.fog);
+    $('rdBg').setAttribute('fill', rgb(tone('#12110e', '#0d1013')));
+    $('bFront').setAttribute('fill', rgb(tone('#2c2821', '#242a30'))); $('bTop').setAttribute('fill', rgb(tone('#3f392f', '#353d44')));
+    $('conTop').setAttribute('fill', rgb(tone('#3a352c', '#2f363c'))); $('conFront').setAttribute('fill', rgb(tone('#24211b', '#1c2125')));
+    $('bPlate').setAttribute('fill', rgb(tone('#cfc8b5', '#b9c2c6')));
+    // where the box lives: side, row, column
+    S = r() < 0.5 ? -1 : 1;
+    SROW = 3 + Math.floor(r() * 6);
+    SCOL = 46 + Math.floor(r() * 18);
+    ZS = colZ(SCOL) + BW / 2; YS = rowY(SROW);
+    var aisle = 3 + Math.floor(r() * 38), aisleL = 'ABCDEF'.charAt(Math.floor(r() * 6));
+    DFX.text('aisleN', 'AISLE ' + (aisle < 10 ? '0' : '') + aisle + '-' + aisleL);
+    // the arm's path: glide, scan-stop, glide, scan-stop, arrive
+    var p1 = 6.0 + r() * 0.8, p2 = 9.3 + r() * 0.9;
+    var z1 = 6.5 + (ZS - 6.5) * (0.3 + r() * 0.12), z2 = 6.5 + (ZS - 6.5) * (0.64 + r() * 0.12);
+    AK = [[4.0, 6.5], [p1, z1, 'io'], [p1 + 1.1, z1 + 0.25, 'lin'], [p2, z2, 'io'], [p2 + 1.0, z2 + 0.25, 'lin'], [13.6, ZS, 'heavy']];
+    var h1 = 2.6 + r() * 2.2, h2 = 1.8 + r() * 2.6;
+    HK = [[4.0, 5.6], [p1, h1, 'io'], [p1 + 1.1, h1], [p2, h2, 'io'], [p2 + 1.0, h2], [13.6, YS + BH / 2, 'heavy']];
+    // labels the scanner reads on the way (other units — fallen comrades)
+    var donors = (V.donors && V.donors.length) ? V.donors : [];
+    TAGS = [];
+    var stops = [[p1 + 0.05, z1 + 0.6, h1], [p2 + 0.05, z2 + 0.6, h2]];
+    for (i = 0; i < stops.length; i++) {
+      var sd = r() < 0.5 ? -1 : 1, row = Math.max(0, Math.min(ROWS - 1, Math.round((stops[i][2] - 0.2) / RH) + (r() < 0.5 ? -1 : 1)));
+      var nm = donors.length ? donors[(Math.floor(r() * 997) + i) % donors.length] : 'UNIT ' + NAMES[Math.floor(r() * NAMES.length)];
+      var code = (1 + Math.floor(r() * 9)) + 'ABCDEF'.charAt(Math.floor(r() * 6)) + '-' + (10 + Math.floor(r() * 89));
+      TAGS.push({ t0: stops[i][0], t1: stops[i][0] + 1.05, side: sd, row: row, col: zCol(stops[i][1]), code: code, name: nm, st: r() < 0.6 ? 'DORMANT' : 'SILENT' });
+    }
+    // which lights are on (most are dark), and which neighbours go out for good
+    LITP = Math.max(0.05, 0.15 - 0.018 * (N - 1));
+    var nd = Math.min(12, 2 + N), cand = [];
+    for (var dr = -2; dr <= 2; dr++) for (var dc = -3; dc <= 3; dc++) {
+      if (!dr && !dc) continue;
+      var rr = SROW + dr; if (rr < 0 || rr >= ROWS) continue;
+      cand.push([rr, SCOL + dc, r()]);
+    }
+    cand.sort(function (a, b) { return a[2] - b[2]; });
+    DEATHS = [];
+    for (i = 0; i < nd && i < cand.length; i++) DEATHS.push({ row: cand[i][0], col: cand[i][1], t: 15.7 + i * (1.9 / nd) + r() * 0.12 });
+    LAMPOFF = r() * 6; LAMPDEAD = {};
+    for (i = 0; i < 24; i++) if (r() < 0.18 + 0.05 * Math.min(4, N - 1)) LAMPDEAD[i] = 1;
+    ARC0 = 4100 + Math.floor(r() * 700) + (N - 1) * 23;
+    // wear: cracks + scuffs on the box itself
+    CR = [];
+    var nc = Math.min(9, (N - 1) * 2 + (N > 1 ? 1 : 0));
+    for (i = 0; i < nc; i++) {
+      var u = r(), v = r(), pts = [[u, v]], a = r() * 6.28;
+      for (var k = 0; k < 4; k++) { a += (r() - 0.5) * 1.6; u += Math.cos(a) * (0.08 + r() * 0.1); v += Math.sin(a) * (0.08 + r() * 0.12); pts.push([u, v]); }
+      CR.push(pts);
+    }
+    var ch = '';
+    for (i = 0; i < CR.length; i++) {
+      var d = '';
+      for (k = 0; k < CR[i].length; k++) d += (k ? 'L' : 'M') + (195 + CR[i][k][0] * 150).toFixed(1) + ' ' + (660 + CR[i][k][1] * 120).toFixed(1);
+      ch += '<path d="' + d + '"/><path d="' + d + '" stroke="#6d6656" stroke-width="0.8" opacity=".5" transform="translate(1 1)"/>';
+    }
+    $('bCracks').innerHTML = ch;
+    var sc = '';
+    for (i = 0; i < Math.min(14, (N - 1) * 3); i++) sc += '<rect x="' + (195 + r() * 140).toFixed(0) + '" y="' + (660 + r() * 110).toFixed(0) + '" width="' + (4 + r() * 16).toFixed(0) + '" height="' + (1 + r() * 2).toFixed(0) + '" fill="#6d6656" opacity=".35"/>';
+    $('bScuff').innerHTML = sc;
+    var tk = '', nt = Math.min(N, 16);
+    for (i = 0; i < nt; i++) tk += '<line x1="' + (214 + i * 5.4).toFixed(1) + '" y1="700" x2="' + (214 + i * 5.4).toFixed(1) + '" y2="711"/>';
+    $('bTicks').innerHTML = tk + (N > 16 ? '<text x="300" y="711" font-family="STM" font-size="9" fill="#2a2620" stroke="none" text-anchor="end">+' + (N - 16) + '</text>' : '');
+    DFX.text('bBodies', 'BODIES: ' + N);
+    INTEG = N === 1 ? 100 : Math.max(81, 100 - (N - 1) * 2.3 - r() * 1.5);
+    var lines = N < LINES.length ? LINES[N] : LINES_LATE[Math.floor(r() * LINES_LATE.length)];
+    SAY = [[8.6, 12.4, lines[0]], [19.6, 23.4, lines[1]]];
+    LOG = [
+      [0.6, '&gt; UNIT 7E-04: SIGNAL LOST', 'hot'],
+      [1.7, '&gt; QUERY BLACK BOX ARCHIVE'],
+      [3.0, '&gt; ' + $('aisleN').textContent + ' // ROW ' + (SROW + 1)],
+      [4.3, '&gt; RETRIEVAL ARM DISPATCHED'],
+      [p1 + 0.1, '&gt; SCANNING LABELS...'],
+      [13.7, '&gt; SLOT 7E-04 FOUND', 'ok'],
+      [15.4, '&gt; EXTRACTING'],
+      [17.0, '&gt; ADJACENT: ' + nd + ' LIGHTS OUT', 'hot'],
+      [18.8, '&gt; READER 03: LINK OPEN'],
+      [19.9, '&gt; STREAMING ' + N + (N > 1 ? ' BODIES' : ' BODY') + ' OF MEMORY'],
+      [21.3, '&gt; INTEGRITY ' + (INTEG >= 100 ? '100%' : INTEG.toFixed(1) + '%'), INTEG >= 99 ? 'ok' : 'hot'],
+      [22.4, '&gt; NEW BODY: SYNC', 'ok'],
+      [23.5, '&gt; TRANSFER COMPLETE', 'ok']
+    ];
+  }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
+
+  // ═══ tiny 3D: yaw + pitch camera, near-plane clipping ═══
+  var F = 340, NEAR = 0.06, C = { x: 0, y: 2, z: 0, yaw: 0, pit: 0, cy: 1, sy: 0, cp: 1, sp: 0 };
+  function setCam(x, y, z, yaw, pit) { C.x = x; C.y = y; C.z = z; C.yaw = yaw; C.pit = pit; C.cy = Math.cos(yaw); C.sy = Math.sin(yaw); C.cp = Math.cos(pit); C.sp = Math.sin(pit); }
+  function cam(p) {
+    var dx = p[0] - C.x, dy = p[1] - C.y, dz = p[2] - C.z;
+    var x1 = dx * C.cy - dz * C.sy, z1 = dx * C.sy + dz * C.cy;
+    return [x1, dy * C.cp - z1 * C.sp, dy * C.sp + z1 * C.cp];
+  }
+  function scr(c) { return [270 + F * c[0] / c[2], 480 - F * c[1] / c[2]]; }
+  function polyD(pts) {
+    var cs = [], out = [], i;
+    for (i = 0; i < pts.length; i++) cs.push(cam(pts[i]));
+    var allIn = true;
+    for (i = 0; i < cs.length; i++) if (cs[i][2] < NEAR) { allIn = false; break; }
+    if (allIn) out = cs;
+    else for (i = 0; i < cs.length; i++) {
+      var a = cs[i], b = cs[(i + 1) % cs.length], ina = a[2] >= NEAR, inb = b[2] >= NEAR;
+      if (ina) out.push(a);
+      if (ina !== inb) { var k = (NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR]); }
+    }
+    if (out.length < 3) return '';
+    var d = '';
+    for (i = 0; i < out.length; i++) { var q = scr(out[i]); d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }
+    return d + 'Z';
+  }
+  function qX(x, y0, y1, z0, z1) { return [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]]; }
+  function qY(y, x0, x1, z0, z1) { return [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]; }
+  function qZ(z, x0, x1, y0, y1) { return [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]; }
+
+  // batched paths: one <path> per (layer, colour)
+  var BK, BD;
+  function bReset() { BK = []; BD = {}; }
+  function bAdd(key, d) { if (!d) return; if (BD[key] == null) { BD[key] = ''; BK.push(key); } BD[key] += d; }
+  function bOut() { var h = ''; for (var i = 0; i < BK.length; i++) { var p = BK[i].split('|'); h += '<path d="' + BD[BK[i]] + '" fill="' + p[1] + '"' + (p[2] ? ' opacity="' + p[2] + '"' : '') + '/>'; } return h; }
+  var FOGL = 13;
+  function fogF(depth) { return 1 - Math.exp(-Math.max(0, depth) / FOGL); }
+  function fogC(base, depth) { var f = fogF(depth); return rgb(mixA(base, COL.fog, f)); }
+  function band(depth) { return Math.min(30, Math.max(0, Math.floor(depth / 1.6))); }
+  function bandC(base, b) { return fogC(base, b * 1.6 + 0.8); }
+
+  // solid axis-aligned box: draw the (≤3) faces turned to the camera; shade by facing
+  function solid(x0, x1, y0, y1, z0, z1, base, hi, lo, out) {
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, dep = cam([cx, cy, cz])[2];
+    function f(pts, col) { var d = polyD(pts); if (d) out.push('<path d="' + d + '" fill="' + fogC(col, dep) + '"/>'); }
+    if (C.y > y1) f(qY(y1, x0, x1, z0, z1), hi); else if (C.y < y0) f(qY(y0, x0, x1, z0, z1), lo);
+    if (C.x > x1) f(qX(x1, y0, y1, z0, z1), base); else if (C.x < x0) f(qX(x0, y0, y1, z0, z1), base);
+    if (C.z < z0) f(qZ(z0, x0, x1, y0, y1), mixA(base, lo, 0.4)); else if (C.z > z1) f(qZ(z1, x0, x1, y0, y1), mixA(base, lo, 0.4));
+  }
+
+  function litState(side, row, col, t) {
+    if (side === S && row === SROW && col === SCOL) return 0;
+    for (var i = 0; i < DEATHS.length; i++) {
+      var D = DEATHS[i];
+      if (side === S && D.row === row && D.col === col) {
+        if (t < D.t - 0.45) return 1;
+        if (t < D.t) return DFX.flick(t, 0.06, i * 13 + 3, 0.5) ? 1 : 0.25;
+        return 0;
+      }
+    }
+    var h = R(SEED * 0.731 + side * 517.3 + row * 31.7 + col * 1.913);
+    var lp = (side === S && Math.abs(row - SROW) <= 3 && Math.abs(col - SCOL) <= 4) ? 0.42 : LITP;
+    return h < lp ? (h < lp * 0.22 ? 2 : 1) : 0;
+  }
+
+  // ═══ ARCHIVE RENDER ═══
+  var pulled = 0, lift = 0, gripX = 0;
+  function drawArchive(t) {
+    // ── arm and camera ──
+    var az = K(t, AK), hy = K(t, HK);
+    var azL = K(t - 0.45, AK);
+    var fz = Math.max(K(t, [[0, 1.6], [4, 2.9, 'out']]), azL - 3.5);
+    var fx = Math.sin(t * 0.45 + SEED) * 0.18, fy = 2.35 + Math.sin(t * 0.37) * 0.08;
+    var fyaw = Math.sin(t * 0.31 + SEED * 0.7) * 2.2 * D2R, fp = K(t, [[0, 10], [4, 8], [8, 4]]) * D2R;
+    var b = E.io(P(t, 13.0, 15.0));
+    var sx = -S * 0.25, sy = YS + 0.34, sz = ZS - 0.8, syaw = S * 57 * D2R;
+    var spit = (-5 + 11 * E.io(P(t, 17.1, 17.9))) * D2R;
+    setCam(fx + (sx - fx) * b, fy + (sy - fy) * b, fz + (sz - fz) * b, fyaw + (syaw - fyaw) * b, fp + (spit - fp) * b);
+
+    // extraction mechanics
+    var reach = E.out(P(t, 14.5, 15.3)), pull = E.heavy(P(t, 15.7, 16.9));
+    lift = E.io(P(t, 17.2, 18.0));
+    pulled = 0.72 * pull;
+    gripX = S * (0.3 + (XB - 0.04 - 0.3) * reach - pulled);
+
+    bReset();
+    var zA = Math.max(0, C.z - 3), zB = C.z + 60, i, r, c, s, dpt;
+    // floor & ceiling as fogged strips
+    for (var zz = Math.floor(zA); zz < zB; zz += 2) {
+      dpt = cam([0, 0, zz + 1])[2];
+      var bf = band(dpt);
+      bAdd('0|' + bandC(COL.floor, bf), polyD(qY(0, -XB, XB, zz, zz + 2)));
+      bAdd('0|' + bandC(COL.ceil, bf), polyD(qY(CEIL, -XB - 0.4, XB + 0.4, zz, zz + 2)));
+      bAdd('1|' + bandC(mixA(COL.floor, COL.lbl, 0.25), bf), polyD(qY(0.001, -0.62, -0.58, zz, zz + 1.6)) + polyD(qY(0.001, 0.58, 0.62, zz, zz + 1.6)));
+    }
+    // shelf back planes + upper wall
+    for (s = -1; s <= 1; s += 2) {
+      for (zz = Math.floor(zA / 3) * 3; zz < zB; zz += 3) {
+        dpt = cam([s * XB, 3, zz + 1.5])[2];
+        bAdd('0|' + bandC(COL.shelf, band(dpt)), polyD(qX(s * (XB + 0.02), 0, CEIL, zz, zz + 3)));
+      }
+    }
+    // boxes
+    var c0 = Math.max(0, zCol(zA) - 1), c1 = zCol(zB) + 1, lightH = '';
+    for (s = -1; s <= 1; s += 2) {
+      for (c = c0; c <= c1; c++) {
+        var z0 = colZ(c), z1 = z0 + BW;
+        var cc = cam([s * XB, 3, z0 + BW / 2]);
+        if (cc[2] < -1.5) continue;
+        var bb = band(cc[2]), boxC = bandC(COL.box, bb), lblC = bandC(COL.lbl, bb), near = cc[2] < 16;
+        for (r = 0; r < ROWS; r++) {
+          var y0 = rowY(r), y1 = y0 + BH;
+          var isP = s === S && r === SROW && c === SCOL;
+          if (isP && pulled > 0.002) { bAdd('2|#060605', polyD(qX(s * XB, y0, y1, z0, z1))); continue; }
+          bAdd('2|' + boxC, polyD(qX(s * XB, y0, y1, z0, z1)));
+          if (near) bAdd('3|' + lblC, polyD(qX(s * (XB - 0.003), y1 - 0.14, y1 - 0.05, z0 + 0.05, z0 + 0.22)));
+          var ls = isP ? 3 : litState(s, r, c, t);
+          if (ls) {
+            var lp = cam([s * (XB - 0.005), y0 + 0.07, z0 + BW - 0.07]);
+            if (lp[2] > NEAR && lp[2] < 60) {
+              var q = scr(lp); if (q[0] < -40 || q[0] > 580 || q[1] < -1000 || q[1] > 1960) continue;
+              var ff = 1 - fogF(lp[2]) * 0.75, rad = Math.max(0.9, F * 0.016 / lp[2]);
+              var lc = ls === 3 ? '#e2553c' : ls === 2 ? '#e0a040' : '#9fd6cf';
+              var lo = (ls === 3 ? (0.45 + 0.55 * DFX.flick(t, 0.5, 2, 0.6)) : ls < 1 ? ls : 1) * ff;
+              if (lp[2] < 14) lightH += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (rad * 5).toFixed(1) + '" fill="url(#' + (ls === 3 ? 'redG' : 'tqG') + ')" opacity="' + (lo * 0.45).toFixed(2) + '"/>';
+              lightH += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + lc + '" opacity="' + lo.toFixed(2) + '"/>';
+            }
+          }
+        }
+      }
+      // shelf lips + bay posts (stand proud of the boxes)
+      for (zz = Math.floor(zA / BAYL) * BAYL; zz < zB; zz += BAYL) {
+        dpt = cam([s * XP, 3, zz + BAYL / 2])[2];
+        var pc = bandC(COL.post, band(dpt));
+        for (r = 0; r <= ROWS; r++) { var ly = rowY(r) - 0.05; bAdd('4|' + pc, polyD(qX(s * XP, ly, ly + 0.035, zz, zz + BAYL))); }
+        bAdd('4|' + pc, polyD(qX(s * XP, 0, CEIL - 0.3, zz, zz + 0.1)));
+        bAdd('4|' + pc, polyD(qY(CEIL - 0.3, s * XB, s * XP, zz, zz + BAYL)));
+      }
+    }
+    // lamps
+    var lampH = '';
+    for (var li = 0; li < 22; li++) {
+      var lz = LAMPOFF + li * 6;
+      if (lz < zA - 2 || lz > zB) continue;
+      var on = P(t, 0.4 + li * 0.16, 0.5 + li * 0.16) * (t < 0.9 + li * 0.16 ? DFX.flick(t, 0.05, li * 5, 0.6) : 1);
+      if (LAMPDEAD[li]) on = t > 0.4 + li * 0.16 && t < 0.7 + li * 0.16 ? DFX.flick(t, 0.06, li, 0.4) * 0.6 : 0.06;
+      for (s = -1; s <= 1; s += 2) {
+        var lpC = mixA(COL.ceil, COL.lamp, 0.06 + 0.24 * on);
+        var lp2 = cam([s * 0.9, CEIL - 0.02, lz + 0.6]);
+        bAdd('5|' + fogC(lpC, lp2[2] * 0.6), polyD(qY(CEIL - 0.02, s * 1.15, s * 0.65, lz, lz + 1.2)));
+        if (on > 0.2 && lp2[2] > 0.3) { var qq = scr(lp2); lampH += '<circle cx="' + qq[0].toFixed(1) + '" cy="' + qq[1].toFixed(1) + '" r="' + (F * 1.6 / lp2[2]).toFixed(1) + '" fill="url(#lampG)" opacity="' + (0.28 * on * (1 - fogF(lp2[2]) * 0.8)).toFixed(2) + '"/>'; }
+      }
+    }
+    // ceiling rail
+    for (zz = Math.floor(zA); zz < zB; zz += 3) {
+      dpt = cam([0, RAILY, zz + 1.5])[2];
+      bAdd('6|' + bandC(COL.armLo, band(dpt)), polyD(qY(RAILY, -0.1, 0.1, zz, zz + 3)));
+    }
+    $('aisle').innerHTML = bOut() + lampH;
+    $('lights').innerHTML = lightH;
+
+    // ── the arm (and the pulled box) ──
+    var A = [], armOn = t > 3.9;
+    var bx0 = S * (XB - pulled), bx1 = S * (XB - pulled + 0.6), by = YS + 0.9 * lift, gx = gripX + (S * (XB - pulled) - gripX) * 0;
+    var boxDrawn = pulled > 0.002;
+    var shift = S * -0.35 * lift; // lifting also swings the box toward the aisle centre
+    if (boxDrawn) {
+      bx0 += shift; bx1 += shift; gx = S * (XB - pulled) + shift;
+      var xa = Math.min(bx0, bx1), xb = Math.max(bx0, bx1);
+      var hb = mixA(COL.box, COL.lamp, 0.2);
+      var gp = cam([bx0, by + BH / 2, ZS]);
+      if (gp[2] > 0.2) { var gq = scr(gp); A.push('<circle cx="' + gq[0].toFixed(1) + '" cy="' + gq[1].toFixed(1) + '" r="' + (F * 0.9 / gp[2]).toFixed(1) + '" fill="url(#lampG)" opacity=".22"/>'); }
+      solid(xa, xb, by, by + BH, ZS - BW / 2, ZS + BW / 2, hb, mixA(COL.boxHi, COL.lamp, 0.2), COL.armLo, A);
+      // label + light on its front face
+      var fxp = bx0 - S * 0.004, fd = cam([fxp, by + 0.2, ZS])[2];
+      var dl = polyD(qX(fxp, by + BH - 0.16, by + BH - 0.05, ZS - 0.16, ZS + 0.02)); if (dl) A.push('<path d="' + dl + '" fill="' + fogC(hex('#cfc8b5'), fd) + '"/>');
+      for (var ci = 0; ci < CR.length; ci++) {
+        var cd = '', ok = true;
+        for (var cj = 0; cj < CR[ci].length; cj++) {
+          var cu = Math.max(0, Math.min(1, CR[ci][cj][0])), cv = Math.max(0, Math.min(1, CR[ci][cj][1]));
+          var cp = cam([fxp, by + BH * (1 - cv), ZS - S * (BW / 2) + S * BW * cu * 1]);
+          if (cp[2] < NEAR) { ok = false; break; }
+          var cq = scr(cp); cd += (cj ? 'L' : 'M') + cq[0].toFixed(1) + ' ' + cq[1].toFixed(1);
+        }
+        if (ok) A.push('<path d="' + cd + '" fill="none" stroke="#0a0908" stroke-width="1.3"/>');
+      }
+      var lp3 = cam([fxp, by + 0.07, ZS + BW / 2 - 0.07]);
+      if (lp3[2] > NEAR) { var q3 = scr(lp3), r3 = F * 0.016 / lp3[2], lo3 = 0.45 + 0.55 * DFX.flick(t, 0.5, 2, 0.6); A.push('<circle cx="' + q3[0].toFixed(1) + '" cy="' + q3[1].toFixed(1) + '" r="' + (r3 * 6).toFixed(1) + '" fill="url(#redG)" opacity="' + (lo3 * 0.6).toFixed(2) + '"/><circle cx="' + q3[0].toFixed(1) + '" cy="' + q3[1].toFixed(1) + '" r="' + r3.toFixed(1) + '" fill="#e2553c" opacity="' + lo3.toFixed(2) + '"/>'); }
+    }
+    if (armOn) {
+      var hY = hy + 0.9 * lift, headX = shift * 0.5;
+      // trolley + column + head
+      solid(-0.32, 0.32, RAILY - 0.26, RAILY, az - 0.45, az + 0.45, COL.arm, COL.armHi, COL.armLo, A);
+      solid(headX - 0.06, headX + 0.06, hY + 0.18, RAILY - 0.26, az - 0.06, az + 0.06, COL.arm, COL.armHi, COL.armLo, A);
+      // telescopic reach toward the slot
+      if (reach > 0.001) {
+        var ex0 = headX, ex1 = boxDrawn ? gx : gripX;
+        solid(Math.min(ex0, ex1), Math.max(ex0, ex1), hY - 0.04, hY + 0.04, az - 0.04, az + 0.04, COL.armLo, COL.armHi, COL.armLo, A);
+      }
+      solid(headX - 0.24, headX + 0.24, hY - 0.16, hY + 0.18, az - 0.24, az + 0.24, COL.arm, COL.armHi, COL.armLo, A);
+      if (reach > 0.001) {
+        var gxx = boxDrawn ? gx : gripX;
+        solid(gxx - S * 0.06, gxx, hY - 0.24, hY + 0.24, az - 0.28, az - 0.22, COL.armHi, COL.armHi, COL.armLo, A);
+        solid(gxx - S * 0.06, gxx, hY - 0.24, hY + 0.24, az + 0.22, az + 0.28, COL.armHi, COL.armHi, COL.armLo, A);
+        solid(gxx - S * 0.1, gxx - S * 0.04, hY - 0.06, hY + 0.06, az - 0.26, az + 0.26, COL.arm, COL.armHi, COL.armLo, A);
+      }
+      // lens (faces down the aisle) + scan beam
+      var lens = cam([headX, hY - 0.165, az + 0.1]);
+      var scanOn = P(t, 4.6, 5.0) * (1 - P(t, 13.2, 13.6));
+      if (scanOn > 0 && lens[2] > NEAR) {
+        var ph = Math.floor((t - 4.6) / 1.5), sd = (ph % 2 ? -1 : 1) * (SEED % 2 ? 1 : -1);
+        for (var ti = 0; ti < TAGS.length; ti++) if (t >= TAGS[ti].t0 - 0.3 && t < TAGS[ti].t1) sd = TAGS[ti].side;
+        var sc2 = hy + Math.sin(t * 2.6) * 1.1, bz = az + 0.9;
+        var bd = polyD([[headX, hY - 0.165, az + 0.1], [sd * XB, Math.min(CEIL - 0.5, sc2 + 0.6), bz], [sd * XB, Math.max(0.1, sc2 - 0.6), bz + 0.3]]);
+        if (bd) A.push('<path d="' + bd + '" fill="#9fd6cf" opacity="' + (0.09 * scanOn).toFixed(3) + '"/>');
+        var sl = polyD(qX(sd * (XB - 0.01), Math.max(0.1, sc2 - 0.6), Math.min(CEIL - 0.5, sc2 + 0.6), bz, bz + 0.3));
+        if (sl) A.push('<path d="' + sl + '" fill="#c8efe8" opacity="' + (0.16 * scanOn).toFixed(3) + '"/>');
+      }
+      if (lens[2] > NEAR && C.y < hY - 0.16) { var lq = scr(lens), lr = F * 0.05 / lens[2]; A.push('<circle cx="' + lq[0].toFixed(1) + '" cy="' + lq[1].toFixed(1) + '" r="' + (lr * 3).toFixed(1) + '" fill="url(#tqG)" opacity=".7"/><circle cx="' + lq[0].toFixed(1) + '" cy="' + lq[1].toFixed(1) + '" r="' + lr.toFixed(1) + '" fill="#c8efe8"/>'); }
+    }
+    $('armG').innerHTML = A.join('');
+
+    // ── scan tags + the slot callout ──
+    var tg = '';
+    for (var k = 0; k < TAGS.length; k++) {
+      var T0 = TAGS[k]; if (t < T0.t0 || t > T0.t1) continue;
+      var tp = cam([T0.side * XB, rowY(T0.row) + BH / 2, colZ(T0.col) + BW / 2]); if (tp[2] < 0.3) continue;
+      var tq = scr(tp), ta = P(t, T0.t0, T0.t0 + 0.15) * (1 - P(t, T0.t1 - 0.2, T0.t1)) * (t < T0.t0 + 0.25 ? DFX.flick(t, 0.04, k, 0.6) : 1);
+      var w = 156, lx = tq[0] < 270 ? tq[0] + 26 : tq[0] - 26 - w, ly = Math.max(200, Math.min(700, tq[1] - 62));
+      lx = Math.max(10, Math.min(530 - w, lx));
+      var typed = Math.floor((t - T0.t0) * 40);
+      tg += '<g opacity="' + ta.toFixed(2) + '"><rect x="' + (tq[0] - 7).toFixed(1) + '" y="' + (tq[1] - 7).toFixed(1) + '" width="14" height="14" fill="none" stroke="#9fd6cf" stroke-width="1.5"/>' +
+        '<path d="M' + tq[0].toFixed(1) + ' ' + tq[1].toFixed(1) + ' L' + (lx + (tq[0] < 270 ? 0 : w)).toFixed(1) + ' ' + (ly + 20).toFixed(1) + '" stroke="#9fd6cf" stroke-width="1" fill="none"/>' +
+        '<rect x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" width="' + w + '" height="40" fill="rgba(10,9,8,.78)" stroke="#9fd6cf" stroke-width="1"/>' +
+        '<text x="' + (lx + 8).toFixed(1) + '" y="' + (ly + 16).toFixed(1) + '" fill="#9fd6cf">' + (T0.code + ' · ' + T0.st).slice(0, typed) + '</text>' +
+        '<text x="' + (lx + 8).toFixed(1) + '" y="' + (ly + 32).toFixed(1) + '" fill="#dad4bb" font-family="Heb, STM, sans-serif" font-size="12">' + esc(T0.name).slice(0, Math.max(0, typed - 10)) + '</text></g>';
+    }
+    var sa = P(t, 14.2, 14.45) * (1 - P(t, 17.4, 17.7));
+    if (sa > 0) {
+      var sp = cam([S * (XB - pulled) - S * 0.01 + shift, YS + BH / 2 + 0.9 * lift, ZS]);
+      if (sp[2] > 0.2) {
+        var sq = scr(sp), W2 = 176, px = sq[0] - W2 / 2 + S * -40, py = Math.max(150, Math.min(640, sq[1] - 190));
+        px = Math.max(10, Math.min(530 - W2, px));
+        var bk = 22 * (1 - E.out(P(t, 14.2, 14.6)));
+        tg += '<g opacity="' + (sa * (t < 14.5 ? DFX.flick(t, 0.04, 9, 0.7) : 1)).toFixed(2) + '">' +
+          '<path d="M' + (sq[0] - 30 - bk) + ' ' + (sq[1] - 24 - bk) + ' l0 -10 l10 0 M' + (sq[0] + 30 + bk) + ' ' + (sq[1] - 24 - bk) + ' l0 -10 l-10 0 M' + (sq[0] - 30 - bk) + ' ' + (sq[1] + 24 + bk) + ' l0 10 l10 0 M' + (sq[0] + 30 + bk) + ' ' + (sq[1] + 24 + bk) + ' l0 10 l-10 0" stroke="#e2553c" stroke-width="2" fill="none"/>' +
+          '<path d="M' + sq[0].toFixed(1) + ' ' + (sq[1] - 34 - bk).toFixed(1) + ' L' + (px + W2 / 2).toFixed(1) + ' ' + (py + 92).toFixed(1) + '" stroke="#dad4bb" stroke-width="1" fill="none"/>' +
+          '<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + W2 + '" height="92" fill="rgba(218,212,187,.94)"/>' +
+          '<rect x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + W2 + '" height="16" fill="#4a4535"/>' +
+          '<text x="' + (px + 8) + '" y="' + (py + 12) + '" fill="#dad4bb" font-size="9" letter-spacing="3">BLACK BOX</text>' +
+          '<text x="' + (px + 10) + '" y="' + (py + 42) + '" fill="#3d382c" font-family="Raj" font-weight="700" font-size="24" letter-spacing="3">7E-04</text>';
+        var nt = Math.min(N, 24), shownT = Math.min(nt, Math.floor((t - 14.5) * 14));
+        for (var ti2 = 0; ti2 < shownT; ti2++) tg += '<rect x="' + (px + 10 + ti2 * 6.5) + '" y="' + (py + 50) + '" width="2.5" height="12" fill="#3d382c"/>';
+        tg += '<text x="' + (px + 10) + '" y="' + (py + 80) + '" fill="#a5410e" font-size="11">BODIES: ' + (t > 14.9 ? N : '') + '</text></g>';
+      }
+    }
+    $('tagG').innerHTML = tg;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  // ═══ READER ═══
+  function drawReader(t, ctx) {
+    var drop = K(t, [[18.0, -300], [18.9, 0, 'out']]) + Math.sin(P(t, 18.9, 19.2) * Math.PI) * -3;
+    tr('bbox', 0, drop);
+    var cl = K(t, [[18.0, -300], [18.9, 0, 'out'], [19.15, 0], [19.9, -720, 'io']]);
+    tr('rclaw', 0, cl);
+    var push = 1 + 0.07 * E.io(P(t, 22.6, 29.5));
+    tr('rdIn', 0, 0, 0, 270, 360, push);
+    // box light: red → turquoise
+    var turn = P(t, 20.7, 21.3), gl = turn > 0 && turn < 1 ? DFX.flick(t, 0.05, 6, 0.5) : (turn >= 1 ? 1 : 0);
+    var red = t < 20.7 || !gl;
+    DFX.attr('bLed', 'fill', red ? '#e2553c' : '#9fd6cf'); DFX.attr('bLedG', 'fill', red ? 'url(#redG)' : 'url(#tqG)');
+    op('bLed', red ? (0.5 + 0.5 * DFX.flick(t, 0.5, 2, 0.6)) : 1); op('bLedG', red ? 0.7 : 0.95);
+    op('slotGlow', P(t, 19.0, 19.4) * (0.6 + 0.4 * Math.sin(t * 5)));
+    for (var i = 0; i < 5; i++) op($('conLeds').children[i], t > 19.2 + i * 0.35 ? 0.9 : 0.15);
+    // the body lights up
+    var pod = K(t, [[18, 0.08], [21.6, 0.08], [22.3, 1, 'out']]) * (t > 21.6 && t < 22.1 ? DFX.flick(t, 0.05, 11, 0.6) : 1);
+    op('podL', pod); op('podRing', P(t, 21.9, 22.4));
+    var vz = P(t, 22.2, 22.5) * (t < 22.6 ? DFX.flick(t, 0.04, 12, 0.6) : 1);
+    op('visor', vz); op('visorG', vz * (0.7 + 0.3 * Math.sin(t * 3))); op('rim', P(t, 21.8, 22.6) * 0.8);
+    // data pouring upward, from the box to the body
+    var di = P(t, 19.3, 19.8) * (1 - P(t, 23.4, 24.2));
+    if (di > 0) {
+      var pd = push;
+      var X = function (x, y) { return [270 + (x - 270) * pd, 360 + (y - 360) * pd]; };
+      for (var k = 0; k < 22; k++) {
+        var x0 = 205 + k * 6.2, x1 = 246 + k * 2.2, yb = 644, yt = 500;
+        var sp = 120 + R(k * 3 + 1) * 160, len = 10 + R(k * 7 + 2) * 26;
+        for (var m = 0; m < 3; m++) {
+          var ph = ((t - 19.3) * sp + R(k * 11 + m * 5) * 200) % 180;
+          var f0 = ph / 144, f1 = (ph + len) / 144;
+          if (f0 > 1) continue; f1 = Math.min(1, f1);
+          var a = X(x0 + (x1 - x0) * f0, yb + (yt - yb) * f0), b2 = X(x0 + (x1 - x0) * f1, yb + (yt - yb) * f1);
+          ctx.globalAlpha = di * (0.35 + 0.6 * R(k + m * 13)) * (1 - f0 * 0.6);
+          ctx.strokeStyle = R(k * 5 + m) > 0.8 ? '#f3ecda' : '#9fd6cf';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke();
+        }
+      }
+      // tiny glyph blocks drifting up past the glass
+      for (var g = 0; g < 30; g++) {
+        var gy = 640 - ((t - 19.3) * (40 + R(g) * 60) + R(g * 9) * 300) % 300, gx = 200 + R(g * 4) * 140;
+        var q = X(gx, gy);
+        ctx.globalAlpha = di * 0.6 * R(g * 2 + Math.floor(t * 8));
+        ctx.fillStyle = '#9fd6cf'; ctx.fillRect(q[0], q[1], 2 + R(g * 3) * 5, 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (t > 22) DFX.dust(ctx, t, { n: 26, x: 150, y: 190, w: 240, h: 320, seed: 5, color: '#c8efe8', alpha: 0.35 * P(t, 22, 23.5) });
+  }
+
+  var logEl = $('log');
+  function render(t, ctx) {
+    var inA = t < 18.0;
+    $('arch').style.display = inA ? '' : 'none';
+    op('rd', inA ? 0 : 1);
+    if (inA) drawArchive(t);
+    else { $('aisle').innerHTML = ''; $('armG').innerHTML = ''; $('lights').innerHTML = ''; $('tagG').innerHTML = ''; }
+    if (!inA) drawReader(t, ctx);
+    if (inA && t > 0.5) DFX.dust(ctx, t, { n: 30, x: 20, y: 80, w: 500, h: 800, seed: 13, color: rgb(COL.lamp), alpha: 0.22 });
+
+    op('black', K(t, [[0, 1], [0.9, 0, 'out'], [17.55, 0], [17.95, 1, 'lin'], [18.15, 1], [18.6, 0, 'out']]));
+    var g = (t > 17.85 && t < 18.05) || (t > 20.75 && t < 20.9) || (t > 25.1 && t < 25.2);
+    $('world').style.transform = g ? 'translate(' + ((R(Math.floor(t * 40)) - 0.5) * 18).toFixed(1) + 'px,0)' : '';
+
+    // ── HUD ──
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [], j;
+    for (j = 0; j < LOG.length; j++) if (t >= LOG[j][0]) shown.push(LOG[j]);
+    DFX.log(logEl, t, shown.slice(-4));
+    op('logP', P(t, 0.5, 0.8) * (t < 1.2 ? DFX.flick(t, 0.07, 1, 0.7) : 1) * (1 - P(t, 25.0, 25.4)));
+    var dead = 0;
+    for (j = 0; j < DEATHS.length; j++) if (t >= DEATHS[j].t) dead++;
+    var cnt = Math.round(ARC0 * E.out(P(t, 1.0, 3.2))) + dead;
+    DFX.text('arcN', fmt(cnt));
+    DFX.text('arcD', dead ? '+' + dead + ' TONIGHT' : '');
+    DFX.text('arcS', dead && t < DEATHS[dead - 1].t + 0.3 ? '◆' : '◇');
+    op('arcP', P(t, 1.0, 1.3) * (1 - P(t, 25.0, 25.4)));
+    var say = '', sa = 0;
+    for (j = 0; j < SAY.length; j++) if (t >= SAY[j][0] && t < SAY[j][1]) { say = SAY[j][2].slice(0, Math.floor((t - SAY[j][0]) * 24)); sa = P(t, SAY[j][0], SAY[j][0] + 0.2) * (1 - P(t, SAY[j][1] - 0.3, SAY[j][1])); }
+    DFX.text('say', say); op('subP', sa);
+    var phs = t < 3.0 ? 'SIGNAL LOST' : t < 13.7 ? 'LOCATING BLACK BOX' : t < 18 ? 'EXTRACTION' : t < 23.5 ? 'MEMORY TRANSFER' : 'COMPLETE';
+    DFX.text('phase', phs);
+    var pc = Math.round(100 * P(t, 0.8, 23.6));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.5, 0.8) * (1 - P(t, 24.8, 25.1)));
+    var r0 = P(t, 25.2, 25.7), r1 = P(t, 25.35, 25.85), r2 = P(t, 25.6, 26.1);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'android'; window.DEATH_SCENE = 'a-archive';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>

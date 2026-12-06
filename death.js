@@ -10,6 +10,7 @@
   var FB_API_KEY = 'AIzaSyBQylFseHge48iq3U5CqgJJZPdHM5QHbtA';
   var SIDE = window.DEATH_SIDE === 'android' ? 'android' : 'machine';
   var CFG = DEATH_CFG;
+  var ROUTED = false, testKey0 = /[?&]test=/.test(location.search);
   // content: what the GM saved in the admin panel (cached on the phone), else the draft in death-data.js
   function pool() {
     var p = J('dth_pool', null), list = [], k, it;
@@ -191,6 +192,39 @@
     '#dO .none span{font-family:Heb,sans-serif;font-size:15px;display:block;margin-top:8px;}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  // ── which video: every camp has several scenes. Each phone deals them like a shuffled deck —
+  //    all of them before any repeats, never the same one twice in a row. Not tied to the death number.
+  //    The QR opens death-machine.html / death-android.html, which forwards to the dealt scene.
+  var SCENES = {
+    machine: ['death-machine.html', 'death-scene-m-network.html', 'death-scene-m-village.html', 'death-scene-m-theater.html', 'death-scene-m-market.html'],
+    android: ['death-android.html', 'death-scene-a-drop.html', 'death-scene-a-debrief.html', 'death-scene-a-archive.html', 'death-scene-a-sim.html']
+  };
+  function here() { var m = /([^\/?#]+\.html)/.exec(location.pathname); return m ? m[1] : SCENES[SIDE][0]; }
+  function nextScene() {
+    var list = SCENES[SIDE], bag = J('dth_bag_' + SIDE, []), last = g('dth_scene_' + SIDE), ok = [], i;
+    for (i = 0; i < bag.length; i++) if (list.indexOf(bag[i]) >= 0) ok.push(bag[i]);
+    if (!ok.length) {
+      ok = list.slice();
+      for (i = ok.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), q = ok[i]; ok[i] = ok[j]; ok[j] = q; }
+      if (ok.length > 1 && ok[0] === last) { q = ok[0]; ok[0] = ok[ok.length - 1]; ok[ok.length - 1] = q; }
+    }
+    P('dth_bag_' + SIDE, ok);
+    return ok[0];
+  }
+  function useScene(sc) {
+    var bag = J('dth_bag_' + SIDE, []), i = bag.indexOf(sc);
+    if (i >= 0) bag.splice(i, 1);
+    P('dth_bag_' + SIDE, bag); s('dth_scene_' + SIDE, sc);
+  }
+  (function route() {
+    if (/[?&]stay=1/.test(location.search)) return;
+    var last = parseInt(g('dth_last') || '0', 10), lo = J('dth_last_out', null);
+    var replay = !testKey0 && last && Date.now() - last < CFG.cooldownMin * 60000 && lo;
+    var want = replay && lo.scene ? lo.scene : nextScene();
+    if (want && want !== here() && SCENES[SIDE].indexOf(want) >= 0) { ROUTED = true; location.replace(want + location.search); }
+  })();
+  if (ROUTED) return;
+
   var gate = document.createElement('div'); gate.id = 'dG'; document.body.appendChild(gate);
   var out = document.createElement('div'); out.id = 'dO'; document.body.appendChild(out);
   var skip = document.createElement('button'); skip.id = 'dSkip'; skip.textContent = 'SKIP ▸'; document.body.appendChild(skip);
@@ -247,6 +281,7 @@
       };
       var id = now.toString(36) + Math.floor(Math.random() * 1e6).toString(36);
       rec.id = id;
+      rec.scene = here(); useScene(rec.scene);
       if (TEST) rec.test = true;
       var pend = J('dth_pending', {}); pend[id] = rec; P('dth_pending', pend);   // queue first: never lost
       if (!TEST) P('dth_last_out', rec);
@@ -257,7 +292,7 @@
     gate.style.display = 'none';
     // sound: started inside the tap so phones allow it
     try {
-      audio = new Audio('sfx/death-' + SIDE + '.mp3');
+      audio = new Audio('sfx/death-' + (window.DEATH_SCENE || SIDE) + '.mp3');
       audio.preload = 'auto';
       var pp = audio.play(); if (pp && pp['catch']) pp['catch'](function () {});
     } catch (e) { audio = null; }

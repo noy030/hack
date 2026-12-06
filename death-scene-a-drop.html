@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>DROP POD — ANDROID</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+.sub{position:absolute;left:70px;right:70px;top:700px;text-align:center;background:rgba(10,9,8,.74);padding:8px 10px 10px;}
+.sub .who{font-size:10px;letter-spacing:4px;color:#9fd6cf;margin-bottom:6px;}
+.sub .say{font-family:'Heb',sans-serif;font-size:20px;color:#f3ecda;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.6);min-height:26px;}
+.cd{position:absolute;left:0;right:0;top:776px;text-align:center;font-family:'Raj',sans-serif;font-weight:700;font-size:92px;line-height:1;color:#dad4bb;letter-spacing:6px;text-shadow:0 0 18px rgba(212,80,58,.55),3px 3px 0 rgba(0,0,0,.5);}
+.cd small{display:block;font-family:'STM',monospace;font-size:11px;letter-spacing:5px;font-weight:400;text-shadow:none;margin-top:4px;}
+.stamp{position:absolute;left:120px;right:120px;top:632px;text-align:center;}
+.stamp .bd{font-family:'Raj',sans-serif;font-weight:700;font-size:22px;letter-spacing:5px;padding:6px 0 4px;}
+.tel .bd{line-height:1.9;}
+.tel .row b{font-weight:400;color:#a5410e;}
+.tel .sh{height:7px;border:1px solid #3d382c;padding:1px;margin-top:3px;}
+.tel .sh i{display:block;height:100%;background:#3d382c;width:100%;}
+.warn{position:absolute;left:60px;right:60px;top:600px;text-align:center;background:rgba(165,65,14,.88);color:#f3ecda;font-size:12px;letter-spacing:3px;padding:6px 0;box-shadow:3px 3px 0 rgba(0,0,0,.35);}
+.visT{position:absolute;left:0;right:0;top:196px;text-align:center;font-size:11px;letter-spacing:5px;color:#9fd6cf;text-shadow:0 0 8px rgba(159,214,207,.6);}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage" style="background:#000;">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- original unit emblem -->
+  <symbol id="emb" viewBox="-50 -50 100 100">
+    <path d="M-14 -36 A38 38 0 1 0 14 -36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="-46" x2="0" y2="-22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -12 L14 6 L0 24 L-14 6 Z" fill="currentColor"/>
+    <path d="M-22 -2 L-34 10 L-22 22 M22 -2 L34 10 L22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <radialGradient id="lampG"><stop offset="0" stop-color="#fffaf0" stop-opacity=".8"/><stop offset=".45" stop-color="#fbf4e2" stop-opacity=".22"/><stop offset="1" stop-color="#fbf4e2" stop-opacity="0"/></radialGradient>
+  <radialGradient id="redG"><stop offset="0" stop-color="#ff6a3c" stop-opacity=".8"/><stop offset="1" stop-color="#d4503a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="heatG"><stop offset=".45" stop-color="#fff2c8" stop-opacity="1"/><stop offset=".62" stop-color="#ffb05a" stop-opacity=".85"/><stop offset=".8" stop-color="#d4503a" stop-opacity=".35"/><stop offset="1" stop-color="#a5410e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowG"><stop offset="0" stop-color="#fff2c8" stop-opacity="1"/><stop offset=".25" stop-color="#ffb05a" stop-opacity=".7"/><stop offset="1" stop-color="#d4503a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cloudG"><stop offset="0" stop-color="#e8e2d0" stop-opacity=".85"/><stop offset=".6" stop-color="#d8d1bd" stop-opacity=".45"/><stop offset="1" stop-color="#d8d1bd" stop-opacity="0"/></radialGradient>
+  <radialGradient id="moonG"><stop offset="0" stop-color="#f3ecda" stop-opacity=".5"/><stop offset="1" stop-color="#f3ecda" stop-opacity="0"/></radialGradient>
+  <radialGradient id="visG"><stop offset="0" stop-color="#9fd6cf" stop-opacity="0"/><stop offset=".75" stop-color="#9fd6cf" stop-opacity="0"/><stop offset="1" stop-color="#9fd6cf" stop-opacity=".22"/></radialGradient>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#111"/><stop id="sk1" offset=".55" stop-color="#333"/><stop id="sk2" offset="1" stop-color="#777"/></linearGradient>
+  <linearGradient id="spaceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080b"/><stop offset=".6" stop-color="#16171c"/><stop id="sp2" offset="1" stop-color="#4a4a50"/></linearGradient>
+  <linearGradient id="extG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0c10"/><stop id="ex1" offset=".55" stop-color="#2a2c33"/><stop id="ex2" offset="1" stop-color="#6c6a66"/></linearGradient>
+  <linearGradient id="shaftG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0c0a"/><stop offset="1" stop-color="#1a1815"/></linearGradient>
+  <clipPath id="winClip"><rect x="-46" y="-124" width="92" height="182" rx="10"/></clipPath>
+  <clipPath id="openClip"><rect x="120" y="230" width="300" height="490" rx="44"/></clipPath>
+</defs>
+
+<!-- ══════════ 1. LAUNCH BAY (side cross-section) ══════════ -->
+<g id="bay">
+ <g id="bayCam">
+  <!-- exterior far below the station -->
+  <rect x="-20" y="1080" width="580" height="1800" fill="url(#extG)"/>
+  <g id="extStars"></g>
+  <path id="earthB" d="M-400 1720 Q270 1560 940 1720 L940 2900 L-400 2900 Z" fill="#2b2d2a"/>
+  <path d="M-400 1720 Q270 1560 940 1720" id="limbB" stroke="#c9bfa4" stroke-width="5" fill="none" opacity=".55"/>
+  <g id="earthClouds" fill="#9c9888" opacity=".35"></g>
+  <!-- hull mass + shaft -->
+  <rect x="-20" y="-900" width="580" height="940" fill="#16140f"/>
+  <rect x="-20" y="690" width="170" height="400" fill="#1d1a15"/>
+  <rect x="390" y="690" width="170" height="400" fill="#1d1a15"/>
+  <rect x="150" y="645" width="240" height="445" fill="url(#shaftG)"/>
+  <g id="shaftL" fill="#d4503a"><rect x="152" y="720" width="5" height="12"/><rect x="152" y="800" width="5" height="12"/><rect x="152" y="880" width="5" height="12"/><rect x="152" y="960" width="5" height="12"/><rect x="152" y="1040" width="5" height="12"/><rect x="383" y="720" width="5" height="12"/><rect x="383" y="800" width="5" height="12"/><rect x="383" y="880" width="5" height="12"/><rect x="383" y="960" width="5" height="12"/><rect x="383" y="1040" width="5" height="12"/></g>
+  <path d="M-20 1090 L150 1090 M390 1090 L560 1090" stroke="#4a4535" stroke-width="4"/>
+  <path d="M-20 1094 L150 1094 L150 1110 L-20 1110 Z M390 1094 L560 1094 L560 1110 L390 1110 Z" fill="#2b2822"/>
+  <!-- back wall -->
+  <rect x="-20" y="40" width="580" height="585" fill="#2e2a24"/>
+  <g stroke="#3a362e" stroke-width="2"><path d="M60 40 V625 M150 40 V625 M390 40 V625 M480 40 V625 M-20 330 H560"/></g>
+  <text x="270" y="400" text-anchor="middle" font-family="Raj" font-weight="700" font-size="230" fill="#35312a">03</text>
+  <!-- background cradles (other pods of this window) -->
+  <g id="cradles">
+   <g transform="translate(98 300)"><rect x="-44" y="-110" width="88" height="200" rx="40" fill="none" stroke="#45403a" stroke-width="3" stroke-dasharray="6 5"/><rect x="-6" y="-150" width="12" height="40" fill="#3a362e"/><circle id="cr0L" cx="0" cy="-122" r="4" fill="#3f6a35"/></g>
+   <g transform="translate(442 300)"><rect x="-44" y="-110" width="88" height="200" rx="40" fill="none" stroke="#45403a" stroke-width="3" stroke-dasharray="6 5"/><rect x="-6" y="-150" width="12" height="40" fill="#3a362e"/><circle id="cr1L" cx="0" cy="-122" r="4" fill="#3f6a35"/></g>
+   <text id="cr0T" x="98" y="412" text-anchor="middle" font-family="STM" font-size="9" letter-spacing="1" fill="#8e8774">POD 02</text>
+   <text id="cr0S" x="98" y="425" text-anchor="middle" font-family="STM" font-size="8" letter-spacing="1" fill="#6b6556">DEPLOYED</text>
+   <text id="cr1T" x="442" y="412" text-anchor="middle" font-family="STM" font-size="9" letter-spacing="1" fill="#8e8774">POD 04</text>
+   <text id="cr1S" x="442" y="425" text-anchor="middle" font-family="STM" font-size="8" letter-spacing="1" fill="#6b6556">DEPLOYED</text>
+  </g>
+  <!-- ceiling -->
+  <rect x="-20" y="30" width="580" height="18" fill="#3d392f"/>
+  <g id="lamps"><rect x="40" y="48" width="90" height="6" fill="#f6f0e0"/><rect x="410" y="48" width="90" height="6" fill="#f6f0e0"/>
+   <ellipse cx="85" cy="70" rx="120" ry="80" fill="url(#lampG)"/><ellipse cx="455" cy="70" rx="120" ry="80" fill="url(#lampG)"/></g>
+  <rect x="256" y="48" width="28" height="186" fill="#3a362e"/><rect x="262" y="48" width="4" height="186" fill="#4a453b"/>
+  <!-- alarm light -->
+  <g id="alarm"><rect x="250" y="56" width="40" height="10" fill="#5a2a1a"/><ellipse id="alarmG" cx="270" cy="66" rx="170" ry="110" fill="url(#redG)" opacity="0"/></g>
+  <!-- the pod -->
+  <g id="podW">
+  <g id="pod" transform="translate(270 430)">
+    <rect x="-22" y="-212" width="44" height="30" fill="#4a4535"/>
+    <path d="M-62 -182 Q0 -205 62 -182 L84 -120 L90 80 Q90 150 0 182 Q-90 150 -90 80 L-84 -120 Z" fill="#cfc8b5" stroke="#2b2822" stroke-width="2"/>
+    <path d="M-90 92 Q0 124 90 92 Q90 150 0 182 Q-90 150 -90 92 Z" fill="#4a4535"/>
+    <path id="podScorch" d="M-90 70 Q0 104 90 70 L90 100 Q0 132 -90 100 Z" fill="#3a2e22" opacity="0"/>
+    <path d="M-84 -120 L84 -120 M-88 70 L88 70" stroke="#9e9682" stroke-width="2"/>
+    <path d="M-74 -110 L-74 60 M74 -110 L74 60" stroke="#b5ad97" stroke-width="2"/>
+    <rect x="-46" y="-124" width="92" height="182" rx="10" fill="#0b0a09"/>
+    <g clip-path="url(#winClip)">
+      <rect x="-40" y="-118" width="80" height="4" fill="#9fd6cf" opacity=".25"/>
+      <!-- the new body: backlit helmeted silhouette, visor dark -->
+      <path d="M-40 60 L-40 -10 Q-38 -34 -16 -40 L16 -40 Q38 -34 40 -10 L40 60 Z" fill="#1c1a17"/>
+      <ellipse cx="0" cy="-70" rx="24" ry="28" fill="#1f1d19"/>
+      <path d="M-24 -74 Q-22 -98 0 -98 Q22 -98 24 -74" stroke="#fbf4e2" stroke-width="1.5" fill="none" opacity=".4"/>
+      <path d="M-20 -72 Q0 -80 20 -72 L18 -60 Q0 -54 -18 -60 Z" fill="#070606"/>
+      <rect id="podVis" x="-14" y="-69" width="28" height="3" rx="1.5" fill="#9fd6cf" opacity=".12"/>
+      <path d="M-6 -42 L-6 -30 M6 -42 L6 -30" stroke="#2b2822" stroke-width="3"/>
+      <g id="door" transform="translate(-100 0)">
+        <rect x="-46" y="-124" width="92" height="182" fill="#bfb8a3"/>
+        <path d="M-46 -64 H46 M-46 20 H46" stroke="#9e9682" stroke-width="2"/>
+        <use href="#emb" x="-24" y="-46" width="48" height="48" style="color:#3d382c"/>
+        <rect x="-36" y="-116" width="72" height="12" fill="#4a4535"/>
+        <text id="doorT" x="0" y="-107" text-anchor="middle" font-family="STM" font-size="8" fill="#dad4bb" letter-spacing="1">BODY 1</text>
+        <rect x="40" y="-124" width="6" height="182" fill="#8e8774"/>
+      </g>
+    </g>
+    <rect x="-46" y="-124" width="92" height="182" rx="10" fill="none" stroke="#2b2822" stroke-width="3"/>
+    <text x="0" y="-140" text-anchor="middle" font-family="STM" font-size="10" fill="#4a4535" letter-spacing="2">7E-04</text>
+    <path d="M-70 76 L-56 84 M-40 82 L-26 88 M26 88 L40 82 M56 84 L70 76" stroke="#cfc8b5" stroke-width="3"/>
+  </g>
+  </g>
+  <!-- side clamps -->
+  <g id="clL"><rect x="-10" y="420" width="196" height="22" fill="#3d392f"/><rect x="-10" y="426" width="196" height="4" fill="#57524a"/><path d="M174 408 L190 408 L190 454 L174 454 Z" fill="#2b2822"/><circle id="lkL" cx="160" cy="431" r="4" fill="#d4503a"/></g>
+  <g id="clR"><rect x="354" y="420" width="196" height="22" fill="#3d392f"/><rect x="354" y="426" width="196" height="4" fill="#57524a"/><path d="M350 408 L366 408 L366 454 L350 454 Z" fill="#2b2822"/><circle id="lkR" cx="380" cy="431" r="4" fill="#d4503a"/></g>
+  <!-- floor doors + slab -->
+  <rect id="dL" x="150" y="626" width="122" height="18" fill="#4a4535"/>
+  <rect id="dR" x="268" y="626" width="122" height="18" fill="#4a4535"/>
+  <path id="dStr" d="M150 626 H390" stroke="#d4a33a" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="-20" y="625" width="170" height="66" fill="#3a362e"/><rect x="390" y="625" width="170" height="66" fill="#3a362e"/>
+  <path d="M-20 625 H150 M390 625 H560" stroke="#57524a" stroke-width="3"/>
+  <path d="M100 640 L130 640 M410 640 L440 640" stroke="#d4a33a" stroke-width="6" stroke-dasharray="6 6"/>
+ </g>
+</g>
+
+<!-- ══════════ 2. RE-ENTRY: far side view ══════════ -->
+<g id="side" opacity="0">
+  <g id="sideCam">
+  <rect x="-20" y="-900" width="580" height="2800" fill="url(#spaceG)"/>
+  <g id="sideStars" fill="#e8e3da"></g>
+  <circle id="sideEarth" cx="270" cy="4120" r="3500" fill="#24261f"/>
+  <circle id="sideLimb" cx="270" cy="4120" r="3506" fill="none" stroke="#c9bfa4" stroke-width="8" opacity=".5"/>
+  <circle cx="270" cy="4120" r="3540" fill="none" stroke="#c9bfa4" stroke-width="40" opacity=".08"/>
+  <g id="sideClouds" fill="#a8a392" opacity=".28"></g>
+  <g id="dpods"></g>
+  <g id="mainStreak">
+    <path id="msT" d="" stroke="#dad4bb" stroke-width="2" fill="none" opacity=".35"/>
+    <path id="msG" d="" stroke="#d4503a" stroke-width="12" fill="none" opacity=".3" stroke-linecap="round"/>
+    <path id="msC" d="" stroke="#ffd9a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle id="msH" cx="0" cy="0" r="40" fill="url(#glowG)"/>
+  </g>
+  </g>
+</g>
+
+<!-- ══════════ 3. RE-ENTRY: chase cam looking straight down ══════════ -->
+<g id="top" opacity="0">
+  <g id="map"></g>
+  <rect id="mapTint" x="-20" y="-900" width="580" height="2800" fill="#000" opacity=".3"/>
+  <g id="lz" stroke="#9fd6cf" fill="none" stroke-width="1.5"><circle r="18"/><circle r="30" stroke-dasharray="4 6"/><path d="M-44 0 H-24 M24 0 H44 M0 -44 V-24 M0 24 V44"/><text x="36" y="-34" font-family="STM" font-size="10" fill="#9fd6cf" stroke="none" letter-spacing="2" id="lzT">LZ</text></g>
+  <g id="clouds"></g>
+  <g id="podTop" transform="translate(270 480)">
+    <circle id="halo" r="120" fill="url(#heatG)"/>
+    <circle r="62" fill="#cfc8b5" stroke="#2b2822" stroke-width="2"/>
+    <circle r="50" fill="none" stroke="#9e9682" stroke-width="2"/>
+    <circle r="22" fill="#4a4535"/>
+    <use href="#emb" x="-20" y="-20" width="40" height="40" style="color:#cfc8b5"/>
+    <g fill="#4a4535"><rect x="-6" y="-62" width="12" height="10"/><rect x="-6" y="52" width="12" height="10"/><rect x="-62" y="-6" width="10" height="12"/><rect x="52" y="-6" width="10" height="12"/></g>
+    <circle id="topScorch" r="62" fill="#3a2e22" opacity="0"/>
+    <g id="retro" opacity="0" fill="#9fd6cf"><circle cx="-40" cy="-40" r="7"/><circle cx="40" cy="-40" r="7"/><circle cx="40" cy="40" r="7"/><circle cx="-40" cy="40" r="7"/></g>
+  </g>
+</g>
+
+<!-- ══════════ 4. IMPACT: ground level in the forest ══════════ -->
+<g id="gnd" opacity="0">
+  <g id="gCam">
+    <g id="gBack"></g>
+    <path id="gStreakG" d="" stroke="#d4503a" stroke-width="16" fill="none" opacity=".35" stroke-linecap="round"/>
+    <path id="gStreak" d="" stroke="#ffd9a0" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle id="gHead" r="30" fill="url(#glowG)" opacity="0"/>
+    <g id="gPod" transform="translate(292 690)">
+      <path d="M-30 -10 Q-30 -46 -14 -58 Q0 -66 14 -58 Q30 -46 30 -10 Z" fill="#8e8774" stroke="#1c1a17" stroke-width="1.5"/>
+      <path d="M-30 -10 Q0 4 30 -10" stroke="#ff9a4a" stroke-width="3" fill="none" id="gPodHot"/>
+      <rect x="-12" y="-46" width="24" height="26" rx="4" fill="#3d382c"/>
+    </g>
+    <path id="gRim" d="M200 702 Q240 676 292 678 Q344 676 384 702 Z" fill="#1a1712"/>
+    <g id="gMid"></g>
+    <ellipse id="gShock" cx="292" cy="690" rx="10" ry="3" fill="none" stroke="#fff2c8" stroke-width="3" opacity="0"/>
+    <circle id="gFire" cx="292" cy="682" r="200" fill="url(#glowG)" opacity="0"/>
+    <g id="gNear"></g>
+  </g>
+</g>
+
+<!-- ══════════ 5. POV: inside the pod, looking out of the hatch ══════════ -->
+<g id="pov" opacity="0">
+  <g id="outW" clip-path="url(#openClip)">
+    <g id="out"></g>
+    <g id="hatch">
+      <rect x="120" y="230" width="300" height="490" rx="44" fill="#2a2722" stroke="#14120f" stroke-width="4"/>
+      <rect x="150" y="268" width="240" height="414" rx="30" fill="none" stroke="#3a362e" stroke-width="3"/>
+      <path d="M150 475 H390" stroke="#3a362e" stroke-width="3"/>
+      <use href="#emb" x="235" y="350" width="70" height="70" style="color:#35312a"/>
+      <rect x="236" y="530" width="68" height="16" rx="4" fill="#3d392f"/>
+      <g id="bolts" fill="#5a2a1a"><circle cx="150" cy="262" r="6"/><circle cx="390" cy="262" r="6"/><circle cx="150" cy="688" r="6"/><circle cx="390" cy="688" r="6"/></g>
+      <g id="hLines" stroke="#9fd6cf" stroke-width="2" fill="none" opacity="0"><rect x="124" y="234" width="292" height="482" rx="40"/></g>
+    </g>
+  </g>
+  <g id="inner">
+    <path fill="#0f0e0c" fill-rule="evenodd" d="M-20 -900 H560 V1860 H-20 Z M164 230 H376 A44 44 0 0 1 420 274 V676 A44 44 0 0 1 376 720 H164 A44 44 0 0 1 120 676 V274 A44 44 0 0 1 164 230 Z"/>
+    <path d="M-20 -900 L120 230 M560 -900 L420 230 M-20 1860 L120 720 M560 1860 L420 720" stroke="#1e1c18" stroke-width="3"/>
+    <path d="M64 170 L476 170 M64 780 L476 780 M40 140 V810 M500 140 V810" stroke="#1b1916" stroke-width="2"/>
+    <rect x="116" y="226" width="308" height="498" rx="47" fill="none" stroke="#3a362e" stroke-width="5"/>
+    <rect id="rimLit" x="116" y="226" width="308" height="498" rx="47" fill="none" stroke="#c99a6a" stroke-width="2" opacity="0"/>
+    <g fill="#2b2822"><rect x="60" y="380" width="26" height="90" rx="4"/><rect x="454" y="380" width="26" height="90" rx="4"/></g>
+    <circle id="pStat" cx="73" cy="396" r="4" fill="#d4503a"/>
+    <path d="M30 900 Q270 820 510 900 L560 1860 L-20 1860 Z" fill="#0a0908"/>
+    <path d="M-20 860 L120 760 M560 860 L420 760" stroke="#2b2822" stroke-width="18"/>
+  </g>
+  <!-- visor HUD (turquoise, inside the helmet) -->
+  <g id="visor" opacity="0">
+    <rect x="-20" y="-900" width="580" height="2760" fill="url(#visG)"/>
+    <g stroke="#9fd6cf" stroke-width="2" fill="none">
+      <path d="M40 210 V180 H70 M470 180 H500 V210 M40 770 V800 H70 M470 800 H500 V770"/>
+      <circle cx="270" cy="475" r="5"/><path d="M270 455 V465 M270 485 V495 M250 475 H260 M280 475 H290"/>
+    </g>
+    <rect id="visStrip" x="70" y="178" width="400" height="3" fill="#9fd6cf" opacity=".6"/>
+  </g>
+</g>
+<rect id="flash" x="-20" y="-1000" width="580" height="2960" fill="#fffaf0" opacity="0"/>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+<div class="ov" id="black" style="background:#000;opacity:1;"></div>
+
+<div id="hud">
+  <div class="hud top"><span><b></b> DROP SEQUENCE // 7E-04 · <span id="bodyN">BODY 1</span></span><span id="clock">T+00:00</span></div>
+  <div class="topline hud"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:292px;">
+    <div class="hd"><span>SYSTEM LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="panel hud tel" id="telP" style="right:18px;top:54px;width:190px;opacity:0;">
+    <div class="hd"><span>DESCENT</span><span id="telM">◆</span></div>
+    <div class="bd">
+      <div class="row"><span>ALT</span><span id="tAlt">--</span></div>
+      <div class="row"><span>SPD</span><span id="tSpd">--</span></div>
+      <div class="row"><span>HULL</span><span id="tTmp">--</span></div>
+      <div class="row"><span>SHIELD</span><span id="tShd">100%</span></div>
+      <div class="sh"><i id="tShB"></i></div>
+    </div>
+  </div>
+  <div class="panel stamp anch" id="stamp" style="opacity:0;"><div class="hd"><span>BAY 03</span><span>◆</span></div><div class="bd" id="stampT">BODY #1 LOADED</div></div>
+  <div class="cd anch" id="cd" style="opacity:0;"><span id="cdN">3</span><small id="cdS">LAUNCH IN</small></div>
+  <div class="warn anch" id="warn" style="opacity:0;"></div>
+  <div class="visT anch" id="visT" style="opacity:0;">VISOR ONLINE · <span id="visW">LZ</span></div>
+  <div class="sub anch" id="subP" style="opacity:0;"><div class="who">OPERATOR</div><div class="say" id="say"></div></div>
+  <div class="hud bot" id="botP">
+    <div class="row"><span id="phase">BAY 03</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:792px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">הגוף החדש בשטח · חזור/י לקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, tr = DFX.tr, op = DFX.op, E = DFX.E, rnd = DFX.rnd;
+  var DUR = 30;
+  var IMPACT = 18.55;
+
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function f1(v) { return v.toFixed(1); }
+
+  // ═══ variation tables ═══
+  var TODS = [
+    { name: 'DUSK', sk: ['#221d24', '#5a4640', '#b98a5e'], ex: ['#3a2f2e', '#a67e58'], far: '#3a302c', ruin: '#2e2622', mid: '#1d1915', near: '#070605', ground: '#16120e', fog: '#8c7560', tint: '#3a2010', tintA: 0.28, moon: 0, stars: 0.3, amb: '#c99a6a' },
+    { name: 'NIGHT', sk: ['#07090d', '#151a24', '#2e3542'], ex: ['#151a24', '#3d4452'], far: '#1a1e26', ruin: '#151820', mid: '#0e1014', near: '#030304', ground: '#08090b', fog: '#4a5262', tint: '#050a18', tintA: 0.55, moon: 1, stars: 1, amb: '#9fb0c0' },
+    { name: 'PRE-DAWN', sk: ['#14171b', '#323c3e', '#7d8a80'], ex: ['#2a3234', '#7d8a80'], far: '#283030', ruin: '#202626', mid: '#151918', near: '#050606', ground: '#0d0f0e', fog: '#7a8780', tint: '#0c1a18', tintA: 0.4, moon: 0, stars: 0.5, amb: '#b8c4b8' }
+  ];
+  var WEA = ['CLEAR', 'RAIN', 'FOG'];
+  var SITES = ['F-12 // NORTH FOREST', 'C-07 // FLOODED BLOCKS', 'K-03 // OLD OVERPASS', 'B-19 // TOWER GROVE', 'H-22 // RAIL YARD', 'D-05 // PINE RIDGE', 'M-14 // CATHEDRAL RUINS', 'A-09 // DRY RIVER'];
+  var OPS = [
+    null,
+    ['גוף חדש נטען. אני איתך כל הדרך למטה.', 'נחיתה בעוד 10 שניות.', 'החום במעטפת עולה. זה צפוי, תחזיק/י מעמד.', 'נחיתה מאושרת. הצוהר נפתח. צא/י לשטח.'],
+    ['שוב בתא השיגור? הפעם ננחת בשקט.', 'נחיתה בעוד 10 שניות.', 'המגן התרמי כבר שחוק. תחזיק/י חזק.', 'את/ה על הקרקע. הסנסורים איתך.'],
+    ['גוף שלישי. אל תתרגל/י לזה.', 'נחיתה בעוד 10 שניות. תתכונן/י לטלטלה.', 'המעטפת נסדקת. אני מעבירה כוח למגן.', 'עדיין שלם/ה? טוב. הם מחכים לך שם.']
+  ];
+  var OPS_LATE = [
+    ['כבר אין לנו הרבה תרמילים במפרץ הזה.', 'נחיתה בעוד 10 שניות. אולי פחות.', 'אני מאבדת אותך ברעש... תישאר/י איתי.', 'נחתת. אני לא יודעת איך, אבל נחתת.'],
+    ['שוב את/ה. הקופסה השחורה זוכרת כל נפילה.', 'נחיתה בעוד 10 שניות.', 'הטמפרטורה מעל הגבול. אל תשחרר/י עכשיו.', 'הצוהר נפתח. תהיה/י זהיר/ה הפעם.']
+  ];
+
+  var S = {}; // current variant state
+  var LOG = [], SAY = [], WARN = [];
+  var midTrees = [], cloudsD = [], extraPods = [];
+
+  // ── forest silhouette builders ──
+  function treeShape(x, base, h, w, kind, col) {
+    var s = '';
+    if (kind === 0) { // conifer
+      s += '<path d="M' + f1(x) + ' ' + f1(base - h) + ' L' + f1(x + w * 0.5) + ' ' + f1(base - h * 0.35) + ' L' + f1(x + w * 0.18) + ' ' + f1(base - h * 0.38) + ' L' + f1(x + w * 0.6) + ' ' + f1(base - h * 0.08) + ' L' + f1(x - w * 0.6) + ' ' + f1(base - h * 0.08) + ' L' + f1(x - w * 0.18) + ' ' + f1(base - h * 0.38) + ' L' + f1(x - w * 0.5) + ' ' + f1(base - h * 0.35) + ' Z" fill="' + col + '"/>';
+      s += '<rect x="' + f1(x - w * 0.05) + '" y="' + f1(base - h * 0.1) + '" width="' + f1(w * 0.1) + '" height="' + f1(h * 0.1 + 2) + '" fill="' + col + '"/>';
+    } else { // broadleaf
+      s += '<rect x="' + f1(x - w * 0.06) + '" y="' + f1(base - h * 0.55) + '" width="' + f1(w * 0.12) + '" height="' + f1(h * 0.55 + 2) + '" fill="' + col + '"/>';
+      s += '<circle cx="' + f1(x) + '" cy="' + f1(base - h * 0.72) + '" r="' + f1(w * 0.42) + '" fill="' + col + '"/>';
+      s += '<circle cx="' + f1(x - w * 0.3) + '" cy="' + f1(base - h * 0.55) + '" r="' + f1(w * 0.3) + '" fill="' + col + '"/>';
+      s += '<circle cx="' + f1(x + w * 0.32) + '" cy="' + f1(base - h * 0.58) + '" r="' + f1(w * 0.32) + '" fill="' + col + '"/>';
+    }
+    return s;
+  }
+  function ruinShape(x, base, w, h, col, r) {
+    var top = base - h, d = 'M' + f1(x) + ' ' + base + ' L' + f1(x) + ' ' + f1(top), n = 4 + Math.floor(r() * 4), i;
+    for (i = 1; i <= n; i++) d += ' L' + f1(x + w * i / n) + ' ' + f1(top + (r() < 0.5 ? r() * h * 0.35 : 0));
+    d += ' L' + f1(x + w) + ' ' + base + ' Z';
+    var s = '<path d="' + d + '" fill="' + col + '"/>';
+    for (i = 0; i < 6; i++) if (r() < 0.6) s += '<rect x="' + f1(x + 4 + r() * (w - 12)) + '" y="' + f1(top + h * 0.3 + r() * h * 0.5) + '" width="5" height="7" fill="#000" opacity=".35"/>';
+    return s;
+  }
+  function stars(r, y0, y1, n, a) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += '<circle cx="' + f1(r() * 540) + '" cy="' + f1(y0 + r() * (y1 - y0)) + '" r="' + f1(0.5 + r() * 1.1) + '" fill="#e8e3da" opacity="' + (a * (0.3 + r() * 0.7)).toFixed(2) + '"/>';
+    return s;
+  }
+
+  function buildGround(r) {
+    var T = S.tod, hy = 700, s = '', i, x;
+    s += '<rect x="-20" y="-900" width="580" height="1620" fill="url(#skyG)"/>';
+    if (S.wea !== 1) s += stars(r, -600, 520, 70, T.stars * (S.wea === 2 ? 0.3 : 1));
+    if (T.moon && S.wea === 0) { var mxx = 110 + Math.floor(r() * 80); s += '<circle cx="' + mxx + '" cy="250" r="70" fill="url(#moonG)"/><circle cx="' + mxx + '" cy="250" r="13" fill="#efe9da"/>'; }
+    // ruined city skyline far away
+    x = -20;
+    while (x < 560) { var w = 30 + r() * 50, h = 60 + r() * 150; if (r() < 0.75) s += ruinShape(x, hy - 30, w, h, T.ruin, r); x += w + r() * 20; }
+    s += '<rect x="-20" y="' + (hy - 40) + '" width="580" height="60" fill="' + T.far + '"/>';
+    for (i = 0; i < 46; i++) s += treeShape(-20 + i * 13 + r() * 8, hy - 18, 40 + r() * 50, 22 + r() * 14, r() < 0.6 ? 0 : 1, T.far);
+    s += '<rect x="-20" y="' + (hy - 6) + '" width="580" height="1200" fill="' + T.ground + '"/>';
+    $('gBack').innerHTML = s;
+    // mid trees (bend at impact)
+    s = ''; midTrees = [];
+    var mx = [30, 80, 128, 176, 232, 350, 404, 452, 500, 255, 330];
+    for (i = 0; i < mx.length; i++) {
+      x = mx[i] + (r() - 0.5) * 20;
+      var b = hy + 4 + r() * 8, hh = 120 + r() * 110;
+      if (Math.abs(x - 292) < 40) hh *= 0.55;
+      s += '<g id="mt' + i + '">' + treeShape(x, b, hh, 46 + r() * 30, r() < 0.5 ? 0 : 1, T.mid) + '</g>';
+      midTrees.push([x, b]);
+    }
+    $('gMid').innerHTML = s;
+    // near frame: big dark trunks + ground lip
+    s = '<path d="M-20 1860 L-20 760 Q120 730 260 770 Q420 740 560 770 L560 1860 Z" fill="' + T.near + '"/>';
+    s += '<path d="M-20 -900 L-20 140 Q40 170 70 130 Q110 160 150 110 Q190 120 200 60 Q240 40 230 -20 L230 -900 Z" fill="' + T.near + '"/>';
+    s += '<path d="M560 -900 L560 90 Q510 120 480 80 Q440 100 420 40 Q380 30 390 -40 L390 -900 Z" fill="' + T.near + '"/>';
+    s += '<path d="M70 130 L74 190 M150 110 L152 150 M480 80 L478 140" stroke="' + T.near + '" stroke-width="2"/>';
+    $('gNear').innerHTML = s;
+  }
+
+  function buildOut(r) {
+    var T = S.tod, hy = 560, s = '', i, x;
+    s += '<rect x="-20" y="-900" width="580" height="1480" fill="url(#skyG)"/>';
+    if (S.wea !== 1) s += stars(r, 230, 460, 30, T.stars * (S.wea === 2 ? 0.3 : 1));
+    if (T.moon && S.wea === 0) s += '<circle cx="350" cy="300" r="50" fill="url(#moonG)"/><circle cx="350" cy="300" r="9" fill="#efe9da"/>';
+    x = 100;
+    while (x < 440) { var w = 24 + r() * 40, h = 40 + r() * 110; if (r() < 0.7) s += ruinShape(x, hy - 20, w, h, T.ruin, r); x += w + r() * 16; }
+    for (i = 0; i < 30; i++) s += treeShape(110 + i * 11 + r() * 6, hy - 10, 50 + r() * 60, 22 + r() * 14, r() < 0.6 ? 0 : 1, T.far);
+    s += '<rect x="-20" y="' + (hy - 14) + '" width="580" height="1400" fill="' + T.ground + '"/>';
+    var px = [118 + r() * 20, 166 + r() * 16, 382 + r() * 18, 424 + r() * 10];
+    for (i = 0; i < px.length; i++) s += treeShape(px[i], hy + 26 + r() * 16, 170 + r() * 90, 54 + r() * 26, r() < 0.5 ? 0 : 1, T.mid);
+    for (i = 0; i < 5; i++) s += treeShape(210 + i * 30 + r() * 14, hy + 6, 70 + r() * 50, 30 + r() * 12, r() < 0.6 ? 0 : 1, T.mid);
+    // crater rim in the foreground (we sit in it), the blown hatch lands on it
+    s += '<path d="M-20 1860 L-20 640 Q120 600 270 622 Q420 600 560 646 L560 1860 Z" fill="#191510"/>';
+    s += '<path d="M-20 640 Q120 600 270 622 Q420 600 560 646" stroke="#ff9a4a" stroke-width="2" fill="none" opacity=".35"/>';
+    s += '<g id="fires"><circle cx="190" cy="618" r="16" fill="url(#glowG)"/><circle cx="372" cy="622" r="12" fill="url(#glowG)"/></g>';
+    $('out').innerHTML = s;
+  }
+
+  function buildMap(r) {
+    // world units: landing zone at (0,0); seen from straight above
+    var s = '', i, x, y, ang, rr, c = S.city;
+    s += '<rect x="-9000" y="-9000" width="18000" height="18000" fill="#37392b"/>';
+    for (i = 0; i < 40; i++) { x = (r() - 0.5) * 9000; y = (r() - 0.5) * 9000; s += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(300 + r() * 900) + '" fill="' + (r() < 0.5 ? '#2e3124' : '#46473a') + '" opacity=".7"/>'; }
+    // river
+    var d = 'M' + f1(-5000) + ' ' + f1(S.riv), yy = S.riv;
+    for (i = 1; i <= 40; i++) { yy += (r() - 0.5) * 260; d += ' L' + f1(-5000 + i * 250) + ' ' + f1(yy); }
+    s += '<path d="' + d + '" stroke="#4d5a5c" stroke-width="70" fill="none" stroke-linejoin="round"/>';
+    s += '<path d="' + d + '" stroke="#5f6c6a" stroke-width="30" fill="none" stroke-linejoin="round" opacity=".6"/>';
+    // ruined city grid
+    var g = 90;
+    s += '<g>';
+    for (i = -9; i <= 9; i++) {
+      s += '<path d="M' + f1(c[0] + i * g * 1.3) + ' ' + f1(c[1] - 1300) + ' V' + f1(c[1] + 1300) + '" stroke="#5c5849" stroke-width="12"/>';
+      s += '<path d="M' + f1(c[0] - 1300) + ' ' + f1(c[1] + i * g * 1.3) + ' H' + f1(c[0] + 1300) + '" stroke="#5c5849" stroke-width="12"/>';
+    }
+    for (i = 0; i < 260; i++) {
+      var gx = Math.floor(r() * 18) - 9, gy = Math.floor(r() * 18) - 9;
+      x = c[0] + gx * g * 1.3 + 12; y = c[1] + gy * g * 1.3 + 12;
+      if (Math.sqrt(gx * gx + gy * gy) > 9 * (0.6 + r() * 0.5)) continue;
+      var bw = 30 + r() * 60, bh = 30 + r() * 60;
+      s += '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(bw) + '" height="' + f1(bh) + '" fill="' + (r() < 0.5 ? '#7d7664' : '#6b6556') + '"/>';
+      if (r() < 0.6) s += '<circle cx="' + f1(x + r() * bw) + '" cy="' + f1(y + r() * bh) + '" r="' + f1(10 + r() * 22) + '" fill="#4a5038"/>';
+    }
+    s += '</g>';
+    // forest canopy: dense blobs, getting finer close to the landing zone
+    for (i = 0; i < 520; i++) {
+      ang = r() * 6.2832; rr = 140 + Math.pow(r(), 0.8) * 2600;
+      x = Math.cos(ang) * rr; y = Math.sin(ang) * rr;
+      var dc = Math.sqrt((x - c[0]) * (x - c[0]) + (y - c[1]) * (y - c[1]));
+      if (dc < 700 && r() < 0.7) continue;
+      s += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(18 + r() * 44) + '" fill="' + (r() < 0.5 ? '#2a2d20' : '#41452f') + '"/>';
+    }
+    for (i = 0; i < 260; i++) {
+      ang = r() * 6.2832; rr = 9 + Math.pow(r(), 0.7) * 150;
+      x = Math.cos(ang) * rr; y = Math.sin(ang) * rr;
+      var tr0 = 2.2 + r() * 4.2 * (0.5 + rr / 120);
+      s += '<circle cx="' + f1(x + 0.6) + '" cy="' + f1(y + 0.6) + '" r="' + f1(tr0) + '" fill="#1d1f16"/>';
+      s += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(tr0) + '" fill="' + (r() < 0.5 ? '#3a3e2a' : '#4c5138') + '"/>';
+    }
+    s += '<circle cx="0" cy="0" r="8" fill="#5a5244" opacity=".8"/>';
+    $('map').innerHTML = s;
+  }
+
+  function buildSide(r) {
+    $('sideStars').innerHTML = stars(r, -900, 560, 90, 1);
+    var s = '';
+    for (var i = 0; i < 9; i++) s += '<ellipse cx="' + f1(r() * 540) + '" cy="' + f1(660 + r() * 300) + '" rx="' + f1(60 + r() * 120) + '" ry="' + f1(6 + r() * 12) + '"/>';
+    $('sideClouds').innerHTML = s;
+    // other pods of the same drop window (fallen comrades) — streaks with names
+    s = ''; extraPods = [];
+    var names = S.donors.length ? S.donors.slice(0, 3) : [];
+    for (i = 0; i < names.length; i++) {
+      var ox = [-150, 140, 60][i], oy = [-160, -260, 120][i];
+      extraPods.push([ox, oy]);
+      s += '<g id="xp' + i + '"><path id="xpL' + i + '" d="" stroke="#c99a6a" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/><circle id="xpH' + i + '" r="12" fill="url(#glowG)"/><text id="xpT' + i + '" font-family="STM" font-size="10" fill="#dad4bb" letter-spacing="1" opacity=".75"></text></g>';
+    }
+    $('dpods').innerHTML = s;
+    for (i = 0; i < names.length; i++) DFX.text('xpT' + i, String(names[i]).toUpperCase().slice(0, 16));
+  }
+
+  function buildBayExt(r) {
+    $('extStars').innerHTML = stars(r, 1110, 1600, 50, 0.8);
+    var s = '';
+    for (var i = 0; i < 8; i++) s += '<ellipse cx="' + f1(r() * 540) + '" cy="' + f1(1720 + r() * 200) + '" rx="' + f1(60 + r() * 140) + '" ry="' + f1(5 + r() * 10) + '"/>';
+    $('earthClouds').innerHTML = s;
+  }
+
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), seed = (V.seed == null ? 7 : V.seed), r = srnd((Math.abs(seed) * 7 + 13) % 233280), i;
+    r(); r();
+    S.n = n; S.donors = V.donors || [];
+    S.todI = Math.floor(r() * 3); S.tod = TODS[S.todI];
+    S.wea = Math.floor(r() * 3);
+    S.site = SITES[Math.floor(r() * SITES.length)];
+    S.roll = (r() - 0.5) * 12;
+    S.city = [(r() < 0.5 ? -1 : 1) * (500 + r() * 700), (r() < 0.5 ? -1 : 1) * (400 + r() * 600)];
+    S.riv = (r() - 0.5) * 2400;
+    S.mapRot = (r() - 0.5) * 90;
+    S.off = [(r() - 0.5) * 2200, (r() - 0.5) * 2200];
+    S.rough = Math.min(2.6, 1 + 0.4 * (n - 1));
+    S.peak = 1480 + Math.min(6, n - 1) * 95 + Math.floor(r() * 60);
+    S.shield = n === 1 ? 92 : Math.max(18, 92 - (n - 1) * 13 - Math.floor(r() * 6));
+    S.hull = n === 1 ? 97 : Math.max(41, 97 - (n - 1) * 9 - Math.floor(r() * 5));
+    S.g = (3.8 + n * 0.35 + r() * 0.4).toFixed(1);
+    S.lzDrift = n >= 4 ? 30 + Math.floor(r() * 40) : 0;
+    var T = S.tod;
+    DFX.attr('sk0', 'stop-color', T.sk[0]); DFX.attr('sk1', 'stop-color', T.sk[1]); DFX.attr('sk2', 'stop-color', T.sk[2]);
+    DFX.attr('ex1', 'stop-color', T.ex[0]); DFX.attr('ex2', 'stop-color', T.ex[1]); DFX.attr('sp2', 'stop-color', T.ex[1]);
+    DFX.attr('mapTint', 'fill', T.tint); $('mapTint').style.opacity = T.tintA;
+    buildGround(r); buildOut(r); buildMap(r); buildSide(r); buildBayExt(r);
+    // background cradles: other pods of this drop window
+    var dn = S.donors;
+    DFX.text('cr0T', 'POD 02' + (dn[0] ? ' · ' + String(dn[0]).toUpperCase().slice(0, 12) : ''));
+    DFX.text('cr1T', 'POD 04' + (dn[1] ? ' · ' + String(dn[1]).toUpperCase().slice(0, 12) : ''));
+    DFX.text('cr0S', dn[0] ? 'DEPLOYED' : 'VACANT'); DFX.text('cr1S', dn[1] ? 'DEPLOYED' : 'VACANT');
+    // clouds for the chase cam (between the pod and the ground)
+    cloudsD = [];
+    var nc = S.wea === 2 ? 22 : S.wea === 1 ? 18 : 11, cs = '';
+    for (i = 0; i < nc; i++) { cloudsD.push([r() * 6.2832, 0.15 + r() * 1.2, r(), 0.6 + r() * 0.8, r()]); cs += '<ellipse id="cl' + i + '" rx="100" ry="70" fill="url(#cloudG)"/>'; }
+    $('clouds').innerHTML = cs;
+    var cgs = $('cloudG').getElementsByTagName('stop');
+    var cc = S.wea === 1 ? '#8e8a80' : S.wea === 2 ? '#cfcabb' : '#e8e2d0';
+    for (i = 0; i < cgs.length; i++) cgs[i].setAttribute('stop-color', cc);
+    // texts
+    DFX.text('bodyN', 'BODY ' + n); DFX.text('doorT', 'BODY ' + n); DFX.text('stampT', 'BODY #' + n + ' LOADED');
+    DFX.text('lzT', 'LZ ' + S.site.split(' ')[0]);
+    DFX.text('visW', S.tod.name + ' · ' + WEA[S.wea]);
+    var hot = n >= 3 ? 'hot' : '';
+    LOG = [
+      [0.4, '&gt; DROP BAY 03 // POWER ON'],
+      [1.2, '&gt; BODY #' + n + ': TRANSFER COMPLETE' + (n > 1 ? '' : '')],
+      [2.6, '&gt; HATCH SEALED', 'ok'],
+      [3.4, '&gt; CLAMPS LOCKED', 'ok'],
+      [4.3, '&gt; LZ ' + S.site],
+      [5.2, '&gt; LAUNCH SEQUENCE'],
+      [7.4, '&gt; POD RELEASED', 'hot'],
+      [9.6, '&gt; ATMOSPHERIC ENTRY', hot],
+      [12.8, '&gt; HULL TEMP ' + S.peak + '°C', 'hot'],
+      [15.6, '&gt; RETRO THRUSTERS', 'ok'],
+      [17.3, '&gt; BRACE FOR IMPACT', 'hot'],
+      [18.8, '&gt; IMPACT // ' + S.g + ' G', 'hot'],
+      [20.3, '&gt; HULL INTEGRITY ' + S.hull + '%', S.hull < 80 ? 'hot' : ''],
+      [22.2, '&gt; VISOR ONLINE', 'ok'],
+      [23.1, '&gt; HATCH CHARGES FIRED'],
+      [24.3, '&gt; UNIT 7E-04 OPERATIONAL', 'ok']
+    ];
+    if (n > 1) LOG.splice(2, 0, [1.9, '&gt; BLACK BOX SYNCED // ' + (n - 1) + ' PRIOR']);
+    WARN = [];
+    if (n >= 2) WARN.push([10.8, 12.3, 'WARNING · HEAT SHIELD ' + S.shield + '%']);
+    if (n >= 3) WARN.push([13.6, 15.2, 'HULL STRESS CRITICAL']);
+    if (n >= 4) WARN.push([16.0, 17.6, 'GUIDANCE DRIFT · LZ +' + S.lzDrift + 'M']);
+    if (n === 1) WARN.push([13.8, 15.0, 'HULL TEMP ' + S.peak + '°C']);
+    var L = n < OPS.length ? OPS[n] : OPS_LATE[Math.floor(r() * OPS_LATE.length)];
+    SAY = [[1.4, 4.6, L[0]], [8.2, 10.8, L[1]], [13.0, 16.6, L[2]], [22.6, 25.1, L[3]]];
+  }
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
+  var logEl = $('log');
+
+  // ── altitude model ──
+  function mapScale(t) { return 0.08 * Math.pow(110, P(t, 12.4, 18.05)); }
+  function altM(t) {
+    if (t < 9.3) return 112400;
+    if (t < 12.4) return 112400 - (112400 - 50000) * E.out(P(t, 9.3, 12.4)) * 0.98 - 1000 * P(t, 9.3, 12.4);
+    if (t < 18.05) return 4000 / mapScale(t);
+    return Math.max(0, 36 * (1 - P(t, 18.05, IMPACT)));
+  }
+  function spd(t) { return K(t, [[7.4, 0], [9.3, 21000, 'out'], [12.4, 17600, 'lin'], [15.6, 2600, 'io'], [18.05, 420, 'out'], [IMPACT, 260, 'lin'], [IMPACT + 0.05, 0, 'lin']]); }
+  function temp(t) { return K(t, [[8.8, -40], [11.6, S.peak, 'io'], [14.6, S.peak * 0.85, 'lin'], [18.0, 640, 'io'], [22, 380, 'out']]); }
+  function heat(t) { return P(t, 9.4, 11.2) * (1 - P(t, 14.4, 16.4)); }
+
+  function rain(ctx, t, amt, x0, y0, w, h, ang) {
+    if (amt <= 0) return;
+    ctx.strokeStyle = '#c8ccc8'; ctx.lineWidth = 1;
+    for (var i = 0; i < 110; i++) {
+      var sp = 900 + rnd(i * 3) * 500, L = 18 + rnd(i * 7) * 22;
+      var y = y0 + ((rnd(i) * h + t * sp) % h), x = x0 + rnd(i * 5) * w + (y - y0) * ang;
+      ctx.globalAlpha = amt * (0.15 + 0.3 * rnd(i * 11));
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - L * ang, y - L); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function fog(ctx, t, amt, y, h, col) {
+    if (amt <= 0) return;
+    ctx.fillStyle = col;
+    for (var i = 0; i < 7; i++) {
+      var x = ((rnd(i * 13) * 900 + t * (8 + i * 3)) % 900) - 180, yy = y + rnd(i * 5) * h;
+      ctx.globalAlpha = amt * 0.12;
+      ctx.beginPath(); ctx.ellipse(x, yy, 260, 40 + rnd(i) * 30, 0, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function puff(ctx, t, o) {
+    // expanding dust/smoke puffs from a point
+    for (var i = 0; i < o.n; i++) {
+      var born = o.t0 + rnd(o.seed + i) * o.spread, age = t - born;
+      if (age < 0 || age > o.life) continue;
+      var k = age / o.life, a = (rnd(o.seed + i * 3) - 0.5) * o.arc + o.dir;
+      var dist = o.sp * (1 - Math.pow(1 - Math.min(1, k * 1.6), 3)) * (0.4 + rnd(o.seed + i * 5) * 0.6);
+      var x = o.x + Math.cos(a) * dist, y = o.y + Math.sin(a) * dist * o.sq - o.rise * k;
+      var rad = o.r0 + o.r1 * k;
+      ctx.globalAlpha = o.alpha * (1 - k) * (k < 0.1 ? k * 10 : 1);
+      ctx.fillStyle = o.col;
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function render(t, ctx) {
+    var pad = DFX.view.pad, n = S.n, T = S.tod;
+    var inBay = t < 9.3, inSide = t >= 9.3 && t < 12.4, inTop = t >= 12.4 && t < 18.05, inG = t >= 18.05 && t < 21.7, inPov = t >= 21.7;
+    op('bay', inBay ? 1 : 0); op('side', inSide ? 1 : 0); op('top', inTop ? 1 : 0); op('gnd', inG ? 1 : 0); op('pov', inPov ? 1 : 0);
+    $('bay').style.display = inBay ? '' : 'none'; $('side').style.display = inSide ? '' : 'none'; $('top').style.display = inTop ? '' : 'none';
+    $('gnd').style.display = inG ? '' : 'none'; $('pov').style.display = inPov ? '' : 'none';
+    var shx = 0, shy = 0;
+
+    // ══ 1. bay ══
+    if (inBay) {
+      var lampOn = t < 0.25 ? 0 : t < 0.9 ? DFX.flick(t, 0.07, 2, 0.6) : 1;
+      op('lamps', 0.25 + 0.75 * lampOn);
+      tr('door', K(t, [[1.5, -100], [2.6, 0, 'heavy']]), 0);
+      op('podVis', 0.12);
+      var clamp = E.heavy(P(t, 2.9, 3.5)) * (1 - E.io(P(t, 7.32, 7.7)));
+      tr('clL', 0, 0, -50 * (1 - clamp), 0, 431); tr('clR', 0, 0, 50 * (1 - clamp), 540, 431);
+      var locked = t > 3.45 && t < 7.32;
+      DFX.attr('lkL', 'fill', locked ? '#9fd6cf' : '#d4503a'); DFX.attr('lkR', 'fill', locked ? '#9fd6cf' : '#d4503a');
+      var alarm = t > 5.0 && t < 9.3 ? 0.5 + 0.5 * Math.sin((t - 5) * 7.5) : 0;
+      op('alarmG', alarm * 0.9);
+      var dOpen = E.heavy(P(t, 6.3, 7.2));
+      tr('dL', -122 * dOpen, 0); tr('dR', 122 * dOpen, 0); op('dStr', 1 - dOpen);
+      var fall = P(t, 7.4, 9.1);
+      var py = 1500 * fall * fall + (t > 7.4 ? 0 : Math.sin(t * 9) * 0.6 * P(t, 5, 7.4));
+      tr('podW', 0, py);
+      var cam = K(t, [[0, 0], [7.5, 0], [9.2, -620, 'io']]), push = 1 + 0.03 * P(t, 0, 7.4);
+      tr('bayCam', 0, cam, 0, 270, 480, push);
+      if (t > 7.38 && t < 7.8) { shx = (rnd(Math.floor(t * 50)) - 0.5) * 10; shy = (rnd(Math.floor(t * 50) + 3) - 0.5) * 8; }
+      if (t > 3.45 && t < 3.55) shy = 3;
+    }
+
+    // ══ 2. side view: streak towards the horizon ══
+    if (inSide) {
+      var sp = P(t, 9.3, 12.4);
+      var hx = 440 - 250 * sp, hy = 40 + 520 * sp;
+      var dx = 0.48, dy = -0.88, len = 120 + 600 * E.out(P(t, 9.3, 11)), hl = len * (0.3 + 0.7 * heat(t));
+      var jx = (rnd(Math.floor(t * 30)) - 0.5) * 2 * S.rough, jy = (rnd(Math.floor(t * 30) + 9) - 0.5) * 2 * S.rough;
+      hx += jx; hy += jy;
+      DFX.attr('msT', 'd', 'M' + f1(hx) + ' ' + f1(hy) + ' L' + f1(hx + dx * len * 1.6) + ' ' + f1(hy + dy * len * 1.6));
+      DFX.attr('msG', 'd', 'M' + f1(hx) + ' ' + f1(hy) + ' L' + f1(hx + dx * hl) + ' ' + f1(hy + dy * hl));
+      DFX.attr('msC', 'd', 'M' + f1(hx) + ' ' + f1(hy) + ' L' + f1(hx + dx * hl * 0.55) + ' ' + f1(hy + dy * hl * 0.55));
+      DFX.attr('msH', 'cx', f1(hx)); DFX.attr('msH', 'cy', f1(hy)); DFX.attr('msH', 'r', f1(18 + 30 * heat(t) + 4 * Math.sin(t * 40)));
+      for (var xi = 0; xi < extraPods.length; xi++) {
+        var ex = hx + extraPods[xi][0] + 18 * sp * (xi + 1), ey = hy + extraPods[xi][1] * (1 - 0.2 * sp), el = 60 + 260 * E.out(P(t, 9.3, 11.5));
+        DFX.attr('xpL' + xi, 'd', 'M' + f1(ex) + ' ' + f1(ey) + ' L' + f1(ex + dx * el) + ' ' + f1(ey + dy * el));
+        DFX.attr('xpH' + xi, 'cx', f1(ex)); DFX.attr('xpH' + xi, 'cy', f1(ey));
+        DFX.attr('xpT' + xi, 'x', f1(ex + 14)); DFX.attr('xpT' + xi, 'y', f1(ey + 4));
+      }
+      tr('sideCam', 0, -40 * sp, 0, 270, 480, 1 + 0.08 * sp);
+    }
+
+    // ══ 3. chase cam: straight down onto the pod's back, ground growing ══
+    if (inTop) {
+      var ms = mapScale(t), tp = P(t, 12.4, 18.05);
+      var corr = 1 - E.io(P(t, 12.6, 16.8));
+      var drift = S.lzDrift ? S.lzDrift * 0.4 * P(t, 16, 18) : 0;
+      var ox = S.off[0] * corr + drift, oy = S.off[1] * corr;
+      var rot = S.mapRot + 40 * tp + Math.sin(t * 2.3) * 2 * S.rough;
+      var rough = heat(t) * S.rough;
+      var jx2 = (rnd(Math.floor(t * 40)) - 0.5) * 6 * rough, jy2 = (rnd(Math.floor(t * 40) + 5) - 0.5) * 6 * rough;
+      $('map').setAttribute('transform', 'translate(' + f1(270 + jx2) + ' ' + f1(480 + jy2) + ') rotate(' + rot.toFixed(2) + ') scale(' + ms.toFixed(4) + ') translate(' + f1(-ox) + ' ' + f1(-oy) + ')');
+      // LZ marker in screen space
+      var ra = rot * Math.PI / 180, lx = -ox * ms, ly = -oy * ms;
+      var lzx = 270 + jx2 + lx * Math.cos(ra) - ly * Math.sin(ra), lzy = 480 + jy2 + lx * Math.sin(ra) + ly * Math.cos(ra);
+      tr('lz', lzx, lzy, 0, 0, 0, 1 + 0.1 * Math.sin(t * 6));
+      op('lz', P(t, 13.4, 13.8) * (t < 13.8 ? DFX.flick(t, 0.06, 7, 0.6) : 1));
+      // clouds rushing past (radial expansion as we fall through the layer)
+      var cloudAmt = 1 - P(t, 16.2, 17.2) * (S.wea === 2 ? 0.5 : 1);
+      for (var ci = 0; ci < cloudsD.length; ci++) {
+        var C = cloudsD[ci], ph = (C[2] + (t - 12.4) * 0.34 * C[3]) % 1, z = 1.05 - ph;
+        var rr = C[1] * 160 / z, cx = 270 + Math.cos(C[0] + t * 0.1) * rr, cy = 480 + Math.sin(C[0] + t * 0.1) * rr * 1.3;
+        var ce = $('cl' + ci);
+        ce.setAttribute('cx', f1(cx)); ce.setAttribute('cy', f1(cy)); ce.setAttribute('rx', f1((50 + 60 * C[4]) / z)); ce.setAttribute('ry', f1((34 + 40 * C[4]) / z));
+        ce.style.opacity = (Math.min(1, ph * 5) * (1 - P(ph, 0.7, 1)) * cloudAmt * (S.wea === 2 ? 0.85 : 0.7)).toFixed(3);
+      }
+      // the pod itself
+      var h = heat(t), hs = 1 + 0.06 * Math.sin(t * 31) + 0.1 * h;
+      $('podTop').setAttribute('transform', 'translate(' + f1(270 + jx2 * 0.4) + ' ' + f1(480 + jy2 * 0.4) + ') rotate(' + f1(-rot * 0.15) + ')');
+      tr('halo', 0, 0, 0, 0, 0, Math.max(0.01, 0.55 + 0.6 * h) * hs);
+      op('halo', 0.2 + 0.8 * h);
+      op('topScorch', Math.min(0.55, 0.15 + 0.12 * (n - 1)) * P(t, 12.4, 15));
+      var retro = t > 15.6 && t < 18.05 ? (0.6 + 0.4 * DFX.flick(t, 0.04, 3, 0.7)) : 0;
+      op('retro', retro);
+      if (rough > 0) { shx = (rnd(Math.floor(t * 30) + 1) - 0.5) * 4 * rough; shy = (rnd(Math.floor(t * 30) + 2) - 0.5) * 4 * rough; }
+      // plasma streaming up past the hull (towards the camera)
+      if (h > 0.02) {
+        for (var pi = 0; pi < 70; pi++) {
+          var pa = rnd(pi * 3.1) * 6.2832 + t * 0.2, pph = (rnd(pi * 7.7) + t * (1.6 + rnd(pi) * 1.4)) % 1;
+          var r0 = 64 + pph * pph * 420, r1 = r0 + 20 + 80 * pph;
+          ctx.globalAlpha = h * (1 - pph) * 0.8;
+          ctx.strokeStyle = pph < 0.3 ? '#fff2c8' : (pi % 3 ? '#ffb05a' : '#d4503a');
+          ctx.lineWidth = 3 * (1 - pph) + 1;
+          ctx.beginPath(); ctx.moveTo(270 + Math.cos(pa) * r0, 480 + Math.sin(pa) * r0); ctx.lineTo(270 + Math.cos(pa) * r1, 480 + Math.sin(pa) * r1); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (S.wea === 1) {
+        for (var ri = 0; ri < 60; ri++) {
+          var ra2 = rnd(ri * 2.3) * 6.2832, rph = (rnd(ri * 5.1) + t * 2.2) % 1, rr0 = 90 + rph * rph * 600;
+          ctx.globalAlpha = 0.35 * (1 - rph) * P(t, 15, 16);
+          ctx.strokeStyle = '#c8ccc8'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(270 + Math.cos(ra2) * rr0, 480 + Math.sin(ra2) * rr0); ctx.lineTo(270 + Math.cos(ra2) * (rr0 + 30), 480 + Math.sin(ra2) * (rr0 + 30)); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // ══ 4. impact in the forest ══
+    if (inG) {
+      var ip = P(t, 18.05, IMPACT), gx0 = 520, gy0 = -260 - pad, gx1 = 292, gy1 = 680;
+      var hx2 = gx0 + (gx1 - gx0) * ip, hy2 = gy0 + (gy1 - gy0) * ip;
+      var before = t < IMPACT;
+      if (before) {
+        var tl = 260;
+        var ux = (gx0 - gx1), uy = (gy0 - gy1), ul = Math.sqrt(ux * ux + uy * uy); ux /= ul; uy /= ul;
+        DFX.attr('gStreak', 'd', 'M' + f1(hx2) + ' ' + f1(hy2) + ' L' + f1(hx2 + ux * tl * 0.6) + ' ' + f1(hy2 + uy * tl * 0.6));
+        DFX.attr('gStreakG', 'd', 'M' + f1(hx2) + ' ' + f1(hy2) + ' L' + f1(hx2 + ux * tl) + ' ' + f1(hy2 + uy * tl));
+        DFX.attr('gHead', 'cx', f1(hx2)); DFX.attr('gHead', 'cy', f1(hy2)); op('gHead', 1);
+      } else {
+        var sf = 1 - P(t, IMPACT, IMPACT + 0.5);
+        op('gStreak', sf); op('gStreakG', sf * 0.35); op('gHead', 0);
+      }
+      if (before) { op('gStreak', 1); op('gStreakG', 0.35); }
+      op('gPod', P(t, 19.4, 20.4));
+      op('gPodHot', 0.5 + 0.5 * Math.sin(t * 5));
+      op('gRim', P(t, IMPACT, IMPACT + 0.2));
+      var ft = t - IMPACT;
+      op('gFire', before ? 0.35 * ip * ip : K(ft, [[0, 1], [0.4, 0.75, 'out'], [3, 0.25, 'out']]));
+      tr('gFire', 0, 0, 0, 292, 682, before ? 0.6 : 0.6 + 0.6 * E.out(P(ft, 0, 0.6)));
+      var sk = P(ft, 0, 1.0);
+      DFX.attr('gShock', 'rx', f1(10 + 520 * E.out(sk))); DFX.attr('gShock', 'ry', f1(3 + 60 * E.out(sk))); op('gShock', ft > 0 ? 0.9 * (1 - sk) : 0);
+      // trees bend away from the blast, then spring back
+      for (var mi = 0; mi < midTrees.length; mi++) {
+        var mt = midTrees[mi], dd = mt[0] - 292, dist = Math.abs(dd), arr = dist / 900;
+        var b = ft < arr ? 0 : Math.exp(-(ft - arr) * 2.6) * Math.sin((ft - arr) * 9 + 1.57) * 14 * Math.max(0.15, 1 - dist / 400);
+        tr('mt' + mi, 0, 0, dd > 0 ? b : -b, mt[0], mt[1]);
+      }
+      var push2 = 1 + 0.05 * P(t, 18.05, 21.7);
+      tr('gCam', 0, 0, 0, 292, 640, push2);
+      if (ft > 0 && ft < 1.6) { var a2 = 14 * Math.exp(-ft * 2.8); shx = (rnd(Math.floor(t * 40)) - 0.5) * a2 * 2; shy = (rnd(Math.floor(t * 40) + 7) - 0.5) * a2 * 2; }
+      if (before) { shx += (rnd(Math.floor(t * 50)) - 0.5) * 4 * ip; }
+      if (ft > -0.2) {
+        var cx2 = 270 + (292 - 270) * push2, cy2 = 640 + (684 - 640) * push2;
+        puff(ctx, t, { n: 46, seed: 3, t0: IMPACT, spread: 0.5, life: 3.4, x: cx2, y: cy2, dir: -1.5708, arc: 3.4, sp: 230, sq: 0.55, rise: 60, r0: 14, r1: 70, alpha: 0.38, col: T.fog });
+        puff(ctx, t, { n: 24, seed: 41, t0: IMPACT + 0.2, spread: 2.6, life: 3.2, x: cx2, y: cy2 - 10, dir: -1.5708, arc: 0.6, sp: 160, sq: 1, rise: 220, r0: 10, r1: 46, alpha: 0.3, col: '#4a4438' });
+        DFX.sparks(ctx, t, { start: IMPACT, end: IMPACT + 0.35, x: cx2, y: cy2 - 8, rate: 140, seed: 17, color: '#ffb05a', dir: -1.5708, spread: 2.4 });
+        DFX.sparks(ctx, t, { start: IMPACT + 0.6, end: IMPACT + 2.6, x: cx2, y: cy2 - 12, rate: 10, seed: 23, color: '#ff9a4a', dir: -1.5708, spread: 1.2 });
+      }
+      if (S.wea === 1) rain(ctx, t, 1, -60, -pad, 660, 960 + 2 * pad, 0.12);
+      if (S.wea === 2) fog(ctx, t, 1, 560, 160, T.fog);
+    }
+
+    // ══ 5. POV from inside the pod ══
+    if (inPov) {
+      var vis = P(t, 22.0, 22.5) * (t < 22.6 ? DFX.flick(t, 0.05, 11, 0.7) : 1);
+      op('visor', vis * 0.95); op('visT', vis * (1 - P(t, 24.8, 25.2)));
+      op('pStat', t > 22.2 ? (DFX.flick(t, 0.5, 2, 0.6) ? 1 : 0.3) : 1);
+      DFX.attr('pStat', 'fill', t > 24.2 ? '#9fd6cf' : '#d4503a');
+      // edge of hatch glows from outside heat before it opens
+      op('hLines', P(t, 22.6, 22.9) * (1 - P(t, 23.25, 23.35)) * (0.5 + 0.5 * DFX.flick(t, 0.06, 4, 0.7)));
+      var boltsHot = t > 22.95 && t < 23.3;
+      DFX.attr('bolts', 'fill', boltsHot ? '#fff2c8' : '#5a2a1a');
+      var bl = E.out(P(t, 23.3, 24.4)), bfall = P(t, 23.3, 24.2);
+      // hatch is blown outward: recedes from us and drops onto the crater rim in front
+      var hsx = 1 - 0.8 * bl, hcx = 270, hcy = 475 + 150 * bfall * bfall;
+      $('hatch').setAttribute('transform', 'translate(' + f1(hcx + 20 * bl) + ' ' + f1(hcy) + ') rotate(' + f1(26 * bl) + ') scale(' + hsx.toFixed(3) + ' ' + (hsx * (1 - 0.55 * bl)).toFixed(3) + ') translate(-270 -475)');
+      op('hatch', t < 23.3 ? 1 : 1 - 0.35 * P(t, 24.0, 25.0));
+      // the world outside is tilted the other way: the pod came to rest at an angle
+      var push3 = E.io(P(t, 24.4, 30));
+      $('out').setAttribute('transform', 'rotate(' + f1(-S.roll) + ' 270 475) translate(270 475) scale(' + (1 + 0.04 * push3).toFixed(4) + ') translate(-270 -475)');
+      tr('inner', 0, 0, 0, 270, 475, 1 + 0.14 * push3);
+      tr('outW', 0, 0, 0, 270, 475, 1 + 0.14 * push3);
+      op('rimLit', P(t, 23.3, 23.6) * 0.5 * (0.7 + 0.3 * Math.sin(t * 4)));
+      op('fires', 0.7 + 0.3 * Math.sin(t * 7) * Math.sin(t * 3.1));
+      if (t > 23.28 && t < 23.9) { var a3 = 10 * (1 - P(t, 23.28, 23.9)); shx = (rnd(Math.floor(t * 40)) - 0.5) * a3; shy = (rnd(Math.floor(t * 40) + 2) - 0.5) * a3; }
+      if (t < 22.2) { shx = (rnd(Math.floor(t * 30)) - 0.5) * 3; }
+      // outside effects clipped to the hatch opening
+      var sc = 1 + 0.14 * push3;
+      ctx.save();
+      ctx.translate(270, 475); ctx.scale(sc, sc); ctx.translate(-270, -475);
+      ctx.beginPath(); ctx.rect(120, 230, 300, 490); ctx.clip();
+      if (t > 23.3) {
+        puff(ctx, t, { n: 30, seed: 61, t0: 23.3, spread: 0.3, life: 2.6, x: 270, y: 480, dir: 0, arc: 6.28, sp: 170, sq: 0.8, rise: 40, r0: 20, r1: 90, alpha: 0.35, col: '#8e8774' });
+        DFX.sparks(ctx, t, { start: 23.3, end: 23.5, x: 270, y: 475, rate: 120, seed: 77, color: '#ffb05a', dir: -1.5708, spread: 4 });
+      }
+      puff(ctx, t, { n: 20, seed: 91, t0: 21.7, spread: 8, life: 4.5, x: 400, y: 600, dir: -1.8, arc: 0.4, sp: 60, sq: 1, rise: 260, r0: 14, r1: 50, alpha: 0.22, col: '#5a5244' });
+      DFX.dust(ctx, t, { n: 30, x: 120, y: 230, w: 300, h: 490, seed: 33, color: '#ffb05a', alpha: 0.6 * P(t, 23.4, 24) });
+      if (S.wea === 1) rain(ctx, t, P(t, 23.3, 23.8), 100, 230, 340, 490, 0.1);
+      if (S.wea === 2) fog(ctx, t, P(t, 23.3, 24.2), 470, 140, T.fog);
+      ctx.restore();
+    }
+
+    // ── scene cuts ──
+    var black = K(t, [[0, 1], [0.5, 0, 'out'], [8.85, 0], [9.2, 1, 'lin'], [9.3, 1], [9.7, 0, 'out'], [18.0, 0], [18.05, 1, 'lin'], [18.12, 0, 'lin'], [21.3, 0], [21.7, 1, 'io'], [22.0, 1], [22.4, 0.0, 'out']]);
+    op('black', black);
+    op('flash', K(t, [[12.25, 0], [12.4, 1, 'lin'], [12.9, 0, 'out'], [IMPACT - 0.01, 0], [IMPACT + 0.04, 0.95, 'lin'], [IMPACT + 0.7, 0, 'out'], [23.28, 0], [23.32, 0.6, 'lin'], [23.8, 0, 'out']]));
+    var glitch = (t > 12.38 && t < 12.5) || (t > 21.95 && t < 22.08) || (t > 25.0 && t < 25.1);
+    if (glitch) shx += (rnd(Math.floor(t * 40)) - 0.5) * 18;
+    var tf = (shx || shy) ? 'translate(' + shx.toFixed(1) + 'px,' + shy.toFixed(1) + 'px)' : '';
+    $('world').style.transform = tf; $('fx').style.transform = tf;
+
+    // ══ HUD ══
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var shown = [], j;
+    for (j = 0; j < LOG.length; j++) if (t >= LOG[j][0]) shown.push(LOG[j]);
+    DFX.log(logEl, t, shown.slice(-5));
+    op('logP', P(t, 0.3, 0.6) * (1 - P(t, 25.0, 25.4)));
+    // stamp + countdown
+    op('stamp', P(t, 3.6, 3.75) * (1 - P(t, 5.0, 5.3)) * (t < 3.9 ? DFX.flick(t, 0.05, 2, 0.7) : 1));
+    var cdA = P(t, 5.2, 5.3) * (1 - P(t, 7.9, 8.2)), cdn = t < 5.9 ? '3' : t < 6.6 ? '2' : t < 7.3 ? '1' : 'DROP';
+    DFX.text('cdN', cdn); DFX.text('cdS', t < 7.3 ? 'LAUNCH IN' : 'POD RELEASED');
+    var cdp = t < 7.3 ? ((t - 5.2) % 0.7) / 0.7 : P(t, 7.3, 7.6);
+    op('cd', cdA); $('cd').style.transform = 'scale(' + (1.25 - 0.25 * E.out(Math.min(1, cdp * 3))).toFixed(3) + ')';
+    // telemetry
+    var telA = P(t, 9.4, 9.7) * (1 - P(t, 19.2, 19.6));
+    op('telP', telA);
+    if (telA > 0) {
+      var am = altM(t);
+      DFX.text('tAlt', am >= 10000 ? (am / 1000).toFixed(1) + ' KM' : Math.round(am) + ' M');
+      DFX.text('tSpd', Math.round(spd(t)) + ' KM/H');
+      var tc = Math.round(temp(t)); $('tTmp').innerHTML = tc > 1200 ? '<b>' + tc + '°C</b>' : tc + '°C';
+      var shv = Math.round(100 - (100 - S.shield) * P(t, 9.5, 14.5));
+      DFX.text('tShd', shv + '%'); $('tShB').style.width = shv + '%';
+      DFX.text('telM', heat(t) > 0.5 && DFX.flick(t, 0.25, 1, 0.5) ? '!' : '◆');
+    }
+    // warnings
+    var wtxt = '', wa = 0;
+    for (j = 0; j < WARN.length; j++) if (t >= WARN[j][0] && t < WARN[j][1]) { wtxt = WARN[j][2]; wa = DFX.flick(t, 0.22, j * 5, 0.75) ? 1 : 0.35; }
+    if (t > 17.3 && t < IMPACT) { wtxt = 'BRACE FOR IMPACT'; wa = DFX.flick(t, 0.15, 3, 0.6) ? 1 : 0.3; }
+    DFX.text('warn', wtxt); op('warn', wa);
+    // operator
+    var say = '', sa = 0;
+    for (j = 0; j < SAY.length; j++) if (t >= SAY[j][0] && t < SAY[j][1]) { say = SAY[j][2].slice(0, Math.floor((t - SAY[j][0]) * 26)); sa = P(t, SAY[j][0], SAY[j][0] + 0.2) * (1 - P(t, SAY[j][1] - 0.3, SAY[j][1])); }
+    if (n >= 3 && t > 13 && t < 16.6 && DFX.flick(t, 0.09, 13, 0.85) === 0) sa *= 0.3;
+    DFX.text('say', say); op('subP', sa);
+    var phs = t < 2.6 ? 'BODY TRANSFER' : t < 5.2 ? 'POD SEALED' : t < 7.4 ? 'LAUNCH' : t < 9.3 ? 'FREE FALL' : t < 12.4 ? 'ATMOSPHERIC ENTRY' : t < 17.3 ? 'DESCENT' : t < 21.7 ? 'IMPACT' : t < 24.3 ? 'EGRESS' : 'COMPLETE';
+    DFX.text('phase', phs);
+    var pc = Math.round(100 * P(t, 0.3, 24.3));
+    DFX.text('pct', pc + '%'); $('barI').style.width = pc + '%';
+    op('botP', P(t, 0.3, 0.6) * (1 - P(t, 24.4, 24.8)));
+    var r0 = P(t, 25.2, 25.7), r1 = P(t, 25.35, 25.85), r2 = P(t, 25.55, 26.05);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'android'; window.DEATH_SCENE = 'a-drop';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>

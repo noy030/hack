@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>COMBAT SIMULATION — ANDROID</title>
+<link rel="stylesheet" href="deathfx.css">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0e0d0b">
+<style>
+.ttl{position:absolute;left:0;right:0;top:330px;text-align:center;color:#e8e2cc;letter-spacing:6px;font-size:12px;}
+.ttl b{display:block;font-family:'Raj',sans-serif;font-weight:700;font-size:50px;letter-spacing:12px;line-height:1.1;margin:6px 0 4px;}
+.ttl .ld{margin-top:14px;font-size:11px;letter-spacing:4px;opacity:.8;}
+.drill{position:absolute;left:0;right:0;top:250px;text-align:center;}
+.drill span{display:inline-block;background:rgba(218,212,187,.93);color:#3d382c;font-size:12px;letter-spacing:4px;padding:5px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.35);}
+.dmg{position:absolute;left:0;right:0;top:560px;text-align:center;color:#ff6a50;font-family:'Raj',sans-serif;font-weight:700;font-size:40px;letter-spacing:6px;text-shadow:0 0 12px rgba(200,40,20,.7),0 2px 0 rgba(0,0,0,.6);}
+.dmg i{display:block;font-family:'STM',monospace;font-style:normal;font-size:11px;letter-spacing:4px;color:#ffd0c4;}
+.met .bd{padding:5px 9px;line-height:1.7;}
+.met .row span:last-child{text-align:right;}
+.res{position:absolute;left:70px;right:70px;top:236px;}
+.res .bd{padding:8px 12px 10px;line-height:1.95;font-size:12px;}
+.res .row b{font-weight:normal;}
+.res .sc{text-align:center;margin-top:6px;padding-top:6px;border-top:1px solid rgba(61,56,44,.35);}
+.res .sc small{display:block;font-size:10px;letter-spacing:4px;}
+.res .sc b{font-family:'Raj',sans-serif;font-weight:700;font-size:40px;letter-spacing:4px;line-height:1.05;}
+.res .sc em{font-style:normal;display:inline-block;border:2px solid #3d382c;font-family:'Raj',sans-serif;font-weight:700;font-size:26px;width:40px;height:40px;line-height:38px;margin-left:12px;vertical-align:6px;}
+.res .dn{font-family:'Heb','STM',sans-serif;}
+.sub{position:absolute;left:60px;right:60px;top:600px;text-align:center;background:rgba(10,9,8,.74);padding:8px 10px 10px;}
+.sub .who{font-size:10px;letter-spacing:4px;color:#9fd6cf;margin-bottom:6px;}
+.sub .say{font-family:'Heb',sans-serif;font-size:21px;color:#f3ecda;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.6);min-height:30px;}
+/* off-white simulation palette */
+#stage.lite .hud.top,#stage.lite .hud.bot{color:#3d382c;}
+#stage.lite .top b{background:#3d382c;}
+#stage.lite .topline{background:linear-gradient(90deg,#3d382c 0,#3d382c 60%,transparent 60%,transparent 62%,#3d382c 62%);}
+#stage.lite .bar{border-color:rgba(61,56,44,.7);}
+#stage.lite .bar i{background:#3d382c;}
+#stage.lite .ttl{color:#2f2b22;}
+#stage .hud.top.real,#stage .hud.bot.real{color:#dad4bb;}
+</style>
+</head>
+<body>
+<div id="vp">
+<div id="stage">
+<svg class="scene" id="world" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="emb" viewBox="-50 -50 100 100">
+    <path d="M-14 -36 A38 38 0 1 0 14 -36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="-46" x2="0" y2="-22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 -12 L14 6 L0 24 L-14 6 Z" fill="currentColor"/>
+    <path d="M-22 -2 L-34 10 L-22 22 M22 -2 L34 10 L22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8fa3a0"/><stop offset=".55" stop-color="#c9cdb6"/><stop offset="1" stop-color="#f1e2b8"/>
+  </linearGradient>
+  <linearGradient id="gndG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7d7c52"/><stop offset=".25" stop-color="#55593a"/><stop offset="1" stop-color="#262619"/>
+  </linearGradient>
+  <linearGradient id="shaftG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff4d0" stop-opacity=".5"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="sunG"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".3" stop-color="#ffe7b0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
+  <clipPath id="revealC"><circle id="revC" cx="270" cy="400" r="0"/></clipPath>
+</defs>
+
+<!-- simulation void (palette set by variant) -->
+<rect id="simBg" x="0" y="-900" width="540" height="2760" fill="#12110e"/>
+
+<!-- ══ the real world: a ruined, overgrown forest — same camera (eye 1.6 m, horizon y=400) ══ -->
+<g id="real" clip-path="url(#revealC)">
+  <rect x="0" y="-900" width="540" height="1300" fill="url(#skyG)"/>
+  <circle cx="330" cy="330" r="160" fill="url(#sunG)"/>
+  <!-- far ruined towers -->
+  <g fill="#9aa392">
+    <path d="M28 400 L28 250 L46 238 L52 252 L70 246 L70 400 Z"/>
+    <path d="M118 400 L118 196 L134 196 L140 184 L150 202 L164 200 L164 400 Z"/>
+    <path d="M392 400 L392 222 L410 214 L420 230 L436 224 L440 400 Z"/>
+    <path d="M470 400 L470 268 L494 262 L500 276 L512 270 L512 400 Z"/>
+  </g>
+  <g fill="#b3b8a3" opacity=".8"><rect x="124" y="214" width="6" height="8"/><rect x="146" y="226" width="6" height="8"/><rect x="124" y="250" width="6" height="8"/><rect x="146" y="270" width="6" height="8"/><rect x="400" y="240" width="5" height="7"/><rect x="424" y="262" width="5" height="7"/></g>
+  <!-- hazy far treeline across the whole horizon -->
+  <path d="M0 400 L0 372 Q14 356 30 366 Q44 348 62 362 Q80 350 96 364 Q112 344 130 360 Q150 346 168 362 Q186 348 204 364 Q222 350 240 366 Q258 352 276 368 Q294 350 312 364 Q330 346 350 362 Q370 350 388 364 Q406 346 424 362 Q444 350 462 366 Q482 348 500 362 Q520 352 540 366 L540 400 Z" fill="#a3aa8e"/>
+  <!-- mid treeline -->
+  <g fill="#6c7650">
+    <path d="M0 400 L0 330 Q20 300 44 322 Q60 290 88 316 Q108 296 128 322 Q150 300 176 330 Q196 312 214 336 L214 400 Z"/>
+    <path d="M300 400 L300 342 Q322 314 346 334 Q366 300 394 326 Q418 306 440 330 Q470 300 500 328 Q524 312 540 326 L540 400 Z"/>
+  </g>
+  <!-- conifers in the middle distance -->
+  <g fill="#56603f">
+    <path d="M196 404 L210 338 L224 404 Z"/><path d="M214 406 L226 352 L238 406 Z"/>
+    <path d="M276 404 L290 330 L304 404 Z"/><path d="M296 406 L306 356 L316 406 Z"/>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="398" width="540" height="1462" fill="url(#gndG)"/>
+  <!-- a cracked old road running away to the horizon -->
+  <path d="M236 400 L258 400 L420 960 L70 960 Z" fill="#6d6a55" opacity=".75"/>
+  <path d="M246 400 L238 960" stroke="#bdb38c" stroke-width="4" stroke-dasharray="30 26" opacity=".5"/>
+  <path d="M150 700 L190 640 L178 600 M330 760 L300 690 L340 650" stroke="#2e2c20" stroke-width="2" fill="none" opacity=".6"/>
+  <g fill="#5f6a40"><path d="M70 960 Q120 800 160 760 Q170 830 210 960 Z" opacity=".8"/><path d="M420 960 Q400 840 360 820 Q380 900 330 960 Z" opacity=".8"/></g>
+  <!-- ruined wall with vines, mid-left -->
+  <path d="M40 560 L40 444 L52 432 L62 446 L74 424 L90 440 L104 432 L118 452 L132 448 L132 560 Z" fill="#6f6b58"/>
+  <rect x="56" y="462" width="20" height="28" fill="#2f2e23"/><rect x="96" y="466" width="18" height="24" fill="#2f2e23"/>
+  <path d="M40 520 L132 516" stroke="#575443" stroke-width="3"/>
+  <path d="M50 430 Q64 480 56 560 M100 434 Q112 470 104 520" stroke="#4d5a32" stroke-width="5" fill="none"/>
+  <!-- tilted sign pole -->
+  <path d="M432 590 L452 400" stroke="#4a4535" stroke-width="5"/>
+  <rect x="430" y="392" width="46" height="26" fill="#a49a74" transform="rotate(8 452 405)"/>
+  <!-- light shafts -->
+  <path d="M300 -100 L380 -100 L300 720 L190 720 Z" fill="url(#shaftG)" opacity=".28"/>
+  <path d="M420 -100 L460 -100 L420 640 L360 640 Z" fill="url(#shaftG)" opacity=".18"/>
+  <!-- big near trunks framing the view -->
+  <path d="M-20 -900 L58 -900 L60 300 Q66 700 110 1000 Q60 1060 -20 1060 Z" fill="#2c2a1f"/>
+  <path d="M30 -900 L52 -900 L54 400 L38 700" stroke="#4e4b39" stroke-width="5" fill="none"/>
+  <path d="M10 380 Q40 360 60 400 Q50 440 20 430 Z" fill="#59673a"/>
+  <path d="M560 -900 L478 -900 L474 260 Q462 620 430 1000 Q500 1060 560 1060 Z" fill="#2c2a1f"/>
+  <path d="M500 -900 L496 300 L488 680" stroke="#4e4b39" stroke-width="5" fill="none"/>
+  <path d="M480 300 Q510 280 540 300 L540 360 Q500 350 480 300 Z" fill="#59673a"/>
+  <!-- canopy overhead -->
+  <path d="M-20 -900 L560 -900 L560 40 Q500 90 440 50 Q400 110 340 60 Q300 120 250 70 Q200 120 150 64 Q100 110 50 60 Q20 90 -20 60 Z" fill="#3c4528"/>
+  <path d="M-20 40 Q40 110 90 70 Q130 130 180 80 M360 80 Q410 140 460 70 Q500 120 560 80" stroke="#55623a" stroke-width="10" fill="none"/>
+  <!-- foreground ferns and rubble -->
+  <path d="M-20 1860 L-20 900 Q40 840 80 900 Q110 830 160 890 Q190 860 220 920 L240 1860 Z" fill="#243018"/>
+  <path d="M560 1860 L560 880 Q510 840 470 890 Q440 830 400 900 Q370 870 340 930 L320 1860 Z" fill="#243018"/>
+  <g fill="#6f6a55"><path d="M200 900 L230 870 L270 880 L280 910 L230 920 Z"/><path d="M300 940 L330 910 L360 930 L350 960 Z"/></g>
+  <rect x="0" y="-900" width="540" height="2760" fill="#f3ecda" id="realFlash" opacity="0"/>
+</g>
+<rect id="redF" x="0" y="-900" width="540" height="2760" fill="#c23a22" opacity="0"/>
+</svg>
+
+<canvas id="fx"></canvas>
+<div class="ov vig"></div>
+<div class="ov scan"></div>
+
+<div id="hud">
+  <div class="hud top" id="topP"><span><b></b> SIMULATION // <span id="bodyN">BODY #1</span></span><span id="clock">T+00:00</span></div>
+  <div class="topline hud" id="topL"></div>
+  <div class="panel hud" id="logP" style="left:18px;top:54px;width:292px;opacity:0;">
+    <div class="hd"><span>SIM LOG</span><span>◆</span></div>
+    <div class="bd" id="log"></div>
+  </div>
+  <div class="panel hud met" id="metP" style="right:18px;top:54px;width:190px;opacity:0;">
+    <div class="hd"><span>METRICS</span><span id="drN">0/3</span></div>
+    <div class="bd">
+      <div class="row"><span>REACT</span><span id="mR">-.---s</span></div>
+      <div class="row"><span>ACCURACY</span><span id="mA">---%</span></div>
+      <div class="row"><span>KILLS</span><span id="mK">00</span></div>
+      <div class="row"><span>DAMAGE</span><span id="mD">0%</span></div>
+    </div>
+  </div>
+  <div class="ttl anch" id="ttl" style="opacity:0;">SIMULATION<b id="ttlB">BODY #1</b>COMBAT READINESS TEST<div class="ld" id="ttlL">BUILDING ENVIRONMENT 0%</div></div>
+  <div class="drill anch" id="drill" style="opacity:0;"><span id="drillT">DRILL 01/03 · CLOSE COMBAT</span></div>
+  <div class="dmg anch" id="dmg" style="opacity:0;"><span id="dmgT">DAMAGE 12%</span><i>INTEGRITY COMPROMISED</i></div>
+  <div class="panel res anch" id="res" style="opacity:0;">
+    <div class="hd"><span>SIMULATION COMPLETE</span><span>◆</span></div>
+    <div class="bd">
+      <div class="row" id="rs0"><span>TARGETS DOWN</span><b id="rv0"></b></div>
+      <div class="row" id="rs1"><span>AVG REACTION</span><b id="rv1"></b></div>
+      <div class="row" id="rs2"><span>ACCURACY</span><b id="rv2"></b></div>
+      <div class="row" id="rs3"><span>DAMAGE TAKEN</span><b id="rv3"></b></div>
+      <div class="row" id="rs4"><span id="rk4">SQUAD BEST</span><b id="rv4" class="dn"></b></div>
+      <div class="sc" id="rsS"><small>SCORE</small><b id="scV">0</b><em id="rkV">A</em></div>
+    </div>
+  </div>
+  <div class="sub anch" id="subP" style="opacity:0;"><div class="who">OPERATOR</div><div class="say" id="say"></div></div>
+  <div class="hud bot" id="botP" style="opacity:0;">
+    <div class="row"><span id="phase">LOADING</span><span id="pct">100%</span></div>
+    <div class="bar"><i id="barI" style="width:100%"></i></div>
+  </div>
+  <div class="ready anch" id="ready" style="opacity:0;top:770px;">
+    <div class="ln1"></div>
+    <div class="band"><div class="t1" id="r1">READY FOR COMBAT</div><div class="t2" id="r2">הסימולציה הושלמה · חזור/י לשדה הקרב</div></div>
+    <div class="ln2"></div>
+  </div>
+</div>
+</div>
+</div>
+
+<script src="deathfx.js"></script>
+<script>
+(function () {
+  var K = DFX.K, P = DFX.prog, $ = DFX.$, op = DFX.op, E = DFX.E, R = DFX.rnd, clamp = DFX.clamp;
+  var DUR = 30, F = 420, BASEP = 0.19, NEAR = 0.1;
+
+  // ═══ palette ═══
+  var PAL = {
+    dark: { ga: 1, bg: '#12110e', ln: '#e8e2cc', en: '#f6f0dc', acc: '#e7a446', dot: '#e8e2cc' },
+    lite: { ga: 1.6, bg: '#e4ddc8', ln: '#3a352b', en: '#24211b', acc: '#b4531c', dot: '#3a352b' }
+  };
+  var C0 = PAL.dark;
+
+  // ═══ camera (world: x right, y up, z forward; metres) ═══
+  var CX = 0, CY = 1.6, CZ = 0, cY = 1, sY = 0, cP = 1, sP = 0;
+  function tc(p) {
+    var dx = p[0] - CX, dy = p[1] - CY, dz = p[2] - CZ;
+    var x = dx * cY - dz * sY, z = dx * sY + dz * cY;
+    return [x, dy * cP + z * sP, -dy * sP + z * cP];
+  }
+  function pj(c) { return [270 + F * c[0] / c[2], 480 - F * c[1] / c[2]]; }
+  var ctx0;
+  // camera-space segment into the current path (near-plane clipped)
+  function segC(a, b) {
+    if (a[2] < NEAR && b[2] < NEAR) return;
+    var k;
+    if (a[2] < NEAR) { k = (NEAR - a[2]) / (b[2] - a[2]); a = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR]; }
+    if (b[2] < NEAR) { k = (NEAR - b[2]) / (a[2] - b[2]); b = [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k, NEAR]; }
+    var p = pj(a), q = pj(b);
+    ctx0.moveTo(p[0], p[1]); ctx0.lineTo(q[0], q[1]);
+  }
+  function segW(a, b) { segC(tc(a), tc(b)); }
+  function beginL(col, a, w) { ctx0.globalAlpha = clamp(a, 0, 1); ctx0.strokeStyle = col; ctx0.lineWidth = w; ctx0.beginPath(); }
+  function endL() { ctx0.stroke(); ctx0.globalAlpha = 1; }
+
+  // ═══ models (local: front faces -z, feet at y=0) ═══
+  function box(L, cx, cy, cz, w, h, d) {
+    var x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2, z0 = cz - d / 2, z1 = cz + d / 2;
+    var v = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    var e = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+    for (var i = 0; i < e.length; i++) L.push([v[e[i][0]], v[e[i][1]]]);
+  }
+  function ring(L, cx, cy, cz, r, n, plane) {
+    var prev = null;
+    for (var i = 0; i <= n; i++) {
+      var a = i / n * 6.2832, p;
+      if (plane === 'xz') p = [cx + Math.cos(a) * r, cy, cz + Math.sin(a) * r];
+      else p = [cx + Math.cos(a) * r, cy + Math.sin(a) * r, cz];
+      if (prev) L.push([prev, p]); prev = p;
+    }
+  }
+  var MODEL = {};
+  (function () {
+    var e, l;
+    // walker: boxy, mismatched arms, single lens
+    e = []; l = [];
+    box(e, -0.24, 0.36, 0, 0.14, 0.72, 0.16); box(e, 0.24, 0.36, 0, 0.18, 0.72, 0.18);
+    box(e, 0, 0.98, 0, 0.82, 0.56, 0.5); box(e, 0.04, 1.47, -0.02, 0.52, 0.4, 0.44);
+    box(e, -0.52, 0.96, 0, 0.16, 0.5, 0.16); box(e, 0.56, 0.86, 0, 0.24, 0.72, 0.24);
+    e.push([[0.18, 1.67, 0], [0.26, 1.92, 0.04]]);
+    ring(l, -0.06, 1.48, -0.25, 0.11, 10); ring(l, -0.06, 1.48, -0.25, 0.04, 6);
+    MODEL.walker = { e: e, l: l, h: 1.1 };
+    // crawler: wide low body, four bent legs
+    e = []; l = [];
+    box(e, 0, 0.5, 0.05, 1.2, 0.36, 0.9); box(e, 0, 0.56, -0.56, 0.46, 0.3, 0.3);
+    var lg = [[-0.6, -0.35], [0.6, -0.35], [-0.6, 0.45], [0.6, 0.45]];
+    for (var i = 0; i < 4; i++) { var sx = lg[i][0] < 0 ? -1 : 1; e.push([[lg[i][0], 0.5, lg[i][1]], [lg[i][0] + sx * 0.35, 0.82, lg[i][1]]]); e.push([[lg[i][0] + sx * 0.35, 0.82, lg[i][1]], [lg[i][0] + sx * 0.55, 0, lg[i][1]]]); }
+    ring(l, 0, 0.56, -0.72, 0.09, 10); ring(l, 0, 0.56, -0.72, 0.035, 6);
+    MODEL.crawler = { e: e, l: l, h: 0.55 };
+    // brute: tall, one huge arm, tiny head
+    e = []; l = [];
+    box(e, -0.3, 0.45, 0, 0.22, 0.9, 0.22); box(e, 0.3, 0.45, 0, 0.22, 0.9, 0.22);
+    box(e, 0, 1.25, 0, 1.0, 0.8, 0.62); box(e, -0.18, 1.82, -0.05, 0.36, 0.32, 0.36);
+    box(e, 0.7, 1.05, -0.06, 0.34, 1.0, 0.34); box(e, -0.62, 1.3, 0, 0.14, 0.44, 0.14);
+    e.push([[-0.62, 1.08, 0], [-0.7, 0.86, -0.08]]);
+    ring(l, -0.18, 1.83, -0.24, 0.09, 10);
+    MODEL.brute = { e: e, l: l, h: 1.3 };
+    // flyer: octahedron core + rotor ring (local y = 0 at centre)
+    e = []; l = [];
+    var o = [[0, 0.42, 0], [0, -0.42, 0], [0.42, 0, 0], [-0.42, 0, 0], [0, 0, 0.42], [0, 0, -0.42]];
+    var oe = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [4, 3], [3, 5], [5, 2]];
+    for (i = 0; i < oe.length; i++) e.push([o[oe[i][0]], o[oe[i][1]]]);
+    e.push([[-0.42, 0, 0], [-0.62, 0.2, 0]]); e.push([[0.42, 0, 0], [0.62, -0.1, 0]]);
+    ring(l, 0, 0.02, -0.3, 0.1, 10);
+    MODEL.flyer = { e: e, l: l, h: 0, rotor: 1 };
+    // practice target on a post
+    e = []; l = [];
+    ring(e, 0, 0, 0, 0.42, 20); ring(e, 0, 0, 0, 0.27, 16);
+    e.push([[-0.5, 0, 0], [-0.3, 0, 0]]); e.push([[0.3, 0, 0], [0.5, 0, 0]]); e.push([[0, 0.3, 0], [0, 0.5, 0]]); e.push([[0, -0.3, 0], [0, -0.5, 0]]);
+    ring(l, 0, 0, 0, 0.11, 10);
+    MODEL.target = { e: e, l: l, h: 0, post: 1 };
+  })();
+
+  // ═══ variant state ═══
+  var EN = [], AIM = [], HITS = [], SHOTS = [], SWINGS = [], DRILLS = [], LOG = [], PIL = [], SAY = [];
+  var NAMES = { melee: 'CLOSE COMBAT', target: 'TARGET PRACTICE', flyer: 'AERIAL THREAT' };
+  var STATS = {}, GAIN = 1;
+  function srnd(seed) { var x = seed; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var LINES = [null,
+    ['ביצועים תקינים.', 'הגוף החדש מגיב כמו שצריך.'],
+    ['פגיעה אחת יותר מדי.', 'תתרכז/י. השדה לא יחכה לך.'],
+    ['זמני התגובה שלך מתארכים.', 'אני רואה את זה בכל גוף חדש.'],
+    ['שוב ספגת פגיעות בסימולציה.', 'מה שקורה כאן יקרה גם שם. תיזהר/י.']];
+  var LINES_LATE = [
+    ['הנתונים שלך יורדים בכל פעם.', 'האישור עדיין בתוקף. בינתיים.'],
+    ['אל תיתן/י לסימולציה להרגיע אותך.', 'ביער האמיתי אין ניקוד.'],
+    ['...שוב את/ה.', 'הגוף חדש. ההרגלים — לא.']];
+
+  function setVariant(V) {
+    V = V || {};
+    var n = Math.max(1, V.n || 1), seed = (V.seed == null ? 7 : V.seed), r = srnd(Math.abs(seed) % 233280 + 1), i, j;
+    for (i = 0; i < 3; i++) r();
+    var lite = r() < 0.5;
+    C0 = lite ? PAL.lite : PAL.dark;
+    $('stage').className = lite ? 'lite' : '';
+    DFX.attr('simBg', 'fill', C0.bg);
+    var hard = Math.min(n - 1, 5);
+    EN = []; AIM = []; HITS = []; SHOTS = []; SWINGS = []; DRILLS = []; LOG = [];
+    // drill order
+    var order = ['melee', 'target', 'flyer'];
+    for (i = 2; i > 0; i--) { j = Math.floor(r() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    var reacts = [], misses = 0, shots = 0, kills = 0, dmgTot = 0;
+    var r0 = 0.17 + 0.035 * hard;
+    function addHit(th, dmg, src) { HITS.push({ t: th, d: dmg, src: src }); dmgTot += dmg; }
+    var hitN = 0;
+    for (var di = 0; di < 3; di++) {
+      var s = 4.3 + di * 5.2, kind = order[di];
+      DRILLS.push({ s: s, k: kind });
+      LOG.push([s, '&gt; DRILL 0' + (di + 1) + ': ' + NAMES[kind]]);
+      var b = [-0.5 + r() * 0.12, -0.05 + r() * 0.1, 0.38 + r() * 0.12];
+      for (i = 2; i > 0; i--) { j = Math.floor(r() * (i + 1)); var tb = b[i]; b[i] = b[j]; b[j] = tb; }
+      if (kind === 'melee') {
+        var kt = [s + 1.5, s + 3.0, s + 4.4];
+        for (i = 0; i < 3; i++) {
+          var tp = r() < 0.5 ? 'walker' : 'crawler';
+          if (n >= 3 && i === 2) tp = 'brute';
+          var e = { m: tp, kind: 'melee', ts: s + 0.1 + i * 0.25, tk: kt[i], b: b[i], d0: 9 + r() * 3, seed: di * 100 + i * 17 + seed % 50, sc: 1 };
+          var hitHere = (i === 1) || (i === 2 && n >= 4);
+          if (hitHere) {
+            var th = e.tk - 0.65;
+            e.dk = [[e.ts + 0.45, e.d0], [th - 0.3, 2.2, 'io'], [th, 1.25, 'out'], [th + 0.35, 2.3, 'out']];
+            var dm = hitN === 0 ? (n === 1 ? 12 : Math.round(12 + 1.5 * hard + r() * 2)) : Math.round(6 + hard + r() * 3);
+            addHit(th, dm, 'melee'); hitN++; AIM.push({ t: th - 0.4, e: e });
+            LOG.push([th, '&gt; DAMAGE ' + dm + '%', 'hot']);
+          } else e.dk = [[e.ts + 0.45, e.d0], [e.tk - 0.05, 2.1, 'io']];
+          EN.push(e);
+          var rt = r0 + r() * 0.07; reacts.push(rt); kills++; shots++;
+          SWINGS.push({ t: e.tk, e: e });
+          AIM.push({ t: e.tk, e: e });
+          LOG.push([e.tk + 0.05, '&gt; ' + tp.toUpperCase() + ' DOWN ' + rt.toFixed(2) + 's']);
+        }
+      } else if (kind === 'target') {
+        var missAt = n >= 2 ? Math.floor(r() * 5) : -1;
+        for (i = 0; i < 5; i++) {
+          var tp0 = s + 0.35 + i * 0.92, rt2 = r0 + 0.04 + r() * 0.08;
+          var bb = -0.55 + r() * 1.1, dd = 6 + r() * 6, yy = 0.8 + r() * 1.8;
+          var tk = tp0 + rt2;
+          var e2 = { m: 'target', kind: 'target', ts: tp0, tk: tk + (i === missAt ? 0.3 : 0), b: bb, d0: dd, y: yy, seed: di * 100 + i * 13 };
+          EN.push(e2);
+          if (i === missAt) { SHOTS.push({ t: tk, e: e2, miss: 1 }); misses++; shots++; rt2 += 0.3; LOG.push([tk + 0.05, '&gt; MISS', 'hot']); }
+          SHOTS.push({ t: e2.tk, e: e2 }); shots++; kills++; reacts.push(rt2);
+          AIM.push({ t: tk, e: e2 });
+          if (i === missAt) AIM.push({ t: e2.tk, e: e2 });
+          if (i === 4) LOG.push([e2.tk + 0.05, '&gt; TARGETS 5/5', 'ok']);
+        }
+      } else {
+        var ft = [s + 1.5, s + 2.7, s + 4.1];
+        for (i = 0; i < 3; i++) {
+          var e3 = { m: 'flyer', kind: 'flyer', ts: s + 0.15 + i * 0.2, tk: ft[i], b: b[i] * 0.9, d0: 7 + r() * 4, y: 2.6 + r() * 1.2, ph: r() * 6, seed: di * 100 + i * 29 };
+          EN.push(e3);
+          var tsh = e3.tk;
+          if (n >= 3 && i === 0) { SHOTS.push({ t: tsh - 0.3, e: e3, miss: 1 }); misses++; shots++; LOG.push([tsh - 0.25, '&gt; MISS', 'hot']); }
+          SHOTS.push({ t: tsh, e: e3 }); shots++; kills++; reacts.push(r0 + 0.06 + r() * 0.1);
+          AIM.push({ t: (n >= 3 && i === 0) ? tsh - 0.3 : tsh, e: e3 });
+          if (i === 2 && n >= 2) {
+            var thb = e3.tk - 0.75, dmb = Math.round(5 + hard + r() * 3);
+            e3.bolt = thb; addHit(thb, dmb, 'bolt'); LOG.push([thb, '&gt; DAMAGE ' + dmb + '%', 'hot']);
+          }
+          LOG.push([e3.tk + 0.05, '&gt; AERIAL DOWN']);
+        }
+      }
+    }
+    LOG.sort(function (a, c) { return a[0] - c[0]; });
+    LOG.push([20.1, '&gt; SIMULATION COMPLETE', 'ok']);
+    LOG.push([23.9, '&gt; LINKING TO FIELD...']);
+    AIM.sort(function (a, c) { return a.t - c.t; });
+    AIM.unshift({ t: 0, e: null });
+    AIM.push({ t: 20.4, e: null });
+    SHOTS.sort(function (a, c) { return a.t - c.t; });
+    HITS.sort(function (a, c) { return a.t - c.t; });
+    // stats
+    var avg = 0; for (i = 0; i < reacts.length; i++) avg += reacts[i]; avg /= reacts.length;
+    var acc = Math.round(100 * kills / shots);
+    var score = Math.round(10000 - (avg - 0.15) * 5000 - dmgTot * 25 - misses * 200 - r() * 120);
+    STATS = { kills: kills, total: kills, avg: avg, acc: acc, dmg: dmgTot, score: score, rank: score >= 9400 ? 'S' : score >= 8500 ? 'A' : score >= 7500 ? 'B' : 'C', reacts: reacts };
+    // squad comparison with a fallen comrade (if any)
+    var dn = V.donors && V.donors.length ? V.donors[Math.floor(r() * V.donors.length)] : null;
+    if (dn) { DFX.text('rk4', 'SQUAD BEST'); $('rv4').innerHTML = esc(String(dn).slice(0, 14)) + ' · ' + (Math.max(score, 8600) + 140 + Math.floor(r() * 500)); $('rs4').style.display = ''; }
+    else $('rs4').style.display = 'none';
+    // world props (pillars / slabs) in the void
+    PIL = [];
+    for (i = 0; i < 7; i++) {
+      var pa = (i / 6 - 0.5) * 2.4 + (r() - 0.5) * 0.3, pd = 14 + r() * 16;
+      PIL.push({ x: Math.sin(pa) * pd, z: Math.cos(pa) * pd, w: 1 + r() * 2.5, h: 2 + r() * 7, d: 1 + r() * 2.5 });
+    }
+    // operator
+    var L = n < LINES.length ? LINES[n] : LINES_LATE[Math.floor(r() * LINES_LATE.length)];
+    SAY = [[21.4, 23.0, L[0]], [23.1, 25.0, L[1]]];
+    GAIN = 1 + 0.12 * hard;
+    DFX.text('bodyN', 'BODY #' + n); DFX.text('ttlB', 'BODY #' + n);
+    $('rkV').textContent = STATS.rank;
+  }
+  // event times (for building the matching sound track)
+  window.__simEvents = function () {
+    var o = { spawn: [], kill: [], swing: [], shot: [], miss: [], hit: [], bolt: [], drill: [] }, i;
+    for (i = 0; i < EN.length; i++) { o.spawn.push(EN[i].ts); o.kill.push(EN[i].tk); if (EN[i].bolt) o.bolt.push(EN[i].bolt - 0.4); }
+    for (i = 0; i < SWINGS.length; i++) o.swing.push(SWINGS[i].t);
+    for (i = 0; i < SHOTS.length; i++) (SHOTS[i].miss ? o.miss : o.shot).push(SHOTS[i].t);
+    for (i = 0; i < HITS.length; i++) o.hit.push(HITS[i].t);
+    for (i = 0; i < DRILLS.length; i++) o.drill.push(DRILLS[i].s);
+    return o;
+  };
+  window.__setVariant = function (V) { setVariant(V); if (window.__player && window.__player.seek) window.__player.seek(0); };
+
+  // ═══ enemy kinematics ═══
+  function epos(e, t) {
+    if (e.kind === 'melee') { var d = K(t, e.dk); return [Math.sin(e.b) * d, 0, Math.cos(e.b) * d]; }
+    if (e.kind === 'target') { var up = E.back(P(t, e.ts, e.ts + 0.25)); return [Math.sin(e.b) * e.d0, e.y * up, Math.cos(e.b) * e.d0]; }
+    var bb = e.b + 0.16 * Math.sin(t * 0.9 + e.ph), dd = e.d0 + 0.6 * Math.sin(t * 0.7 + e.ph * 2);
+    var yin = E.out(P(t, e.ts, e.ts + 0.6));
+    return [Math.sin(bb) * dd, e.y + 0.25 * Math.sin(t * 1.7 + e.ph) + (1 - yin) * 1.5, Math.cos(bb) * dd];
+  }
+  function aimPt(e, t) {
+    var p = epos(e, t), m = MODEL[e.m];
+    return [p[0], p[1] + (m.h || 0), p[2]];
+  }
+  function angles(a) {
+    if (!a.e) return [0, BASEP];
+    var p = aimPt(a.e, Math.min(a.t, 999)), hd = Math.sqrt(p[0] * p[0] + p[2] * p[2]);
+    return [Math.atan2(p[0], p[2]), clamp(0.07 + 0.8 * Math.atan2(1.6 - p[1], hd), -0.3, 0.42)];
+  }
+  function anglesLive(a, t) {
+    if (!a.e) return [0, BASEP];
+    var p = aimPt(a.e, Math.min(t, a.e.tk)), hd = Math.sqrt(p[0] * p[0] + p[2] * p[2]);
+    return [Math.atan2(p[0], p[2]), clamp(0.07 + 0.8 * Math.atan2(1.6 - p[1], hd), -0.3, 0.42)];
+  }
+  function camAt(t) {
+    var i = 0;
+    while (i + 1 < AIM.length && AIM[i + 1].t <= t) i++;
+    var cur = anglesLive(AIM[i], t), nx = AIM[i + 1];
+    if (nx) {
+      var st = Math.max(AIM[i].t + 0.12, nx.t - 0.5);
+      if (nx.e && t < nx.e.ts + 0.15) st = Math.max(st, nx.e.ts + 0.15);
+      if (st > nx.t - 0.12) st = nx.t - 0.12;
+      if (t > st) {
+        var f = E.io(P(t, st, nx.t)), nn = anglesLive(nx, t);
+        cur = [cur[0] + (nn[0] - cur[0]) * f, cur[1] + (nn[1] - cur[1]) * f];
+      }
+    }
+    return cur;
+  }
+
+  // ═══ drawing helpers ═══
+  function xform(m, pos, yaw, s, spin) {
+    var c = Math.cos(yaw), sn = Math.sin(yaw), cs = Math.cos(spin || 0), ss = Math.sin(spin || 0);
+    return function (v) {
+      var x = v[0] * s, y = v[1] * s, z = v[2] * s;
+      if (spin) { var x2 = x * cs - z * ss; z = x * ss + z * cs; x = x2; }
+      return [pos[0] + x * c + z * sn, pos[1] + y, pos[2] - x * sn + z * c];
+    };
+  }
+  function rotAxis(v, ax, a) {
+    var c = Math.cos(a), s = Math.sin(a), d = v[0] * ax[0] + v[1] * ax[1] + v[2] * ax[2];
+    return [v[0] * c + (ax[1] * v[2] - ax[2] * v[1]) * s + ax[0] * d * (1 - c),
+            v[1] * c + (ax[2] * v[0] - ax[0] * v[2]) * s + ax[1] * d * (1 - c),
+            v[2] * c + (ax[0] * v[1] - ax[1] * v[0]) * s + ax[2] * d * (1 - c)];
+  }
+  function drawEnemy(e, t, fade) {
+    if (t < e.ts) return;
+    var m = MODEL[e.m], tt = Math.min(t, e.tk), pos = epos(e, tt);
+    var yaw = Math.atan2(pos[0], pos[2]), spin = m.rotor ? tt * 5 : 0;
+    var lean = 0;
+    var X = xform(m, pos, yaw, e.m === 'brute' ? 1.05 : 1, 0), Xr = xform(m, pos, yaw, 1, spin);
+    var age = t - e.tk;
+    if (age < 0) {
+      var sp = P(t, e.ts, e.ts + 0.45);
+      var lists = [m.e, m.l], cols = [C0.en, C0.acc];
+      for (var li = 0; li < 2; li++) {
+        beginL(cols[li], fade * (li ? 1 : 0.95), li ? 2 : 1.6);
+        var Ls = lists[li];
+        for (var k = 0; k < Ls.length; k++) {
+          var a = Ls[k][0], b = Ls[k][1], f = clamp(sp * 1.6 - (k / Ls.length) * 0.6, 0, 1);
+          if (f <= 0) continue;
+          var bf = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+          var T = (m.rotor && li === 0 && k < 12) ? X : X;
+          segW(T(a), T(bf));
+        }
+        endL();
+      }
+      if (m.rotor) { beginL(C0.en, fade * 0.7 * sp, 1.2); var rp = null; for (var q = 0; q <= 16; q++) { var an = q / 16 * 6.2832; var pp = Xr([Math.cos(an) * 0.8, 0.12, Math.sin(an) * 0.8]); if (rp) segW(rp, pp); rp = pp; } endL(); }
+      if (m.post) { beginL(C0.en, fade * 0.6 * sp, 1.2); segW([pos[0], 0, pos[2]], [pos[0], pos[1] - 0.42, pos[2]]); endL(); }
+      return;
+    }
+    // shatter into line fragments
+    if (age > 1.5) return;
+    var k2 = age / 1.5, cen = [pos[0], pos[1] + (m.h || 0), pos[2]];
+    beginL(C0.en, fade * (1 - k2) * 0.95, 1.5);
+    var all = m.e.concat(m.l);
+    for (var i = 0; i < all.length; i++) {
+      for (var hlf = 0; hlf < 2; hlf++) {
+        var A = X(all[i][0]), B = X(all[i][1]);
+        var a0 = hlf ? [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2] : A, b0 = hlf ? B : [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2];
+        var M = [(a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2, (a0[2] + b0[2]) / 2], H = [(b0[0] - a0[0]) / 2, (b0[1] - a0[1]) / 2, (b0[2] - a0[2]) / 2];
+        var sd = e.seed * 7 + i * 3 + hlf;
+        var dx = M[0] - cen[0], dy = M[1] - cen[1], dz = M[2] - cen[2], dl = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+        var spd = 2 + R(sd) * 3.5;
+        var v = [dx / dl * spd + (R(sd + 1) - 0.5) * 2, dy / dl * spd + 1.5 + R(sd + 2) * 2, dz / dl * spd + (R(sd + 3) - 0.5) * 2 + 1.2];
+        var ax = [R(sd + 4) - 0.5, R(sd + 5) - 0.5, R(sd + 6) - 0.5], al = Math.sqrt(ax[0] * ax[0] + ax[1] * ax[1] + ax[2] * ax[2]) || 1;
+        ax = [ax[0] / al, ax[1] / al, ax[2] / al];
+        var dragA = (1 - Math.exp(-age * 2.2)) / 2.2;
+        var Mp = [M[0] + v[0] * dragA, Math.max(0.02, M[1] + v[1] * dragA - 3.2 * age * age), M[2] + v[2] * dragA];
+        var Hr = rotAxis(H, ax, age * (4 + R(sd + 7) * 8)), sh = 1 - k2 * 0.7;
+        segW([Mp[0] - Hr[0] * sh, Mp[1] - Hr[1] * sh, Mp[2] - Hr[2] * sh], [Mp[0] + Hr[0] * sh, Mp[1] + Hr[1] * sh, Mp[2] + Hr[2] * sh]);
+      }
+    }
+    endL();
+    // core burst: bright points
+    var cc = tc(cen);
+    if (cc[2] > NEAR && age < 0.5) {
+      var cp = pj(cc), rr = F * (0.3 + age * 2.5) / cc[2];
+      ctx0.globalAlpha = (1 - age / 0.5) * fade; ctx0.strokeStyle = C0.acc; ctx0.lineWidth = 2;
+      ctx0.beginPath(); ctx0.arc(cp[0], cp[1], rr, 0, 6.2832); ctx0.stroke(); ctx0.globalAlpha = 1;
+      DFX.sparks(ctx0, t, { start: e.tk, end: e.tk + 0.12, x: cp[0], y: cp[1], color: C0.acc, seed: e.seed, rate: 120, spread: 6.2, dir: -1.57 });
+    }
+  }
+
+  // world grid + props
+  function drawWorld(t, ctx, fade, dis) {
+    var g, x, z, d, i;
+    var bA = [0.5, 0.34, 0.2, 0.09];
+    for (var bk = 0; bk < 4; bk++) {
+      beginL(C0.ln, bA[bk] * fade * C0.ga, bk === 0 ? 1.2 : 1);
+      for (g = -30; g <= 30; g += 1.5) {
+        for (z = -6; z < 45; z += 3) {
+          // line along z at x=g, and along x at z=g+? (two families)
+          var mx = g, mz = z + 1.5; d = Math.sqrt(mx * mx + mz * mz);
+          if (Math.min(3, Math.floor(d / 9)) === bk && t > 0.9 + d * 0.06) segW([g, 0, z], [g, 0, z + 3]);
+        }
+      }
+      for (z = -6; z <= 45; z += 1.5) {
+        for (x = -30; x < 30; x += 3) {
+          var mx2 = x + 1.5; d = Math.sqrt(mx2 * mx2 + z * z);
+          if (Math.min(3, Math.floor(d / 9)) === bk && t > 0.9 + d * 0.06) segW([x, 0, z], [x + 3, 0, z]);
+        }
+      }
+      endL();
+    }
+    // lattice points (assemble first, then remain; in the dissolve they float up)
+    ctx.fillStyle = C0.dot;
+    for (x = -27; x <= 27; x += 3) for (z = -3; z <= 42; z += 3) {
+      d = Math.sqrt(x * x + z * z);
+      var ap = P(t, 0.15 + d * 0.045, 0.35 + d * 0.045);
+      if (ap <= 0) continue;
+      var sd = x * 31 + z * 7, rise = dis > 0 ? dis * dis * (2 + R(sd) * 6) : 0;
+      var c = tc([x + (dis > 0 ? (R(sd + 1) - 0.5) * dis * 2 : 0), rise, z]);
+      if (c[2] < 0.3) continue;
+      var p = pj(c), sz = Math.max(1.2, Math.min(4, 26 / c[2]));
+      ctx.globalAlpha = ap * (t < 3.5 ? 1 : 0.55) * Math.max(0, 1 - d / 40) * (dis > 0 ? (1 - P(dis, 0.5, 1)) : 1);
+      ctx.fillRect(p[0] - sz / 2, p[1] - sz / 2, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+    // monoliths
+    for (i = 0; i < PIL.length; i++) {
+      var pl = PIL[i], f = E.out(P(t, 2.2 + i * 0.13, 3.3 + i * 0.13));
+      if (f <= 0) continue;
+      var L = []; box(L, pl.x, pl.h / 2, pl.z, pl.w, pl.h, pl.d);
+      beginL(C0.ln, 0.45 * fade, 1.2);
+      for (var k = 0; k < L.length; k++) {
+        var a = L[k][0], b = L[k][1];
+        segW(a, [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]);
+      }
+      // horizontal data lines on the faces
+      for (var hy = 1; hy < pl.h * f; hy += 1.2) segW([pl.x - pl.w / 2, hy, pl.z - pl.d / 2], [pl.x + pl.w / 2, hy, pl.z - pl.d / 2]);
+      endL();
+    }
+  }
+
+  // ═══ the weapon: a gun-blade held in the right hand (camera space) ═══
+  function norm(v) { var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function bladeDir(al, fw) { return norm([-Math.sin(al) * 0.95, Math.cos(al), fw]); }
+  function swingAlpha(t) {
+    var al = 0.38;
+    for (var i = 0; i < SWINGS.length; i++) {
+      var s = SWINGS[i].t;
+      if (t > s - 0.5 && t < s + 0.7) {
+        al = K(t, [[s - 0.5, 0.38], [s - 0.16, -0.55, 'out'], [s + 0.06, 2.45, 'io'], [s + 0.7, 0.38, 'io']]);
+      }
+    }
+    return al;
+  }
+  function aimMode(t) {
+    var a = 0;
+    for (var i = 0; i < DRILLS.length; i++) {
+      var D = DRILLS[i]; if (D.k === 'melee') continue;
+      a = Math.max(a, P(t, D.s, D.s + 0.4) * (1 - P(t, D.s + 4.8, D.s + 5.2)));
+    }
+    return E.io(a);
+  }
+  function weapon(t, fade) {
+    var am = aimMode(t), al = swingAlpha(t);
+    var bob = Math.sin(t * 2.2) * 0.008;
+    var Hr = [0.36, -0.37 + bob, 0.62], Ha = [0.23, -0.31 + bob, 0.58];
+    var H = [Hr[0] + (Ha[0] - Hr[0]) * am, Hr[1] + (Ha[1] - Hr[1]) * am, Hr[2] + (Ha[2] - Hr[2]) * am];
+    var sw = Math.max(0, Math.sin(clamp((al - 0.38) / 2.07, 0, 1) * 3.1416));
+    H = [H[0] - sw * 0.12, H[1] + sw * 0.04, H[2] + sw * 0.08];
+    // recoil from shots
+    for (var s = 0; s < SHOTS.length; s++) { var ra = t - SHOTS[s].t; if (ra > 0 && ra < 0.2) H[2] -= 0.05 * (1 - ra / 0.2); }
+    var dr = bladeDir(al, 0.5), da = norm([-0.17, 0.14, 1]);
+    var d = norm([dr[0] + (da[0] - dr[0]) * am, dr[1] + (da[1] - dr[1]) * am, dr[2] + (da[2] - dr[2]) * am]);
+    var len = 0.86, tip = [H[0] + d[0] * len, H[1] + d[1] * len, H[2] + d[2] * len];
+    // blade frame: side vector ⟂ d, in the plane facing the camera
+    var side = norm([d[1], -d[0], 0]); var wB = 0.045;
+    var g0 = [H[0] + d[0] * 0.1, H[1] + d[1] * 0.1, H[2] + d[2] * 0.1];
+    function off(p, k) { return [p[0] + side[0] * k, p[1] + side[1] * k, p[2] + side[2] * k]; }
+    // swing trail
+    if (sw > 0.02) {
+      ctx0.strokeStyle = C0.ln;
+      for (var q = 1; q <= 6; q++) {
+        var al2 = swingAlpha(t - q * 0.016), d2 = bladeDir(al2, 0.5), d1 = bladeDir(swingAlpha(t - (q - 1) * 0.016), 0.5);
+        beginL(C0.ln, fade * 0.5 * (1 - q / 7), 3 - q * 0.35);
+        segC([H[0] + d1[0] * len, H[1] + d1[1] * len, H[2] + d1[2] * len], [H[0] + d2[0] * len, H[1] + d2[1] * len, H[2] + d2[2] * len]);
+        segC([H[0] + d1[0] * len * 0.6, H[1] + d1[1] * len * 0.6, H[2] + d1[2] * len * 0.6], [H[0] + d2[0] * len * 0.6, H[1] + d2[1] * len * 0.6, H[2] + d2[2] * len * 0.6]);
+        endL();
+      }
+    }
+    beginL(C0.ln, fade, 2);
+    segC(off(g0, wB), tip); segC(off(g0, -wB), tip); segC(g0, [H[0] + d[0] * 0.78, H[1] + d[1] * 0.78, H[2] + d[2] * 0.78]);
+    segC(off(g0, wB), off(g0, -wB));
+    var gu = [H[0] + d[0] * 0.08, H[1] + d[1] * 0.08, H[2] + d[2] * 0.08];
+    segC(off(gu, 0.11), off(gu, -0.11)); segC(off(H, 0.11 * 0), off(gu, 0));
+    endL();
+    // forearm (tapered prism back to the shoulder, below frame)
+    var sh = [0.52, -0.82, 0.12];
+    beginL(C0.ln, fade * 0.8, 1.6);
+    var hs = [[0.05, 0.035], [-0.05, 0.035], [-0.05, -0.035], [0.05, -0.035]];
+    for (var k = 0; k < 4; k++) {
+      var a1 = [H[0] + hs[k][0], H[1] + hs[k][1] - 0.02, H[2] - 0.02], b1 = [sh[0] + hs[k][0] * 2.4, sh[1] + hs[k][1] * 2.4, sh[2]];
+      segC(a1, b1);
+      var a2 = [H[0] + hs[(k + 1) % 4][0], H[1] + hs[(k + 1) % 4][1] - 0.02, H[2] - 0.02]; segC(a1, a2);
+    }
+    endL();
+    return tip;
+  }
+
+  function drawShots(t, tip, fade) {
+    for (var i = 0; i < SHOTS.length; i++) {
+      var S = SHOTS[i], a = t - S.t;
+      if (a < -0.02 || a > 0.35) continue;
+      var tg = tc(aimPt(S.e, S.t));
+      if (S.miss) tg = [tg[0] + 0.7, tg[1] + 0.45, tg[2] + 1.5];
+      var k = clamp(a / 0.09, 0, 1), k0 = clamp((a - 0.03) / 0.09, 0, 1);
+      if (a < 0.12) {
+        beginL(C0.acc, fade, 3);
+        segC([tip[0] + (tg[0] - tip[0]) * k0, tip[1] + (tg[1] - tip[1]) * k0, tip[2] + (tg[2] - tip[2]) * k0], [tip[0] + (tg[0] - tip[0]) * k, tip[1] + (tg[1] - tip[1]) * k, tip[2] + (tg[2] - tip[2]) * k]);
+        endL();
+      }
+      // muzzle flash
+      if (a < 0.08 && a > 0 && tip[2] > NEAR) {
+        var mp = pj(tip); ctx0.globalAlpha = fade * (1 - a / 0.08); ctx0.fillStyle = C0.acc;
+        ctx0.beginPath(); ctx0.arc(mp[0], mp[1], 7, 0, 6.2832); ctx0.fill(); ctx0.globalAlpha = 1;
+      }
+      if (S.miss && a > 0.09 && a < 0.35 && tg[2] > NEAR) {
+        var mq = pj(tg); ctx0.globalAlpha = fade * (1 - a / 0.35); ctx0.strokeStyle = C0.ln; ctx0.lineWidth = 1;
+        ctx0.beginPath(); ctx0.moveTo(mq[0] - 6, mq[1] - 6); ctx0.lineTo(mq[0] + 6, mq[1] + 6); ctx0.moveTo(mq[0] + 6, mq[1] - 6); ctx0.lineTo(mq[0] - 6, mq[1] + 6); ctx0.stroke(); ctx0.globalAlpha = 1;
+      }
+    }
+  }
+  function drawSlash(t, fade) {
+    for (var i = 0; i < SWINGS.length; i++) {
+      var a = t - SWINGS[i].t; if (a < -0.03 || a > 0.3) continue;
+      var c = tc(aimPt(SWINGS[i].e, SWINGS[i].t)); if (c[2] < NEAR) continue;
+      var p = pj(c), r = F * 0.9 / c[2], k = clamp((a + 0.03) / 0.1, 0, 1);
+      ctx0.globalAlpha = fade * (1 - clamp(a / 0.3, 0, 1)); ctx0.strokeStyle = C0.ln; ctx0.lineWidth = 4 * (1 - clamp(a / 0.3, 0, 1)) + 1;
+      ctx0.beginPath(); ctx0.moveTo(p[0] + r, p[1] - r * 0.8); ctx0.lineTo(p[0] + r - 2 * r * k, p[1] - r * 0.8 + 1.6 * r * k); ctx0.stroke();
+      ctx0.globalAlpha = 1;
+    }
+  }
+  function drawBolts(t, fade) {
+    for (var i = 0; i < EN.length; i++) {
+      var e = EN[i]; if (!e.bolt) continue;
+      var a = (t - (e.bolt - 0.4)) / 0.4; if (a < 0 || a > 1) continue;
+      var src = epos(e, e.bolt - 0.4), dst = [CX + 0.1, CY - 0.15, CZ + 0.15];
+      var p0 = [src[0] + (dst[0] - src[0]) * a, src[1] + (dst[1] - src[1]) * a, src[2] + (dst[2] - src[2]) * a];
+      var a1 = Math.max(0, a - 0.12), p1 = [src[0] + (dst[0] - src[0]) * a1, src[1] + (dst[1] - src[1]) * a1, src[2] + (dst[2] - src[2]) * a1];
+      beginL('#e2462c', fade, 4); segW(p1, p0); endL();
+      var cc = tc(p0); if (cc[2] > NEAR) { var pp = pj(cc); ctx0.globalAlpha = fade; ctx0.fillStyle = '#ff7a5c'; ctx0.beginPath(); ctx0.arc(pp[0], pp[1], Math.min(40, F * 0.12 / cc[2]), 0, 6.2832); ctx0.fill(); ctx0.globalAlpha = 1; }
+    }
+  }
+  function drawLock(t, fade) {
+    // bracket on the live target nearest in time
+    var best = null;
+    for (var i = 0; i < EN.length; i++) { var e = EN[i]; if (t > e.ts + 0.35 && t < e.tk) { if (!best || e.tk < best.tk) best = e; } }
+    // reticle
+    ctx0.globalAlpha = fade * 0.8; ctx0.strokeStyle = C0.ln; ctx0.lineWidth = 1.5;
+    ctx0.beginPath(); ctx0.moveTo(258, 480); ctx0.lineTo(264, 480); ctx0.moveTo(276, 480); ctx0.lineTo(282, 480); ctx0.moveTo(270, 468); ctx0.lineTo(270, 474); ctx0.moveTo(270, 486); ctx0.lineTo(270, 492); ctx0.stroke();
+    if (best) {
+      var c = tc(aimPt(best, t)); if (c[2] > NEAR) {
+        var p = pj(c), s = clamp(F * 0.6 / c[2], 16, 110), lk = E.out(P(t, best.ts + 0.35, best.ts + 0.6));
+        s *= 1.6 - 0.6 * lk;
+        ctx0.globalAlpha = fade * lk; ctx0.strokeStyle = C0.acc; ctx0.lineWidth = 2;
+        ctx0.beginPath();
+        var q = s * 0.35, sx = [-1, 1, 1, -1], sy = [-1, -1, 1, 1];
+        for (var k = 0; k < 4; k++) { var cx = p[0] + sx[k] * s, cy = p[1] + sy[k] * s; ctx0.moveTo(cx - sx[k] * q, cy); ctx0.lineTo(cx, cy); ctx0.lineTo(cx, cy - sy[k] * q); }
+        ctx0.stroke();
+        ctx0.font = '10px STM, monospace'; ctx0.fillStyle = C0.acc; ctx0.textAlign = 'left';
+        var dist = Math.sqrt(c[0] * c[0] + c[1] * c[1] + c[2] * c[2]);
+        ctx0.fillText(best.m.toUpperCase() + ' ' + dist.toFixed(1) + 'm', p[0] + s + 4, p[1] - s + 8);
+      }
+    }
+    ctx0.globalAlpha = 1;
+  }
+
+  var logEl = $('log');
+  function fmt(n) { var s = String(Math.max(0, Math.round(n))); return s.length > 3 ? s.slice(0, s.length - 3) + ' ' + s.slice(s.length - 3) : s; }
+
+  function render(t, ctx) {
+    ctx0 = ctx;
+    // ── camera ──
+    var ang = camAt(t);
+    var shake = 0, sx = 0, sy = 0;
+    for (var h = 0; h < HITS.length; h++) { var ha = t - HITS[h].t; if (ha >= 0 && ha < 0.6) shake = Math.max(shake, (1 - ha / 0.6) * GAIN); }
+    if (shake > 0) { sx = (R(Math.floor(t * 60)) - 0.5) * 0.05 * shake; sy = (R(Math.floor(t * 60) + 5) - 0.5) * 0.05 * shake; }
+    var yaw = ang[0] + sx, pit = ang[1] + sy;
+    // after the sim the view settles to the real-world framing
+    cY = Math.cos(yaw); sY = Math.sin(yaw); cP = Math.cos(pit); sP = Math.sin(pit);
+    CX = 0; CY = 1.6 + Math.sin(t * 1.3) * 0.008; CZ = 0;
+    if (shake > 0) CZ = -0.12 * shake * (1 - shake);
+
+    var dis = P(t, 24.0, 25.4);                    // world dissolves
+    var fade = 1 - E.out(P(t, 24.6, 25.6));
+    var simDim = 1 - 0.45 * P(t, 20.2, 20.8);
+    drawWorld(t, ctx, fade * simDim, dis);
+
+    // enemies + fx (only during drills)
+    if (t > 4 && t < 22) {
+      for (var i = 0; i < EN.length; i++) drawEnemy(EN[i], t, fade);
+      drawBolts(t, fade);
+      drawSlash(t, fade);
+    }
+    var wIn = E.out(P(t, 3.6, 4.2)) * (1 - E.io(P(t, 20.0, 20.6)));
+    if (wIn > 0) {
+      var tip = weapon(t + 0, wIn);
+      drawShots(t, tip, wIn);
+      drawLock(t, wIn * (t < 19.9 ? 1 : 0));
+    }
+
+    // ── reveal: the real forest through an expanding hole ──
+    var rv = E.io(P(t, 24.2, 25.7));
+    DFX.attr('revC', 'r', (rv * 1500).toFixed(1));
+    op('realFlash', 0.9 * (1 - P(t, 24.3, 25.0)) * (t > 24.2 ? 1 : 0));
+    if (rv > 0 && rv < 1) {
+      ctx.globalAlpha = 0.9 * (1 - rv); ctx.strokeStyle = '#fbf6e6'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(270, 400, rv * 1500, 0, 6.2832); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    // world-wide glitch at the start of the dissolve
+    var gl = (t > 23.95 && t < 24.12) || (t > 0.05 && t < 0.15) || (t > 20.0 && t < 20.08);
+    $('world').style.transform = gl ? 'translate(' + ((R(Math.floor(t * 40)) - 0.5) * 14).toFixed(1) + 'px,0)' : '';
+    ctx.canvas.style.transform = gl ? 'translate(' + ((R(Math.floor(t * 40) + 3) - 0.5) * 18).toFixed(1) + 'px,0)' : '';
+
+    // ── damage ──
+    var red = 0, cur = null;
+    for (h = 0; h < HITS.length; h++) { var a2 = t - HITS[h].t; if (a2 >= 0 && a2 < 1.3) { cur = HITS[h]; red = Math.max(red, K(a2, [[0, 0.55 * Math.min(1.3, GAIN)], [0.5, 0, 'out']])); } }
+    op('redF', red);
+    if (cur) {
+      var da = t - cur.t;
+      DFX.text('dmgT', 'DAMAGE ' + cur.d + '%');
+      op('dmg', (da < 0.3 ? DFX.flick(t, 0.05, 2, 0.7) : 1) * (1 - P(da, 1.0, 1.3)));
+      $('dmg').style.transform = 'translateX(' + (da < 0.25 ? ((R(Math.floor(t * 50)) - 0.5) * 16).toFixed(1) : 0) + 'px)';
+    } else op('dmg', 0);
+
+    // ── HUD ──
+    var sec = Math.floor(t), cs = Math.floor((t - sec) * 100);
+    DFX.text('clock', 'T+' + (sec < 10 ? '0' : '') + sec + ':' + (cs < 10 ? '0' : '') + cs);
+    var ti = P(t, 0.5, 0.9) * (1 - P(t, 3.7, 4.1));
+    op('ttl', ti * (t < 0.9 ? DFX.flick(t, 0.05, 1, 0.6) : 1));
+    DFX.text('ttlL', 'BUILDING ENVIRONMENT ' + Math.round(100 * P(t, 0.4, 3.4)) + '%');
+    $('ttl').style.letterSpacing = (6 + 6 * (1 - E.out(P(t, 0.5, 1.6)))).toFixed(1) + 'px';
+    // drill banners
+    var dO = 0, dn = 0;
+    for (i = 0; i < DRILLS.length; i++) {
+      var D = DRILLS[i];
+      if (t >= D.s) dn = i + 1;
+      var o = P(t, D.s - 0.1, D.s + 0.1) * (1 - P(t, D.s + 1.0, D.s + 1.3));
+      if (o > 0) { dO = o; DFX.text('drillT', 'DRILL 0' + (i + 1) + '/03 · ' + NAMES[D.k]); }
+    }
+    op('drill', dO);
+    DFX.text('drN', dn + '/3');
+    // metrics
+    var kills = 0, lastR = null, shotsF = 0, hitsF = 0, ri = 0, dmg = 0;
+    var evs = [];
+    for (i = 0; i < EN.length; i++) if (t >= EN[i].tk) kills++;
+    for (i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t) { shotsF++; if (!SHOTS[i].miss) hitsF++; }
+    for (i = 0; i < SWINGS.length; i++) if (t >= SWINGS[i].t) { shotsF++; hitsF++; }
+    for (h = 0; h < HITS.length; h++) if (t >= HITS[h].t) dmg += HITS[h].d;
+    var done = [];
+    for (i = 0; i < EN.length; i++) if (t >= EN[i].tk) done.push(EN[i].tk);
+    done.sort(function (a, b) { return a - b; });
+    ri = done.length;
+    if (ri > 0) lastR = STATS.reacts[Math.min(ri, STATS.reacts.length) - 1];
+    var rolling = null;
+    for (i = 0; i < EN.length; i++) if (t > EN[i].ts + 0.3 && t < EN[i].tk) { rolling = (t - EN[i].ts - 0.3); break; }
+    DFX.text('mR', rolling != null && t < 20 ? (rolling % 1).toFixed(3) + 's' : lastR != null ? lastR.toFixed(3) + 's' : '-.---s');
+    DFX.text('mA', shotsF ? Math.round(100 * hitsF / shotsF) + '%' : '---%');
+    DFX.text('mK', (kills < 10 ? '0' : '') + kills);
+    DFX.text('mD', dmg + '%'); $('mD').style.color = dmg > 0 ? '#a5410e' : '';
+    var hudOn = P(t, 3.8, 4.2) * (1 - P(t, 24.4, 24.8));
+    op('metP', hudOn);
+    var shown = [];
+    for (i = 0; i < LOG.length; i++) if (t >= LOG[i][0]) shown.push(LOG[i]);
+    DFX.log(logEl, t, shown.slice(-4));
+    op('logP', hudOn);
+    // integrity bar
+    var integ = 100 - dmg;
+    op('botP', P(t, 3.8, 4.2) * (1 - P(t, 24.4, 24.8)));
+    DFX.text('phase', t < 20 ? 'UNIT INTEGRITY' : 'SIMULATION COMPLETE');
+    DFX.text('pct', integ + '%'); $('barI').style.width = integ + '%';
+    // results panel
+    var rs = P(t, 20.3, 20.6) * (1 - P(t, 24.1, 24.5));
+    op('res', rs); $('res').style.transform = 'translateY(' + (12 * (1 - E.out(P(t, 20.3, 20.7)))).toFixed(1) + 'px)';
+    var rows = [20.7, 21.0, 21.3, 21.6, 21.9];
+    for (i = 0; i < 5; i++) op('rs' + i, P(t, rows[i], rows[i] + 0.15));
+    var cnt = E.out(P(t, 20.7, 21.5));
+    DFX.text('rv0', Math.round(STATS.kills * cnt) + '/' + STATS.total);
+    DFX.text('rv1', (STATS.avg * cnt).toFixed(3) + 's');
+    DFX.text('rv2', Math.round(STATS.acc * E.out(P(t, 21.3, 21.9))) + '%');
+    DFX.text('rv3', Math.round(STATS.dmg * E.out(P(t, 21.6, 22.1))) + '%');
+    op('rsS', P(t, 22.1, 22.3));
+    DFX.text('scV', fmt(STATS.score * E.out(P(t, 22.1, 23.2))));
+    op('rkV', P(t, 23.2, 23.3)); $('rkV').style.transform = 'scale(' + (1 + 0.6 * (1 - E.out(P(t, 23.2, 23.5)))).toFixed(3) + ')';
+    // operator
+    var say = '', sa = 0;
+    for (i = 0; i < SAY.length; i++) if (t >= SAY[i][0] && t < SAY[i][1]) { say = SAY[i][2].slice(0, Math.floor((t - SAY[i][0]) * 26)); sa = P(t, SAY[i][0], SAY[i][0] + 0.2) * (1 - P(t, SAY[i][1] - 0.3, SAY[i][1])); }
+    DFX.text('say', say); op('subP', sa);
+    // top bar always; switches to light text over the real forest
+    var tc2 = t > 24.9; $('topP').className = 'hud top' + (tc2 ? ' real' : '');
+    // ready
+    var r0 = P(t, 25.3, 25.8), r1 = P(t, 25.45, 25.95), r2 = P(t, 25.65, 26.15);
+    op('ready', r0); $('ready').style.transform = 'translateY(' + (14 * (1 - E.out(r0))).toFixed(1) + 'px)';
+    op('r1', r1); $('r1').style.transform = 'scale(' + (0.96 + 0.04 * E.out(r1)).toFixed(3) + ')';
+    op('r2', r2);
+  }
+
+  setVariant(window.DEATH_VARIANT || { n: 1, seed: 7 });
+  window.__player = DFX.stage(render, DUR);
+})();
+</script>
+<script>window.DEATH_SIDE = 'android'; window.DEATH_SCENE = 'a-sim';</script>
+<script src="death-data.js"></script>
+<script src="death.js"></script>
+</body>
+</html>
