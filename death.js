@@ -193,7 +193,8 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // ── which video: every camp has several scenes. Each phone deals them like a shuffled deck —
-  //    all of them before any repeats, never the same one twice in a row. Not tied to the death number.
+  //    the first death is always the original scene; after that all of them before any repeats,
+  //    never the same one twice in a row. A repeat looks different: damage/lines follow the death number.
   //    The QR opens death-machine.html / death-android.html, which forwards to the dealt scene.
   var SCENES = {
     machine: ['death-machine.html', 'death-scene-m-network.html', 'death-scene-m-village.html', 'death-scene-m-theater.html', 'death-scene-m-market.html'],
@@ -203,6 +204,12 @@
   function nextScene() {
     var list = SCENES[SIDE], bag = J('dth_bag_' + SIDE, []), last = g('dth_scene_' + SIDE), ok = [], i;
     for (i = 0; i < bag.length; i++) if (list.indexOf(bag[i]) >= 0) ok.push(bag[i]);
+    // first death: everyone gets the original scene, then the other four shuffled
+    if (!testKey0 && !parseInt(g('dth_count') || '0', 10) && !g('dth_scene_' + SIDE) && ok[0] !== list[0]) {
+      ok = list.slice(1);
+      for (i = ok.length - 1; i > 0; i--) { var j0 = Math.floor(Math.random() * (i + 1)), q0 = ok[i]; ok[i] = ok[j0]; ok[j0] = q0; }
+      ok.unshift(list[0]);
+    }
     if (!ok.length) {
       ok = list.slice();
       for (i = ok.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), q = ok[i]; ok[i] = ok[j]; ok[j] = q; }
